@@ -10,8 +10,8 @@ permissions:
 
 jobs:
   build-and-push:
-    # Native arm64 runner: the target VM is ARM, and emulated builds are much slower.
-    runs-on: ubuntu-24.04-arm
+    # Native x86 runner: the target VPS (Hostinger) is x86, and emulated builds are much slower.
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
 
@@ -28,7 +28,7 @@ jobs:
           context: .
           file: packages/backend/Dockerfile
           target: production
-          platforms: linux/arm64
+          platforms: linux/amd64
           push: true
           tags: |
             ghcr.io/jrposada/fit-log-backend:latest
