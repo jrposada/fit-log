@@ -101,6 +101,9 @@ importers:
       '@commitlint/config-conventional':
         specifier: 20.5.3
         version: 20.5.3
+      conventional-changelog-conventionalcommits:
+        specifier: 9.3.1
+        version: 9.3.1
       husky:
         specifier: 9.1.7
         version: 9.1.7
@@ -9169,9 +9172,7 @@ snapshots:
       metro-runtime: 0.87.1
     transitivePeerDependencies:
       - '@babel/core'
-      - bufferutil
       - supports-color
-      - utf-8-validate
 
   '@react-native/normalize-colors@0.88.1': {}
 
