@@ -24,10 +24,15 @@ Done:
 - [x] **VPS created** — [step 1](#1-hostinger-vps). The Docker template installed Ubuntu 26.04 LTS; the CPU is x86_64 (AMD EPYC).
 - [x] **Firewall** — [step 2](#2-firewall).
 - [x] **`api.jrposada.dev` points at the VPS** — [step 3](#3-dns-at-godaddy). The old `@`, `www` and `palworld-wiki` records were removed.
+- [x] **One-time VPS prep** — [step 4](#4-vps-prep-and-env-file): `deploy` user, `/opt/fit-log/backend`, `.env.prod`, and the GitHub environment `production` with `VPS_HOST`, `VPS_USER`, `VPS_SSH_KEY`, `VPS_KNOWN_HOSTS`.
+- [x] **"Allow merge commits"** enabled in repo settings (for `beta` → `main` only).
+- [x] **First deploy: `v0.1.0`** by the **Release** workflow — [step 5](#5-start-the-stack). Verified: `https://api.jrposada.dev/health` returns `{"status":"ok"}`; `/api/me` returns 401 without a token; the Keycloak discovery issuer is `https://api.jrposada.dev/auth/realms/FIT%20Log`. From now on, **Release** copies the deploy files and restarts the stack on each release.
+
+  On a first start Keycloak answers `/auth` with 502 for about 1–2 minutes while it starts and imports the realm.
 
 To do, in order:
 
-1. [ ] **One-time VPS prep, first deploy, create your user** — steps 4–6, then [Verifying](#verifying). After that, the **Release** workflow copies the deploy files and restarts the stack on each release.
+1. [ ] **Create your Keycloak user** — [step 6](#6-create-your-account).
 2. [ ] **Turn on backups** in hPanel (VPS → Backups; weekly backups should be included in the plan — confirm). Nothing else backs up Mongo, Keycloak users or uploads.
 3. [ ] **Rebuild the mobile app** against production — [Mobile app](#mobile-app).
 4. [ ] **Before the plan renews:** the intro price is tied to the prepaid term; renewal is about $11.99/month. Decide then whether to renew, change plan or move.
