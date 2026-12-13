@@ -4,6 +4,9 @@
 # reverse_proxy sets X-Forwarded-For/Proto/Host, which Keycloak reads
 # (KC_PROXY_HEADERS=xforwarded).
 {$FITLOG_HOST} {
+	handle /health {
+		reverse_proxy backend:3100
+	}
 	handle /api* {
 		reverse_proxy backend:3100
 	}
