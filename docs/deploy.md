@@ -22,7 +22,7 @@ Done:
 
 To do, in order:
 
-1. [ ] **Build the image for x86.** The workflow still builds `linux/arm64` on `ubuntu-24.04-arm` (for the old Oracle VM). Hostinger is x86: change `runs-on` to `ubuntu-24.04` and `platforms` to `linux/amd64`, then run the workflow. Without this, `compose pull` fails with `no matching manifest for linux/amd64`.
+1. [ ] **Publish the image.** Run the **Backend image** workflow (Actions → Backend image → Run workflow). It builds `linux/amd64` for the x86 VPS. An older arm64-only `:latest` makes `compose pull` fail with `no matching manifest for linux/amd64`.
 2. [ ] **Make the GHCR package public** (GitHub → Packages → `fit-log-backend` → Package settings), or plan to `docker login ghcr.io` on the VPS.
 3. [ ] **Create the VPS** — [step 1](#1-hostinger-vps).
 4. [ ] **Open the firewall** — [step 2](#2-firewall).
