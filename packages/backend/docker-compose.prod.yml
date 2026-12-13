@@ -1,6 +1,9 @@
 # Production stack for a single VM. Run from this directory:
 #
-#   docker compose -f docker-compose.prod.yml --env-file .env.prod up -d
+#   docker compose -f docker-compose.prod.yml --env-file .env.prod --env-file release.env up -d
+#
+# The deploy writes release.env (BACKEND_TAG=<version>), so this runs the
+# deployed backend version rather than `latest`.
 #
 # Only caddy publishes ports; everything else is reachable only over the
 # compose network. See docs/deploy.md for the .env.prod variables.
@@ -23,7 +26,7 @@ services:
       - keycloak
 
   backend:
-    image: ghcr.io/jrposada/fit-log-backend:latest
+    image: ghcr.io/jrposada/fit-log-backend:${BACKEND_TAG:-latest}
     restart: unless-stopped
     env_file:
       - .env.prod
