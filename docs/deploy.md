@@ -19,18 +19,18 @@ The backend image (`ghcr.io/jrposada/fit-log-backend:latest`) is built by the ma
 Done:
 
 - [x] Hostinger account created.
+- [x] **Image published** for `linux/amd64` by the **Backend image** workflow. An older arm64-only `:latest` would make `compose pull` fail with `no matching manifest for linux/amd64`.
+- [x] **GHCR package public**: the VPS pulls without `docker login`.
+- [x] **VPS created** — [step 1](#1-hostinger-vps). The Docker template installed Ubuntu 26.04 LTS; the CPU is x86_64 (AMD EPYC).
+- [x] **Firewall** — [step 2](#2-firewall).
+- [x] **`api.jrposada.dev` points at the VPS** — [step 3](#3-dns-at-godaddy). The old `@`, `www` and `palworld-wiki` records were removed.
 
 To do, in order:
 
-1. [ ] **Publish the image.** Run the **Backend image** workflow (Actions → Backend image → Run workflow). It builds `linux/amd64` for the x86 VPS. An older arm64-only `:latest` makes `compose pull` fail with `no matching manifest for linux/amd64`.
-2. [ ] **Make the GHCR package public** (GitHub → Packages → `fit-log-backend` → Package settings), or plan to `docker login ghcr.io` on the VPS.
-3. [ ] **Create the VPS** — [step 1](#1-hostinger-vps).
-4. [ ] **Open the firewall** — [step 2](#2-firewall).
-5. [ ] **Point `api.jrposada.dev` at it** — [step 3](#3-dns-at-godaddy).
-6. [ ] **Clone, env file, start, create your user** — steps 4–6, then [Verifying](#verifying).
-7. [ ] **Turn on backups** in hPanel (VPS → Backups; weekly backups should be included in the plan — confirm). Nothing else backs up Mongo, Keycloak users or uploads.
-8. [ ] **Rebuild the mobile app** against production — [Mobile app](#mobile-app).
-9. [ ] **Before the plan renews:** the intro price is tied to the prepaid term; renewal is about $11.99/month. Decide then whether to renew, change plan or move.
+1. [ ] **Get the deploy files and env file onto the VPS, start, create your user** — steps 4–6, then [Verifying](#verifying).
+2. [ ] **Turn on backups** in hPanel (VPS → Backups; weekly backups should be included in the plan — confirm). Nothing else backs up Mongo, Keycloak users or uploads.
+3. [ ] **Rebuild the mobile app** against production — [Mobile app](#mobile-app).
+4. [ ] **Before the plan renews:** the intro price is tied to the prepaid term; renewal is about $11.99/month. Decide then whether to renew, change plan or move.
 
 Later, optional: pin `mongo:latest` / `redis:latest` in `docker-compose.prod.yml` to the running major versions, so a `pull` can't silently upgrade Mongo; a deploy workflow that runs the [Updating](#updating) commands over SSH.
 
