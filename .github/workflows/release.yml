@@ -44,13 +44,21 @@ jobs:
 
       - run: pnpm install --frozen-lockfile
 
+      # Tags already on HEAD (a re-run, or beta fast-forwarded to a released main commit) are not new releases.
+      - id: before
+        run: echo "tags=$(git tag --points-at HEAD --list 'v*' | tr '\n' ' ')" >> "$GITHUB_OUTPUT"
+
       - run: pnpm exec semantic-release
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
+      # The tag semantic-release just created on this branch's channel (prereleases on beta, stable on main).
       # Empty when nothing was released: image and deploy are then skipped.
       - id: version
-        run: echo "version=$(git tag --points-at HEAD --list 'v*' | head -n1 | sed 's/^v//')" >> "$GITHUB_OUTPUT"
+        run: v=$(git tag --points-at HEAD --list 'v*' | grep -vxF -f <(printf '%s\n' $BEFORE) | { if [ "${REF_NAME:-$(git branch --show-current)}" = beta ]; then grep -e -; else grep -v -e -; fi; } | head -n1); echo "version=${v#v}" >> "$GITHUB_OUTPUT"
+        env:
+          BEFORE: ${{ steps.before.outputs.tags }}
+          REF_NAME: ${{ github.ref_name }}
 
   image:
     needs: release
