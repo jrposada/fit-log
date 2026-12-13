@@ -1,6 +1,6 @@
 # Deploying the backend
 
-The production backend runs as a docker compose stack on a free Oracle Cloud ARM VM, behind Caddy for HTTPS. `<host>` below is the DuckDNS hostname and `<realm>` the Keycloak realm (`KEYCLOAK_REALM`, URL-encoded in URLs).
+The production backend runs as a docker compose stack on a Hostinger VPS (KVM 1: 1 vCPU, 4 GB RAM, 50 GB disk, x86), behind Caddy for HTTPS. `<host>` below is `api.jrposada.dev` (domain registered at GoDaddy) and `<realm>` the Keycloak realm (`KEYCLOAK_REALM`, URL-encoded in URLs).
 
 | Path                   | Served by                |
 | ---------------------- | ------------------------ |
@@ -8,47 +8,71 @@ The production backend runs as a docker compose stack on a free Oracle Cloud ARM
 | `https://<host>/files` | backend (uploaded files) |
 | `https://<host>/auth`  | Keycloak                 |
 
-Only Caddy publishes ports (80, 443). Mongo, Redis, Postgres and Keycloak are reachable only over the compose network.
+Only Caddy publishes ports (80, 443). Mongo, Redis, Postgres and Keycloak are reachable only over the compose network. Caddy obtains and renews the TLS certificate itself; there is nothing else to install.
 
 Files: `packages/backend/docker-compose.prod.yml`, `packages/backend/deploy/Caddyfile`, `packages/backend/keycloak/realm-export.prod.json`.
 
-The backend image (`ghcr.io/jrposada/fit-log-backend:latest`) is built by the manual **Backend image** workflow (`.github/workflows/backend-image.yml`). It is never built on the VM. Make the GHCR package public, or run `docker login ghcr.io` on the VM.
+The backend image (`ghcr.io/jrposada/fit-log-backend:latest`) is built by the manual **Backend image** workflow (`.github/workflows/backend-image.yml`). It is never built on the VPS. Make the GHCR package public, or run `docker login ghcr.io` on the VPS.
+
+## Status and next steps
+
+Done:
+
+- [x] Hostinger account created.
+
+To do, in order:
+
+1. [ ] **Build the image for x86.** The workflow still builds `linux/arm64` on `ubuntu-24.04-arm` (for the old Oracle VM). Hostinger is x86: change `runs-on` to `ubuntu-24.04` and `platforms` to `linux/amd64`, then run the workflow. Without this, `compose pull` fails with `no matching manifest for linux/amd64`.
+2. [ ] **Make the GHCR package public** (GitHub → Packages → `fit-log-backend` → Package settings), or plan to `docker login ghcr.io` on the VPS.
+3. [ ] **Create the VPS** — [step 1](#1-hostinger-vps).
+4. [ ] **Open the firewall** — [step 2](#2-firewall).
+5. [ ] **Point `api.jrposada.dev` at it** — [step 3](#3-dns-at-godaddy).
+6. [ ] **Clone, env file, start, create your user** — steps 4–6, then [Verifying](#verifying).
+7. [ ] **Turn on backups** in hPanel (VPS → Backups; weekly backups should be included in the plan — confirm). Nothing else backs up Mongo, Keycloak users or uploads.
+8. [ ] **Rebuild the mobile app** against production — [Mobile app](#mobile-app).
+9. [ ] **Before the plan renews:** the intro price is tied to the prepaid term; renewal is about $11.99/month. Decide then whether to renew, change plan or move.
+
+Later, optional: pin `mongo:latest` / `redis:latest` in `docker-compose.prod.yml` to the running major versions, so a `pull` can't silently upgrade Mongo; a deploy workflow that runs the [Updating](#updating) commands over SSH.
 
 ## One-time setup
 
-### 1. Oracle Cloud VM
+### 1. Hostinger VPS
 
-1. Sign up for Oracle Cloud. **The home region can't be changed later**: Always Free ARM instances only run there, and popular regions are often out of ARM capacity.
-2. Upgrade the account to **Pay-As-You-Go**. It stays €0 within the Always Free limits, and Oracle reclaims idle Always Free instances on free-tier-only accounts.
-3. Create an instance: image **Ubuntu 22.04**, shape **`VM.Standard.A1.Flex`** (Ampere ARM), with a public IPv4 address and your SSH key. If creation fails with "out of host capacity", retry later or try another availability domain.
-
-### 2. Open ports 80 and 443
-
-Both layers must allow them, or Let's Encrypt validation fails silently:
-
-1. **VCN security list:** in the instance's subnet, add ingress rules for TCP 80 and TCP 443 from `0.0.0.0/0`.
-2. **The VM's own iptables:** Oracle's Ubuntu images insert a `REJECT` rule into `INPUT`. Add the `ACCEPT` rules above it:
+1. In hPanel, set up the **KVM 1** VPS: an EU datacenter, OS template **Administrador de Docker** (Docker Manager: Ubuntu with Docker and the compose plugin preinstalled; the manager is just a page in hPanel). Don't pick a template with a control panel (Coolify, CyberPanel…): it would take ports 80/443.
+2. Add your SSH public key, and set a root password as a fallback for hPanel's browser terminal.
+3. Note the VPS's public IPv4 (and IPv6, if shown).
+4. Check it:
 
    ```bash
-   sudo iptables -L INPUT --line-numbers   # note the line number of the REJECT rule, e.g. 6
-   sudo iptables -I INPUT 6 -m state --state NEW -p tcp --dport 80 -j ACCEPT
-   sudo iptables -I INPUT 6 -m state --state NEW -p tcp --dport 443 -j ACCEPT
-   sudo netfilter-persistent save
+   ssh root@<vps-ip>
+   docker compose version
+   ss -tlnp | grep -E ':(80|443)\b'   # must print nothing: Caddy needs both ports
    ```
 
-### 3. Docker
+   If the template ships without Docker, install it: `curl -fsSL https://get.docker.com | sh`.
+
+### 2. Firewall
+
+The VPS accepts all ports unless you add firewall rules. To restrict it, in hPanel → VPS → **Security → Firewall**, create a ruleset that accepts TCP 22, 80 and 443 (and UDP 443 for HTTP/3), and activate it. Port 80 must stay open: Let's Encrypt validates over it, and Caddy redirects it to HTTPS.
+
+### 3. DNS at GoDaddy
+
+In GoDaddy → My Products → `jrposada.dev` → **DNS**, add:
+
+| Type   | Name  | Value           | TTL    |
+| ------ | ----- | --------------- | ------ |
+| `A`    | `api` | `<vps-ipv4>`    | 1 hour |
+| `AAAA` | `api` | `<vps-ipv6>`    | 1 hour |
+
+The `AAAA` record is optional, but if you add one it must be the VPS's IPv6, or certificate validation can fail. Check, from your machine:
 
 ```bash
-curl -fsSL https://get.docker.com | sudo sh
-sudo usermod -aG docker "$USER"   # log out and back in afterwards
-docker compose version
+dig +short api.jrposada.dev      # must print <vps-ipv4>
 ```
 
-### 4. DuckDNS
+`.dev` is HSTS-preloaded: browsers only ever use HTTPS for it, so the site works only once Caddy has its certificate.
 
-Sign in at [duckdns.org](https://www.duckdns.org), register a subdomain, and set its IP to the VM's public IP. Check with `dig +short <host>`.
-
-### 5. Repo and env file
+### 4. Repo and env file
 
 ```bash
 git clone https://github.com/jrposada/fit-log.git
@@ -73,9 +97,9 @@ cd fit-log/packages/backend
 
 `KEYCLOAK_ENDPOINT` must be exactly `https://<host>/auth`. Keycloak puts it in every token's `iss` claim, and the backend rejects any token whose issuer differs.
 
-`.env.prod` exists only on the VM. It is gitignored; never commit it.
+`.env.prod` exists only on the VPS. It is gitignored; never commit it.
 
-### 6. Start the stack
+### 5. Start the stack
 
 ```bash
 docker compose -f docker-compose.prod.yml --env-file .env.prod up -d
@@ -84,7 +108,7 @@ docker compose -f docker-compose.prod.yml --env-file .env.prod logs -f caddy
 
 Wait until Caddy logs that it obtained the certificate for `<host>`.
 
-### 7. Create your account
+### 6. Create your account
 
 Registration is off and the realm has no users. Open `https://<host>/auth/admin`, sign in with `KEYCLOAK_ADMIN` / `KEYCLOAK_ADMIN_PASSWORD`, switch to `<realm>`, and create your user under **Users**. Set a non-temporary password under **Credentials**, and fill in email, first name and last name (the backend requires `email` and `name` claims).
 
@@ -127,3 +151,16 @@ curl -s -o /dev/null -w '%{http_code}\n' -H "Authorization: Bearer $TOKEN" https
 ```
 
 Uploaded files are served from `https://<host>/files/...` (the `imageUrl` returned by `POST /api/images`). 3D reconstruction isn't available in this image: a submitted job ends `failed` and the backend keeps running.
+
+## Mobile app
+
+The app reads its backend URLs at build time (`EXPO_PUBLIC_*`), so it must be rebuilt after the host changes. Use these values in `packages/app-mobile/.env` for the production build:
+
+```bash
+EXPO_PUBLIC_API_BASE_URL=https://api.jrposada.dev/api
+EXPO_PUBLIC_KEYCLOAK_URL=https://api.jrposada.dev/auth
+EXPO_PUBLIC_KEYCLOAK_REALM="FIT Log"
+EXPO_PUBLIC_KEYCLOAK_CLIENT_ID=fit-log-mobile
+```
+
+Then sign in on the device and upload an image to confirm the whole path.
