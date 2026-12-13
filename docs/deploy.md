@@ -12,14 +12,14 @@ Only Caddy publishes ports (80, 443). Mongo, Redis, Postgres and Keycloak are re
 
 Files: `packages/backend/docker-compose.prod.yml`, `packages/backend/deploy/Caddyfile`, `packages/backend/keycloak/realm-export.prod.json`.
 
-The backend image (`ghcr.io/jrposada/fit-log-backend:latest`) is built by the manual **Backend image** workflow (`.github/workflows/backend-image.yml`). It is never built on the VPS. Make the GHCR package public, or run `docker login ghcr.io` on the VPS.
+The backend image (`ghcr.io/jrposada/fit-log-backend`) is built by the **Release** workflow (`.github/workflows/release.yml`) on each release, tagged `:X.Y.Z` plus `:latest` for a `main` release or `:beta` for a `beta` prerelease. The same workflow deploys `main` releases to the VPS; see [Updating](#updating). The image is never built on the VPS. Make the GHCR package public, or run `docker login ghcr.io` on the VPS.
 
 ## Status and next steps
 
 Done:
 
 - [x] Hostinger account created.
-- [x] **Image published** for `linux/amd64` by the **Backend image** workflow. An older arm64-only `:latest` would make `compose pull` fail with `no matching manifest for linux/amd64`.
+- [x] **Image published** for `linux/amd64` by the manual image workflow that **Release** replaced. An older arm64-only `:latest` would make `compose pull` fail with `no matching manifest for linux/amd64`.
 - [x] **GHCR package public**: the VPS pulls without `docker login`.
 - [x] **VPS created** — [step 1](#1-hostinger-vps). The Docker template installed Ubuntu 26.04 LTS; the CPU is x86_64 (AMD EPYC).
 - [x] **Firewall** — [step 2](#2-firewall).
@@ -27,12 +27,12 @@ Done:
 
 To do, in order:
 
-1. [ ] **Get the deploy files and env file onto the VPS, start, create your user** — steps 4–6, then [Verifying](#verifying).
+1. [ ] **One-time VPS prep, first deploy, create your user** — steps 4–6, then [Verifying](#verifying). After that, the **Release** workflow copies the deploy files and restarts the stack on each release.
 2. [ ] **Turn on backups** in hPanel (VPS → Backups; weekly backups should be included in the plan — confirm). Nothing else backs up Mongo, Keycloak users or uploads.
 3. [ ] **Rebuild the mobile app** against production — [Mobile app](#mobile-app).
 4. [ ] **Before the plan renews:** the intro price is tied to the prepaid term; renewal is about $11.99/month. Decide then whether to renew, change plan or move.
 
-Later, optional: pin `mongo:latest` / `redis:latest` in `docker-compose.prod.yml` to the running major versions, so a `pull` can't silently upgrade Mongo; a deploy workflow that runs the [Updating](#updating) commands over SSH.
+Later, optional: pin `mongo:latest` / `redis:latest` in `docker-compose.prod.yml` to the running major versions, so a `pull` can't silently upgrade Mongo.
 
 ## One-time setup
 
@@ -72,14 +72,44 @@ dig +short api.jrposada.dev      # must print <vps-ipv4>
 
 `.dev` is HSTS-preloaded: browsers only ever use HTTPS for it, so the site works only once Caddy has its certificate.
 
-### 4. Repo and env file
+### 4. VPS prep and env file
 
-```bash
-git clone https://github.com/jrposada/fit-log.git
-cd fit-log/packages/backend
-```
+The **Release** workflow deploys over SSH as a dedicated `deploy` user into `/opt/fit-log/backend`. Nothing is cloned on the VPS. Do this once.
 
-`docker-compose.prod.yml` reads `packages/backend/.env.prod`, both for compose interpolation (`--env-file`) and as the backend's `env_file`. A deploy workflow will generate it from GitHub secrets; until that exists, create it by hand with these variables:
+1. On your machine, create a key pair used only by CI:
+
+   ```bash
+   ssh-keygen -t ed25519 -N '' -C fit-log-ci -f fit-log-deploy
+   ```
+
+2. On the VPS, as root, create the `deploy` user (key-only, in the `docker` group, which is root-equivalent) and the deploy directory:
+
+   ```bash
+   adduser --disabled-password --gecos '' deploy
+   usermod -aG docker deploy
+   install -d -m 700 -o deploy -g deploy /home/deploy/.ssh
+   echo '<contents of fit-log-deploy.pub>' > /home/deploy/.ssh/authorized_keys
+   chown deploy:deploy /home/deploy/.ssh/authorized_keys && chmod 600 /home/deploy/.ssh/authorized_keys
+   mkdir -p /opt/fit-log/backend && chown deploy:deploy /opt/fit-log/backend
+   ```
+
+   The last path segment must stay `backend`: it is the compose project name, which names the volumes (`backend_keycloak-db-data`).
+
+3. Create `/opt/fit-log/backend/.env.prod` (owned by `deploy`, `chmod 600`) with the variables below. The deploy stops with an error if it is missing.
+
+4. Create the GitHub environment `production` (repo → Settings → Environments) and its secrets. Check the scanned host key against the VPS's own fingerprint (`ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub` on the VPS vs `ssh-keygen -lf known_hosts` locally):
+
+   ```bash
+   ssh-keyscan -t ed25519 <vps-ip> > known_hosts
+   gh secret set VPS_HOST --env production --body '<vps-ip>'
+   gh secret set VPS_USER --env production --body deploy
+   gh secret set VPS_SSH_KEY --env production < fit-log-deploy
+   gh secret set VPS_KNOWN_HOSTS --env production < known_hosts
+   ```
+
+   Then delete the local `fit-log-deploy` private key.
+
+`docker-compose.prod.yml` reads `.env.prod`, both for compose interpolation (`--env-file`) and as the backend's `env_file`. It also reads `release.env` (`BACKEND_TAG=<version>`), which the deploy writes, so the stack always runs the deployed version. Variables for `.env.prod`:
 
 | Variable                     | Description                                                                                                  |
 | ---------------------------- | ------------------------------------------------------------------------------------------------------------ |
@@ -101,9 +131,11 @@ cd fit-log/packages/backend
 
 ### 5. Start the stack
 
+Run **Release** by hand (Actions → Release → Run workflow on `main`) with `version` set to the latest release (e.g. `0.1.0`), or merge a `feat`/`fix` PR. The deploy copies the deploy files, writes `release.env`, starts the stack and waits for `https://<host>/health` to answer `{"status":"ok"}`. To follow Caddy on the VPS:
+
 ```bash
-docker compose -f docker-compose.prod.yml --env-file .env.prod up -d
-docker compose -f docker-compose.prod.yml --env-file .env.prod logs -f caddy
+cd /opt/fit-log/backend
+docker compose -f docker-compose.prod.yml --env-file .env.prod --env-file release.env logs -f caddy
 ```
 
 Wait until Caddy logs that it obtained the certificate for `<host>`.
@@ -114,24 +146,25 @@ Registration is off and the realm has no users. Open `https://<host>/auth/admin`
 
 ## Updating
 
-After publishing a new image with the **Backend image** workflow:
+Releases come from commit messages (Conventional Commits; PR titles, since PRs are squash-merged):
 
-```bash
-cd fit-log
-git pull
-cd packages/backend
-docker compose -f docker-compose.prod.yml --env-file .env.prod pull
-docker compose -f docker-compose.prod.yml --env-file .env.prod up -d
-```
+- Merging a `feat` or `fix` PR to `main` publishes GitHub Release `vX.Y.Z`, pushes image `:X.Y.Z` and `:latest`, and deploys it. `docs`, `chore` and `ci` merges release nothing.
+- Pushing to `beta` publishes prerelease `vX.Y.Z-beta.N` and image `:X.Y.Z-beta.N` and `:beta`, without deploying. To put one on the VPS, run **Release** by hand with that `version`.
+- To redeploy or roll back, run **Release** by hand with `version` set to an existing release (e.g. `1.2.0`). It deploys that release's own compose file and Caddyfile.
+
+Feature PRs are squash-merged. A `beta` → `main` PR is merged with a **merge commit** (needs "Allow merge commits" in the repo settings): squashing it would rewrite beta's commits, so semantic-release would lose the beta release history and only the squash title would decide the version.
+
+If a deploy fails after the image was pushed, the release still exists: fix forward, or roll back by running **Release** with the previous version.
 
 ## Changing the realm
 
 `--import-realm` skips a realm that already exists, so edits to `realm-export.prod.json` have no effect after the first boot. Either make the change in the admin console, or reset Keycloak's database. **That deletes all Keycloak users**:
 
 ```bash
-docker compose -f docker-compose.prod.yml --env-file .env.prod down
+cd /opt/fit-log/backend
+docker compose -f docker-compose.prod.yml --env-file .env.prod --env-file release.env down
 docker volume rm backend_keycloak-db-data   # <compose project>_keycloak-db-data; see `docker volume ls`
-docker compose -f docker-compose.prod.yml --env-file .env.prod up -d
+docker compose -f docker-compose.prod.yml --env-file .env.prod --env-file release.env up -d
 ```
 
 ## Verifying
