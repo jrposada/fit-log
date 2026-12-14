@@ -18,7 +18,7 @@ fi
 cd "$dir"
 
 if [[ ! -f .env.prod ]]; then
-  echo ".env.prod is missing in $dir: create it as in docs/deploy.md step 4." >&2
+  echo ".env.prod is missing in $dir: create it as in docs/server-setup.md step 4." >&2
   exit 1
 fi
 

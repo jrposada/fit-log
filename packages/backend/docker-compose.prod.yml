@@ -6,7 +6,7 @@
 # deployed backend version rather than `latest`.
 #
 # Only caddy publishes ports; everything else is reachable only over the
-# compose network. See docs/deploy.md for the .env.prod variables.
+# compose network. See docs/infrastructure.md for the .env.prod variables.
 services:
   caddy:
     image: caddy:2
