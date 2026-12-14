@@ -40,8 +40,8 @@
 ### Branches and Pull Requests
 - Branch from `origin/beta` and open PRs against `beta` (`gh pr create --base beta`), even though the GitHub default branch is `main`
 - Squash-merge feature PRs into `beta`: `feat` and `fix` publish a prerelease without deploying
-- Only `beta` → `main` PRs target `main`, merged with a merge commit: this releases and deploys to production. Open one only when asked
-- See `docs/deploy.md` (Updating) for the release flow
+- Only `beta` → `main` PRs and hotfixes (`docs/deploy.md`, Hotfix) target `main`. Release PRs are merged with a merge commit, hotfixes squash-merged; both release and deploy to production. Open one only when asked
+- See `docs/deploy.md` for the release flow
 
 ### Key Conventions
 - Follow RESTful conventions for API endpoints
