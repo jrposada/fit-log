@@ -37,8 +37,6 @@ To do, in order:
 3. [ ] **Rebuild the mobile app** against production — [Mobile app](#mobile-app).
 4. [ ] **Before the plan renews:** the intro price is tied to the prepaid term; renewal is about $11.99/month. Decide then whether to renew, change plan or move.
 
-Later, optional: pin `mongo:latest` / `redis:latest` in `docker-compose.prod.yml` to the running major versions, so a `pull` can't silently upgrade Mongo.
-
 ## One-time setup
 
 ### 1. Hostinger VPS
@@ -165,6 +163,22 @@ On the VPS, each deploy:
 Feature PRs are squash-merged. A `beta` → `main` PR is merged with a **merge commit** (needs "Allow merge commits" in the repo settings): squashing it would rewrite beta's commits, so semantic-release would lose the beta release history and only the squash title would decide the version.
 
 If a deploy fails after the image was pushed, the release still exists: fix forward, or roll back by running **Release** with the previous version.
+
+### Database versions
+
+`docker-compose.prod.yml` pins Mongo and Redis to a major version (`mongo:9`, `redis:8`). Each deploy pulls their minor and patch updates; a new major only arrives by changing the tag. To move to one:
+
+1. Read its upgrade notes, and take a snapshot in hPanel: older versions may not open the data afterwards, so rolling back the release isn't enough.
+2. Mongo only: go one major at a time, and check that the feature compatibility version matches the running major:
+
+   ```bash
+   cd /opt/fit-log/backend
+   docker compose -f docker-compose.prod.yml --env-file .env.prod --env-file release.env exec database \
+     mongosh --quiet --eval 'db.adminCommand({ getParameter: 1, featureCompatibilityVersion: 1 })'
+   ```
+
+3. Change the tag in a `fix` PR, so that it is released and deployed.
+4. Mongo only: once the new version runs well, raise it the same way with `db.adminCommand({ setFeatureCompatibilityVersion: "<major>.0", confirm: true })`.
 
 ## Changing the realm
 

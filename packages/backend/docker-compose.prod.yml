@@ -41,7 +41,7 @@ services:
         condition: service_started
 
   database:
-    image: 'mongo:latest'
+    image: 'mongo:9'
     restart: unless-stopped
     # Single-node replica set (transactions need one); same init as dev.
     # The member host must be the service name, not localhost.
@@ -65,7 +65,7 @@ services:
       retries: 10
 
   redis:
-    image: 'redis:latest'
+    image: 'redis:8'
     restart: unless-stopped
     volumes:
       - redis-data:/data
