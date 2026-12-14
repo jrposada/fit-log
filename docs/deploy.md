@@ -160,6 +160,7 @@ Releases come from commit messages (Conventional Commits; PR titles, since PRs a
 On the VPS, each deploy:
 
 - Recreates Caddy if its container doesn't see the new Caddyfile. The file is bind-mounted on its own, so replacing it on disk isn't enough. HTTPS drops for a few seconds.
+- Keeps the deployed backend image and the 2 most recently built others, and removes the rest. Rolling back further still works: the image is pulled again from GHCR.
 
 Feature PRs are squash-merged. A `beta` → `main` PR is merged with a **merge commit** (needs "Allow merge commits" in the repo settings): squashing it would rewrite beta's commits, so semantic-release would lose the beta release history and only the squash title would decide the version.
 

@@ -35,4 +35,15 @@ if ! "${compose[@]}" exec -T caddy cat /etc/caddy/Caddyfile </dev/null | cmp -s 
   "${compose[@]}" up -d --force-recreate --no-deps caddy
 fi
 
-docker image prune -f
+# Keep the deployed version and the 2 newest others. By creation date, not
+# semver: after a rollback the deployed version is an old one. Cleanup never
+# fails the deploy.
+image=ghcr.io/jrposada/fit-log-backend
+mapfile -t old < <(
+  TZ=UTC docker image ls "$image" --format '{{.CreatedAt}}|{{.Tag}}' | sort -r |
+    awk -F'|' -v keep="$version" '$2 != keep && $2 ~ /^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$/ && ++n > 2 { print $2 }'
+)
+for tag in "${old[@]}"; do
+  docker rmi "$image:$tag" || echo "Could not remove $image:$tag." >&2
+done
+docker image prune -f || echo "Could not prune dangling images." >&2
