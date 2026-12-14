@@ -21,6 +21,7 @@
     "dev:backend": "pnpm --filter @jrposada/fit-log-backend dev",
     "dev:mobile": "pnpm --filter @jrposada/fit-log-app-mobile dev",
     "lint": "pnpm -r --if-present lint",
+    "prepare": "husky || true",
     "set-dev-ip": "bash scripts/set-dev-ip.sh"
   },
   "devDependencies": {
