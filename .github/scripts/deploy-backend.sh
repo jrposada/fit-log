@@ -27,4 +27,12 @@ printf 'BACKEND_TAG=%s\n' "$version" > release.env
 compose=(docker compose -f docker-compose.prod.yml --env-file .env.prod --env-file release.env)
 "${compose[@]}" pull
 "${compose[@]}" up -d --remove-orphans
+
+# The Caddyfile is a single-file bind mount: the copy step replaces the file,
+# so a running container can still see the old one. </dev/null because this
+# script itself arrives on stdin, and exec would swallow the rest of it.
+if ! "${compose[@]}" exec -T caddy cat /etc/caddy/Caddyfile </dev/null | cmp -s - deploy/Caddyfile; then
+  "${compose[@]}" up -d --force-recreate --no-deps caddy
+fi
+
 docker image prune -f

@@ -155,7 +155,11 @@ Releases come from commit messages (Conventional Commits; PR titles, since PRs a
 
 - Merging a `feat` or `fix` PR to `main` publishes GitHub Release `vX.Y.Z`, pushes image `:X.Y.Z` and `:latest`, and deploys it. `docs`, `chore` and `ci` merges release nothing.
 - Pushing to `beta` publishes prerelease `vX.Y.Z-beta.N` and image `:X.Y.Z-beta.N` and `:beta`, without deploying. To put one on the VPS, run **Release** by hand with that `version`.
-- To redeploy or roll back, run **Release** by hand with `version` set to an existing release (e.g. `1.2.0`). It deploys that release's own compose file and Caddyfile.
+- To redeploy or roll back, run **Release** by hand with `version` set to an existing release (e.g. `1.2.0`). It deploys with that release's own compose file, Caddyfile and deploy script, so `0.1.0` has none of the steps below.
+
+On the VPS, each deploy:
+
+- Recreates Caddy if its container doesn't see the new Caddyfile. The file is bind-mounted on its own, so replacing it on disk isn't enough. HTTPS drops for a few seconds.
 
 Feature PRs are squash-merged. A `beta` → `main` PR is merged with a **merge commit** (needs "Allow merge commits" in the repo settings): squashing it would rewrite beta's commits, so semantic-release would lose the beta release history and only the squash title would decide the version.
 
