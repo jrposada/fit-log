@@ -39,7 +39,7 @@ export PATH="$PATH:/Applications/Docker.app/Contents/Resources/bin/"
 
 1. Clone repository through ssh `git@github.com:jrposada/fit-log.git`
 
-2. Install dependencies `pnpm install && pnpm exec husky`
+2. Install dependencies `pnpm install`
 
 3. Look for `.example.env` files. Create a new `.env` file for each of them and fill all the data.
 
