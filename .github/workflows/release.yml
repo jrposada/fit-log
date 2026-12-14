@@ -15,10 +15,12 @@ on:
 
 permissions: {}
 
-# Deploys never overlap and are never cut off halfway.
+# Deploys never overlap and are never cut off halfway. queue: max keeps every
+# waiting run; by default a newer one cancels it, which could drop a rollback.
 concurrency:
   group: release-production
   cancel-in-progress: false
+  queue: max
 
 jobs:
   release:
