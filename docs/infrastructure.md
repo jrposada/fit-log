@@ -95,7 +95,7 @@ Then sign in on the device and upload an image to confirm the whole path.
 
 ### Change the realm
 
-`--import-realm` skips a realm that already exists, so edits to `realm-export.prod.json` have no effect after the first boot. Either make the change in the admin console, or reset Keycloak's database. **That deletes all Keycloak users**:
+`--import-realm` skips a realm that already exists, so edits to `realm-export.prod.json` have no effect after the first boot. Either make the change in the admin console, or reset Keycloak's database. The reset imports the export file already on the server, so if a release changes that file, reset only after its deploy. **The reset deletes all Keycloak users**:
 
 ```bash
 cd /opt/fit-log/backend
