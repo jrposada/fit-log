@@ -208,7 +208,7 @@ RUN pnpm --filter @jrposada/fit-log-backend build
 
 ##
 ## ---- production --------------------------------------------------------
-## Slim deploy image published to GHCR by .github/workflows/backend-image.yml.
+## Slim deploy image published to GHCR by .github/workflows/release.yml (image job).
 ## Reconstruction jobs still run here but fail (missing binaries), marking
 ## the model failed.
 ##

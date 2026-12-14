@@ -26,6 +26,7 @@ Done:
 - [x] **`api.jrposada.dev` points at the VPS** — [step 3](#3-dns-at-godaddy). The old `@`, `www` and `palworld-wiki` records were removed.
 - [x] **One-time VPS prep** — [step 4](#4-vps-prep-and-env-file): `deploy` user, `/opt/fit-log/backend`, `.env.prod`, and the GitHub environment `production` with `VPS_HOST`, `VPS_USER`, `VPS_SSH_KEY`, `VPS_KNOWN_HOSTS`.
 - [x] **"Allow merge commits"** enabled in repo settings (for `beta` → `main` only).
+- [x] **Backups**: weekly Hostinger backups are on (daily ones cost extra). Nothing else backs up Mongo, Keycloak users or uploads.
 - [x] **First deploy: `v0.1.0`** by the **Release** workflow — [step 5](#5-start-the-stack). Verified: `https://api.jrposada.dev/health` returns `{"status":"ok"}`; `/api/me` returns 401 without a token; the Keycloak discovery issuer is `https://api.jrposada.dev/auth/realms/FIT%20Log`. From now on, **Release** copies the deploy files and restarts the stack on each release.
 
   On a first start Keycloak answers `/auth` with 502 for about 1–2 minutes while it starts and imports the realm.
@@ -33,11 +34,8 @@ Done:
 To do, in order:
 
 1. [ ] **Create your Keycloak user** — [step 6](#6-create-your-account).
-2. [ ] **Turn on backups** in hPanel (VPS → Backups; weekly backups should be included in the plan — confirm). Nothing else backs up Mongo, Keycloak users or uploads.
-3. [ ] **Rebuild the mobile app** against production — [Mobile app](#mobile-app).
-4. [ ] **Before the plan renews:** the intro price is tied to the prepaid term; renewal is about $11.99/month. Decide then whether to renew, change plan or move.
-
-Later, optional: pin `mongo:latest` / `redis:latest` in `docker-compose.prod.yml` to the running major versions, so a `pull` can't silently upgrade Mongo.
+2. [ ] **Rebuild the mobile app** against production — [Mobile app](#mobile-app).
+3. [ ] **Before the plan renews:** the intro price is tied to the prepaid term; renewal is about $11.99/month. Decide then whether to renew, change plan or move.
 
 ## One-time setup
 
@@ -155,11 +153,34 @@ Releases come from commit messages (Conventional Commits; PR titles, since PRs a
 
 - Merging a `feat` or `fix` PR to `main` publishes GitHub Release `vX.Y.Z`, pushes image `:X.Y.Z` and `:latest`, and deploys it. `docs`, `chore` and `ci` merges release nothing.
 - Pushing to `beta` publishes prerelease `vX.Y.Z-beta.N` and image `:X.Y.Z-beta.N` and `:beta`, without deploying. To put one on the VPS, run **Release** by hand with that `version`.
-- To redeploy or roll back, run **Release** by hand with `version` set to an existing release (e.g. `1.2.0`). It deploys that release's own compose file and Caddyfile.
+- To redeploy or roll back, run **Release** by hand with `version` set to an existing release (e.g. `1.2.0`). It deploys with that release's own compose file, Caddyfile and deploy script, so `0.1.0` has none of the steps below.
+
+On the VPS, each deploy:
+
+- Recreates Caddy if its container doesn't see the new Caddyfile. The file is bind-mounted on its own, so replacing it on disk isn't enough. HTTPS drops for a few seconds.
+- Keeps the deployed backend image and the 2 most recently built others, and removes the rest. Rolling back further still works: the image is pulled again from GHCR.
+
+**Release** runs go one at a time, and waiting ones queue (up to 100) instead of replacing each other. A release queued after a rollback therefore deploys over it.
 
 Feature PRs are squash-merged. A `beta` → `main` PR is merged with a **merge commit** (needs "Allow merge commits" in the repo settings): squashing it would rewrite beta's commits, so semantic-release would lose the beta release history and only the squash title would decide the version.
 
 If a deploy fails after the image was pushed, the release still exists: fix forward, or roll back by running **Release** with the previous version.
+
+### Database versions
+
+`docker-compose.prod.yml` pins Mongo and Redis to a major version (`mongo:9`, `redis:8`). Each deploy pulls their minor and patch updates; a new major only arrives by changing the tag. To move to one:
+
+1. Read its upgrade notes, and take a snapshot in hPanel: older versions may not open the data afterwards, so rolling back the release isn't enough.
+2. Mongo only: go one major at a time, and check that the feature compatibility version matches the running major:
+
+   ```bash
+   cd /opt/fit-log/backend
+   docker compose -f docker-compose.prod.yml --env-file .env.prod --env-file release.env exec database \
+     mongosh --quiet --eval 'db.adminCommand({ getParameter: 1, featureCompatibilityVersion: 1 })'
+   ```
+
+3. Change the tag in a `fix` PR, so that it is released and deployed.
+4. Mongo only: once the new version runs well, raise it the same way with `db.adminCommand({ setFeatureCompatibilityVersion: "<major>.0", confirm: true })`.
 
 ## Changing the realm
 
