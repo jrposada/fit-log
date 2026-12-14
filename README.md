@@ -15,4 +15,6 @@ API call to `{{baseUrl}}/api/users` with payload:
 
 ## Contribute
 
+Branch from `beta` and open pull requests against `beta`, not `main`. Merging `beta` into `main` releases to production.
+
 Check [developer guide](./CONTRIBUTING.md)
