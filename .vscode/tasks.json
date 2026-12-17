@@ -13,7 +13,7 @@
       "problemMatcher": {
         "owner": "typescript",
         "applyTo": "closedDocuments",
-        "fileLocation": ["relative", "${workspaceFolder}/packages/shared"],
+        "fileLocation": ["relative", "${workspaceFolder}/apps/fit-log/shared"],
         "pattern": {
           "regexp": "^([^\\s].*)[\\(:](\\d+)[,:](\\d+)(?:\\):|:)\\s+(error|warning|info)\\s+(TS\\d+)\\s*:\\s*(.*)$",
           "file": 1,
@@ -42,13 +42,13 @@
       "command": "pnpm",
       "args": ["run", "dev"],
       "options": {
-        "cwd": "${workspaceFolder}/packages/shared",
+        "cwd": "${workspaceFolder}/apps/fit-log/shared",
       },
       "isBackground": true,
       "problemMatcher": {
         "owner": "typescript",
         "applyTo": "closedDocuments",
-        "fileLocation": ["relative", "${workspaceFolder}/packages/shared"],
+        "fileLocation": ["relative", "${workspaceFolder}/apps/fit-log/shared"],
         "pattern": {
           "regexp": "^([^\\s].*)[\\(:](\\d+)[,:](\\d+)(?:\\):|:)\\s+(error|warning|info)\\s+(TS\\d+)\\s*:\\s*(.*)$",
           "file": 1,
@@ -77,13 +77,13 @@
       "command": "pnpm",
       "args": ["run", "dev"],
       "options": {
-        "cwd": "${workspaceFolder}/packages/shared-react",
+        "cwd": "${workspaceFolder}/apps/fit-log/shared-react",
       },
       "isBackground": true,
       "problemMatcher": {
         "owner": "typescript",
         "applyTo": "closedDocuments",
-        "fileLocation": ["relative", "${workspaceFolder}/packages/shared-react"],
+        "fileLocation": ["relative", "${workspaceFolder}/apps/fit-log/shared-react"],
         "pattern": {
           "regexp": "^([^\\s].*)[\\(:](\\d+)[,:](\\d+)(?:\\):|:)\\s+(error|warning|info)\\s+(TS\\d+)\\s*:\\s*(.*)$",
           "file": 1,
@@ -112,7 +112,7 @@
       "command": "pnpm",
       "args": ["run", "dev"],
       "options": {
-        "cwd": "${workspaceFolder}/packages/backend"
+        "cwd": "${workspaceFolder}/apps/fit-log/backend"
       },
       "isBackground": true,
       "problemMatcher": {
@@ -143,7 +143,7 @@
       "command": "pnpm",
       "args": ["run", "dev"],
       "options": {
-        "cwd": "${workspaceFolder}/packages/app-mobile"
+        "cwd": "${workspaceFolder}/apps/fit-log/mobile"
       },
       "isBackground": true,
       "problemMatcher": {
