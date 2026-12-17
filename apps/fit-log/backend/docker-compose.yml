@@ -7,8 +7,8 @@ services:
   backend:
     container_name: backend
     build:
-      context: ../..
-      dockerfile: packages/backend/Dockerfile
+      context: ../../..
+      dockerfile: apps/fit-log/backend/Dockerfile
       target: dev
     env_file:
       - .env
@@ -20,7 +20,7 @@ services:
       # those directly too — see scripts/set-dev-ip.sh.
       - DATABASE_ENDPOINT=mongodb://database:27017/fit-log
       - REDIS_ENDPOINT=redis://redis:6379
-      - DATA_DIR=/repo/packages/backend/.data
+      - DATA_DIR=/repo/apps/fit-log/backend/.data
       # KEYCLOAK_ENDPOINT (LAN IP, from .env) stays as-is for the JWT issuer
       # check — it must match what Keycloak baked into the token. But this
       # container reaching that same LAN IP for its own JWKS fetch hits
@@ -32,10 +32,10 @@ services:
     ports:
       - '3100:3100'
     volumes:
-      - ../..:/repo
+      - ../../..:/repo
       - repo-node-modules:/repo/node_modules
-      - backend-node-modules:/repo/packages/backend/node_modules
-      - shared-node-modules:/repo/packages/shared/node_modules
+      - backend-node-modules:/repo/apps/fit-log/backend/node_modules
+      - shared-node-modules:/repo/apps/fit-log/shared/node_modules
       - pnpm-store:/pnpm-store
     depends_on:
       database:

@@ -103,13 +103,15 @@ jobs:
       - uses: docker/build-push-action@v6
         with:
           context: .
-          file: packages/backend/Dockerfile
+          file: apps/fit-log/backend/Dockerfile
           target: production
           platforms: linux/amd64
           push: true
           tags: ${{ steps.tags.outputs.tags }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
           labels: |
-            org.opencontainers.image.source=https://github.com/jrposada/fit-log
+            org.opencontainers.image.source=https://github.com/jrposada/platform
 
   deploy:
     needs: [release, image]
@@ -154,9 +156,11 @@ jobs:
             StrictHostKeyChecking yes
           EOF
 
+      # Releases cut before the monorepo restructure keep the backend in packages/backend.
       - name: Copy deploy files
         run: |
-          tar -C packages/backend -czf - docker-compose.prod.yml deploy/Caddyfile keycloak/realm-export.prod.json \
+          dir=apps/fit-log/backend; [ -d "$dir" ] || dir=packages/backend
+          tar -C "$dir" -czf - docker-compose.prod.yml deploy/Caddyfile keycloak/realm-export.prod.json \
             | ssh vps 'tar -xzf - -C /opt/fit-log/backend'
 
       - name: Deploy

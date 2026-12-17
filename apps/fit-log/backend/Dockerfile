@@ -4,7 +4,7 @@
 # (colmap + ffmpeg from apt, OpenMVS built from source — no OpenMVS package
 # exists for Debian/Ubuntu). Build from the repo root:
 #
-#   docker build -f packages/backend/Dockerfile --target runtime -t fit-log-backend .
+#   docker build -f apps/fit-log/backend/Dockerfile --target runtime -t fit-log-backend .
 #
 # Three usable targets:
 #   - `dev`:     OS toolchain only. Used by docker-compose (`backend` service)
@@ -143,7 +143,7 @@ ENV QT_QPA_PLATFORM=offscreen
 FROM toolchain AS dev
 
 WORKDIR /repo
-COPY packages/backend/docker/dev-entrypoint.sh /usr/local/bin/dev-entrypoint.sh
+COPY apps/fit-log/backend/docker/dev-entrypoint.sh /usr/local/bin/dev-entrypoint.sh
 RUN chmod +x /usr/local/bin/dev-entrypoint.sh
 
 CMD ["/usr/local/bin/dev-entrypoint.sh"]
@@ -157,13 +157,13 @@ FROM toolchain AS builder
 
 WORKDIR /repo
 COPY pnpm-workspace.yaml pnpm-lock.yaml package.json ./
-COPY packages/backend/package.json packages/backend/package.json
-COPY packages/shared/package.json packages/shared/package.json
+COPY apps/fit-log/backend/package.json apps/fit-log/backend/package.json
+COPY apps/fit-log/shared/package.json apps/fit-log/shared/package.json
 
 RUN pnpm install --frozen-lockfile --filter @jrposada/fit-log-backend...
 
-COPY packages/shared packages/shared
-COPY packages/backend packages/backend
+COPY apps/fit-log/shared apps/fit-log/shared
+COPY apps/fit-log/backend apps/fit-log/backend
 
 RUN pnpm --filter @jrposada/fit-log-shared build
 RUN pnpm --filter @jrposada/fit-log-backend build
@@ -178,7 +178,7 @@ FROM toolchain AS runtime
 WORKDIR /repo
 COPY --from=builder /repo /repo
 
-WORKDIR /repo/packages/backend
+WORKDIR /repo/apps/fit-log/backend
 ENV NODE_ENV=production
 CMD ["node", "dist/index.js"]
 
@@ -195,13 +195,13 @@ RUN corepack enable
 
 WORKDIR /repo
 COPY pnpm-workspace.yaml pnpm-lock.yaml package.json ./
-COPY packages/backend/package.json packages/backend/package.json
-COPY packages/shared/package.json packages/shared/package.json
+COPY apps/fit-log/backend/package.json apps/fit-log/backend/package.json
+COPY apps/fit-log/shared/package.json apps/fit-log/shared/package.json
 
 RUN pnpm install --frozen-lockfile --filter @jrposada/fit-log-backend...
 
-COPY packages/shared packages/shared
-COPY packages/backend packages/backend
+COPY apps/fit-log/shared apps/fit-log/shared
+COPY apps/fit-log/backend apps/fit-log/backend
 
 RUN pnpm --filter @jrposada/fit-log-shared build
 RUN pnpm --filter @jrposada/fit-log-backend build
@@ -217,6 +217,6 @@ FROM node:22-bookworm-slim AS production
 WORKDIR /repo
 COPY --from=production-builder /repo /repo
 
-WORKDIR /repo/packages/backend
+WORKDIR /repo/apps/fit-log/backend
 ENV NODE_ENV=production
 CMD ["node", "dist/index.js"]
