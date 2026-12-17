@@ -37,11 +37,16 @@ export PATH="$PATH:/Applications/Docker.app/Contents/Resources/bin/"
 
 ## Getting started
 
-1. Clone repository through ssh `git@github.com:jrposada/fit-log.git`
+1. Clone repository through ssh `git@github.com:jrposada/platform.git`
 
 2. Install dependencies `pnpm install`
 
 3. Look for `.example.env` files. Create a new `.env` file for each of them and fill all the data.
+
+   Checkouts from before the monorepo layout: `.env` files and `packages/backend/.data` are gitignored, so git doesn't move them.
+   - Move each `.env` from `packages/<old-name>/` to its new directory (`packages/backend` → `apps/fit-log/backend`, `packages/app-mobile` → `apps/fit-log/mobile`, `packages/cli` → `apps/fit-log/cli`, and so on).
+   - Move `packages/backend/.data` to `apps/fit-log/backend/.data`.
+   - In the moved backend and cli `.env` files, change `DATA_DIR` from `.../packages/backend/.data` to `.../apps/fit-log/backend/.data`. If the cli's `MODEL_3D_WORKER_DATA_DIR` is set, change it to `/repo/apps/fit-log/backend/.data`.
 
 4. Run app in development mode
 
@@ -98,8 +103,8 @@ pnpm set-dev-ip <ip>     # or force a specific IP, e.g. 172.20.10.2
 
 This rewrites three lines:
 
-- `packages/app-mobile/.env` → `EXPO_PUBLIC_API_BASE_URL`, `EXPO_PUBLIC_KEYCLOAK_URL`
-- `packages/backend/.env` → `KEYCLOAK_ENDPOINT`
+- `apps/fit-log/mobile/.env` → `EXPO_PUBLIC_API_BASE_URL`, `EXPO_PUBLIC_KEYCLOAK_URL`
+- `apps/fit-log/backend/.env` → `KEYCLOAK_ENDPOINT`
 
 `KEYCLOAK_ENDPOINT` is also passed to Keycloak as `KC_HOSTNAME_URL`, which
 controls both the login page's links and the JWT issuer claim. When the IP

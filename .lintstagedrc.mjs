@@ -18,17 +18,22 @@ const PRETTIER_EXT = new Set([
   '.html',
 ]);
 
+// Number of path segments that make up a package dir: apps/<product>/<part>
+// or packages/<name>.
+const PACKAGE_DEPTH = { apps: 3, packages: 2 };
+
 function groupByPackage(files) {
   const byPkg = new Map();
   const rootFiles = [];
   for (const abs of files) {
     const rel = path.relative(repoRoot, abs);
     const parts = rel.split(path.sep);
-    if (parts[0] === 'packages' && parts[1]) {
-      const pkg = parts[1];
-      const relToPkg = parts.slice(2).join(path.sep);
-      if (!byPkg.has(pkg)) byPkg.set(pkg, []);
-      byPkg.get(pkg).push(relToPkg);
+    const depth = PACKAGE_DEPTH[parts[0]];
+    if (depth && parts.length > depth) {
+      const pkgDir = parts.slice(0, depth).join('/');
+      const relToPkg = parts.slice(depth).join(path.sep);
+      if (!byPkg.has(pkgDir)) byPkg.set(pkgDir, []);
+      byPkg.get(pkgDir).push(relToPkg);
     } else {
       rootFiles.push(rel);
     }
@@ -44,12 +49,12 @@ export default (allStaged) => {
   const { byPkg } = groupByPackage(allStaged);
   const commands = [];
 
-  for (const [pkg, files] of byPkg) {
+  for (const [pkgDir, files] of byPkg) {
     const eslintFiles = files.filter((f) => ESLINT_EXT.has(path.extname(f)));
     const prettierFiles = files.filter((f) =>
       PRETTIER_EXT.has(path.extname(f))
     );
-    const filter = `--filter ./packages/${pkg}`;
+    const filter = `--filter ./${pkgDir}`;
 
     if (eslintFiles.length > 0) {
       commands.push(

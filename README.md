@@ -1,20 +1,45 @@
-# FIT Log
+# platform
 
-App to track workouts and climbing sessions.
+Private monorepo for jrposada's apps and their backends. The products share the VPS databases, the deploy pipeline and common code such as UI and API infrastructure.
 
-## Create a new user
+## Products
 
-API call to `{{baseUrl}}/api/users` with payload:
+| Product                 | Path           | What it is                                  |
+| ----------------------- | -------------- | ------------------------------------------- |
+| [fit-log](apps/fit-log) | `apps/fit-log` | App to track workouts and climbing sessions |
+| dow4-toolkit (coming)   | —              | Toolkit and wiki                            |
+
+## Layout
 
 ```
-{
-    "email": "{{email}}",
-    "password": "{{password}}"
-}
+apps/
+  fit-log/
+    backend/        @jrposada/fit-log-backend
+    web/            @jrposada/fit-log-app-web
+    mobile/         @jrposada/fit-log-app-mobile
+    cli/            @jrposada/fit-log-cli
+    shared/         @jrposada/fit-log-shared
+    shared-react/   @jrposada/fit-log-shared-react
+packages/
+  moonboard-sdk/    @jrposada/moonboard-sdk
 ```
 
-## Contribute
+- `apps/<product>/<part>` holds one product's packages, including libraries only that product uses.
+- `packages/<name>` holds code shared across products.
 
-Branch from `beta` and open pull requests against `beta`, not `main`. Merging `beta` into `main` releases to production.
+## Adding a product
 
-Check [developer guide](./CONTRIBUTING.md)
+1. Create its packages under `apps/<product>/<part>`, named `@jrposada/<product>-<part>`.
+2. Keep code only that product uses inside `apps/<product>/`. Move code to `packages/<name>` once a second product needs it.
+3. Run `pnpm install`. The workspace globs (`apps/*/*`, `packages/*`) already pick up the new packages.
+
+## Contributing
+
+Branch from `beta` and open pull requests against `beta`, not `main`. Merging `beta` into `main` releases to production. See the [developer guide](CONTRIBUTING.md).
+
+## Docs
+
+- [Developer guide](CONTRIBUTING.md)
+- [Deploying a new version](docs/deploy.md)
+- [Infrastructure](docs/infrastructure.md)
+- [Server setup](docs/server-setup.md)

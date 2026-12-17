@@ -1,5 +1,5 @@
 {
-  "name": "@jrposada/fit-log-backend",
+  "name": "@jrposada/fit-log-cli",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -9,49 +9,38 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/jrposada/fit-log.git"
+    "url": "git+https://github.com/jrposada/platform.git"
+  },
+  "bin": {
+    "cli": "./bin/cli.ts"
   },
   "engines": {
     "node": ">=22",
     "pnpm": "^10"
   },
   "scripts": {
-    "build": "tsc",
-    "dev:db": "docker-compose --project-name fit-log up -d database redis keycloak opensearch-local",
-    "dev:server": "TSX_TSCONFIG_PATH=tsconfig.dev.json tsx watch src/index.ts",
-    "dev": "pnpm dev:db && pnpm dev:server",
-    "docker:dev": "docker-compose --project-name fit-log up --build backend",
-    "format": "prettier . --write",
-    "start": "node dist/index.js",
+    "start": "tsx bin/cli.ts",
     "lint:eslint": "eslint .",
     "lint:format": "prettier . --check",
     "lint:types": "tsc --noEmit -p tsconfig.dev.json",
     "lint": "run-p lint:*"
   },
   "dependencies": {
+    "@faker-js/faker": "10.4.0",
+    "@inquirer/prompts": "8.4.2",
     "@jrposada/fit-log-shared": "workspace:*",
-    "bullmq": "^6.1.1",
-    "cors": "2.8.6",
+    "@jrposada/moonboard-sdk": "workspace:*",
+    "commander": "14.0.3",
     "dotenv": "catalog:",
-    "express": "4.22.1",
-    "ioredis": "^6.0.0",
-    "jsonwebtoken": "9.0.3",
-    "jwks-rsa": "3.2.2",
     "mongoose": "catalog:",
-    "obj2gltf": "^3.2.0",
     "sharp": "0.34.5",
-    "uuid": "catalog:",
-    "zod": "catalog:"
+    "uuid": "catalog:"
   },
   "devDependencies": {
     "@eslint/js": "catalog:",
-    "@types/cors": "2.8.19",
-    "@types/express": "5.0.6",
-    "@types/jsonwebtoken": "9.0.10",
     "@types/node": "catalog:",
     "@types/uuid": "catalog:",
     "eslint": "catalog:",
-    "eslint-plugin-simple-import-sort": "catalog:",
     "globals": "catalog:",
     "npm-run-all": "catalog:",
     "prettier": "catalog:",

@@ -4,7 +4,9 @@
     "paths": {
       "@backend/*": ["../backend/src/*"],
       "@jrposada/fit-log-shared/*": ["../shared/src/*"],
-      "@jrposada/moonboard-sdk": ["../moonboard-sdk/src/index.ts"]
+      "@jrposada/moonboard-sdk": [
+        "../../../packages/moonboard-sdk/src/index.ts"
+      ]
     }
   }
 }

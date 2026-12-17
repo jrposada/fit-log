@@ -1,7 +1,7 @@
 {
   "extends": "./tsconfig.json",
   "compilerOptions": {
-    "rootDir": "../..",
+    "rootDir": "../../..",
     "verbatimModuleSyntax": false,
     "module": "ESNext",
     "moduleResolution": "bundler",
