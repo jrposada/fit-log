@@ -25,6 +25,7 @@
     "set-dev-ip": "bash scripts/set-dev-ip.sh"
   },
   "devDependencies": {
+    "@anolilab/multi-semantic-release": "4.6.4",
     "@commitlint/cli": "20.5.3",
     "@commitlint/config-conventional": "20.5.3",
     "conventional-changelog-conventionalcommits": "9.3.1",

@@ -1,0 +1,15 @@
+{
+  "ignorePrivate": false,
+  "ignorePackages": ["packages/**", "apps/!(fit-log)/**", "apps/fit-log/!(backend)"],
+  "tagFormat": "${name.replace(/^@jrposada\\//, '')}@${version}",
+  "rootFiles": {
+    "files": [
+      "apps/fit-log/shared",
+      ".github/scripts/deploy-backend.sh",
+      "pnpm-lock.yaml",
+      "pnpm-workspace.yaml"
+    ],
+    "scope": "affected",
+    "packages": ["@jrposada/fit-log-backend"]
+  }
+}
