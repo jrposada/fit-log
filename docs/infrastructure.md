@@ -18,6 +18,10 @@ Files: `apps/fit-log/backend/docker-compose.prod.yml`, `apps/fit-log/backend/dep
 
 The backend image is `ghcr.io/jrposada/fit-log-backend`. The **Release** workflow (`.github/workflows/release.yml`) builds it; it is never built on the VPS. Every release is tagged `:X.Y.Z`; `:latest` is the last `main` release and `:beta` the last `beta` prerelease. The GHCR package is public, so the VPS pulls it without `docker login`.
 
+Releases are tagged `fit-log-backend@X.Y.Z` (prereleases `fit-log-backend@X.Y.Z-beta.N`); which commits release is in [deploy.md](deploy.md). The release config is `.multi-releaserc.json` (which packages, tag format, `rootFiles`) plus `.releaserc` (branches and plugins, shared by every released package). Releases are opt-in: `ignorePackages` ignores every package except `apps/fit-log/backend` by glob, so a new package never releases on its own. To release another deployable, narrow the globs so they no longer match its directory (see the root README, "Adding a product").
+
+The deploy job reads the four VPS secrets (`VPS_HOST`, `VPS_USER`, `VPS_SSH_KEY`, `VPS_KNOWN_HOSTS`) as repository secrets; it uses no GitHub environment.
+
 ## Environment variables
 
 `docker-compose.prod.yml` reads `.env.prod`, both for compose interpolation (`--env-file`) and as the backend's `env_file`. `release.env` holds the deployed version (`BACKEND_TAG=<version>`), so manual compose commands need both `--env-file` flags. Variables for `.env.prod`:
@@ -92,6 +96,27 @@ Then sign in on the device and upload an image to confirm the whole path.
 
 3. Change the tag in a `fix` PR and release it as in [deploy.md](deploy.md). Merging to `beta` deploys nothing; merging `beta` into `main` does, so take the snapshot before that merge.
 4. Mongo only: once the new version runs well, raise it the same way with `db.adminCommand({ setFeatureCompatibilityVersion: "<major>.0", confirm: true })`.
+
+### Switch to per-app release tags (one time)
+
+Releases used to be tagged `vX.Y.Z`. To switch to `fit-log-backend@X.Y.Z`, in this order:
+
+1. Copy the four `production` environment secrets (`VPS_HOST`, `VPS_USER`, `VPS_SSH_KEY`, `VPS_KNOWN_HOSTS`) into repository secrets: the deploy job no longer uses the environment.
+2. Before merging the per-app release change, push the continuity tags and their notes, so releases continue from 0.1.x on `main` and `beta` instead of starting at 1.0.0:
+
+   ```bash
+   git tag fit-log-backend@0.1.0 4b65bc1 && git tag fit-log-backend@0.1.1-beta.1 40b6b78 \
+     && git notes --ref 'semantic-release-fit-log-backend@0.1.0' add -m '{"channels":[null]}' 4b65bc1 \
+     && git notes --ref 'semantic-release-fit-log-backend@0.1.1-beta.1' add -m '{"channels":["beta"]}' 40b6b78 \
+     && git push origin fit-log-backend@0.1.0 fit-log-backend@0.1.1-beta.1 \
+          'refs/notes/semantic-release-fit-log-backend@0.1.0' 'refs/notes/semantic-release-fit-log-backend@0.1.1-beta.1'
+   ```
+
+   semantic-release reads each tag's channel from its git note (`refs/notes/semantic-release-<tag>`): without the beta note, the first `beta` release ignores `fit-log-backend@0.1.1-beta.1`, aims for `0.1.1-beta.1` again and fails creating that tag.
+
+3. Merge the per-app release change into `beta`. It releases prerelease `fit-log-backend@0.1.1-beta.2` and its image, without deploying: the monorepo move changed every file in `apps/fit-log/shared` since `0.1.0`.
+4. The next `beta` → `main` release PR ([deploy.md](deploy.md)) releases and deploys `0.1.1`. It is the first production run of the new paths, image build and deploy: watch the Release run's **Health check** step and `https://api.jrposada.dev/health`.
+5. Once a deploy is green, delete the empty `production` environment.
 
 ### Change the realm
 

@@ -2,6 +2,12 @@
 
 Feature PRs are squash-merged into `beta`, which publishes prereleases without deploying. Merging `beta` into `main` releases and deploys to production.
 
+Only the backend is released, as GitHub Release and git tag `fit-log-backend@X.Y.Z` (`fit-log-backend@X.Y.Z-beta.N` on `beta`). multi-semantic-release decides by commit type and path:
+
+- Commits under `apps/fit-log/backend` release by type: `feat` → minor, `fix` → patch, a breaking change → major. `docs`, `chore`, `ci` and the like release nothing.
+- Any commit that touches `apps/fit-log/shared`, `.github/scripts/deploy-backend.sh` or `pnpm-workspace.yaml`, **whatever its type** (`chore` and `docs` included), releases a backend **patch**. A `feat` touching only shared is a patch too. A `pnpm-lock.yaml` change does the same, but only when it changes the backend's production dependencies.
+- Commits that touch only other paths release nothing.
+
 ## 1. Before you start
 
 Merging to `main` deploys immediately; there is no approval step. If the release needs any of these, do them first:
@@ -12,14 +18,14 @@ Merging to `main` deploys immediately; there is no approval step. If the release
 
 ## 2. Deploy
 
-1. Check that `beta` has a `feat`, a `fix` or a breaking change. `docs`, `chore` and `ci` release nothing.
+1. Check that `beta` has a change that releases the backend, by the rules above.
 
    ```bash
    git fetch origin
    git log --oneline origin/main..origin/beta
    ```
 
-2. Open the release PR. Keep this title: semantic-release reads it too, so a `feat` or `fix` title would count towards the version.
+2. Open the release PR. Keep this title: multi-semantic-release reads it too, so a `feat` or `fix` title would count towards the version.
 
    ```bash
    gh pr create --base main --head beta --title 'chore: release' --body ''
@@ -35,7 +41,7 @@ Merging to `main` deploys immediately; there is no approval step. If the release
 
 ```bash
 gh run list --workflow release.yml --branch main --limit 1   # completed, success
-gh release view                                              # the new vX.Y.Z
+gh release view                                              # the new fit-log-backend@X.Y.Z
 curl https://api.jrposada.dev/health                         # {"status":"ok"}
 ```
 
@@ -47,7 +53,7 @@ To check login and the API too, see [detailed checks](infrastructure.md#detailed
 
 - **The `deploy` job failed:** the release and its image exist. Fix forward with a new `fix`, or roll back.
 - **The `image` job failed:** there is no image to deploy yet. Use **Re-run failed jobs** on that run.
-- **Roll back, redeploy, or deploy a prerelease:** run **Release** by hand with an existing version, without the `v` (e.g. `1.2.0` or `1.3.0-beta.1`).
+- **Roll back, redeploy, or deploy a prerelease:** run **Release** by hand with an existing version, without the `fit-log-backend@` prefix (e.g. `1.2.0` or `1.3.0-beta.1`). It checks out tag `fit-log-backend@<version>`, so only those tags can be deployed: the two continuity tags from the [switch to per-app tags](infrastructure.md#switch-to-per-app-release-tags-one-time) (`0.1.0`, `0.1.1-beta.1`) and every later release. Older `vX.Y.Z` releases can't.
 
   ```bash
   gh release list
