@@ -14,7 +14,7 @@ The production backend runs as a docker compose stack on a Hostinger VPS (KVM 1:
 
 Only Caddy publishes ports (80, 443). Mongo, Redis, Postgres and Keycloak are reachable only over the compose network. Caddy obtains and renews the TLS certificate itself; there is nothing else to install.
 
-Files: `packages/backend/docker-compose.prod.yml`, `packages/backend/deploy/Caddyfile`, `packages/backend/keycloak/realm-export.prod.json`.
+Files: `apps/fit-log/backend/docker-compose.prod.yml`, `apps/fit-log/backend/deploy/Caddyfile`, `apps/fit-log/backend/keycloak/realm-export.prod.json`.
 
 The backend image is `ghcr.io/jrposada/fit-log-backend`. The **Release** workflow (`.github/workflows/release.yml`) builds it; it is never built on the VPS. Every release is tagged `:X.Y.Z`; `:latest` is the last `main` release and `:beta` the last `beta` prerelease. The GHCR package is public, so the VPS pulls it without `docker login`.
 
@@ -64,7 +64,7 @@ Uploaded files are served from `https://<host>/files/...` (the `imageUrl` return
 
 ## Mobile app build
 
-The app reads its backend URLs at build time (`EXPO_PUBLIC_*`), so it must be rebuilt after the host changes. Use these values in `packages/app-mobile/.env` for the production build:
+The app reads its backend URLs at build time (`EXPO_PUBLIC_*`), so it must be rebuilt after the host changes. Use these values in `apps/fit-log/mobile/.env` for the production build:
 
 ```bash
 EXPO_PUBLIC_API_BASE_URL=https://api.jrposada.dev/api

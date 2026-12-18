@@ -7,13 +7,14 @@
   "files.insertFinalNewline": true,
   "editor.rulers": [80],
   "i18n-ally.localesPaths": [
-    "packages/shared/src/localization"
+    "apps/fit-log/shared/src/localization"
   ],
   "i18n-ally.enabledFrameworks": [
     "react-i18next"
   ],
   "i18n-ally.keystyle": "nested",
   "eslint.workingDirectories": [
+    { "pattern": "apps/*/*/" },
     { "pattern": "packages/*/" }
   ],
   "[javascript]": {

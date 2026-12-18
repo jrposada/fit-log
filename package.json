@@ -1,5 +1,5 @@
 {
-  "name": "@jrposada/fit-log",
+  "name": "@jrposada/platform",
   "version": "0.0.0",
   "private": true,
   "author": {
@@ -8,7 +8,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/jrposada/fit-log.git"
+    "url": "git+https://github.com/jrposada/platform.git"
   },
   "engines": {
     "node": ">=22",

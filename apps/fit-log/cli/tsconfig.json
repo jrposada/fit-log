@@ -28,5 +28,8 @@
     }
   },
   "include": ["src", "bin"],
-  "references": [{ "path": "../moonboard-sdk" }, { "path": "../shared" }]
+  "references": [
+    { "path": "../../../packages/moonboard-sdk" },
+    { "path": "../shared" }
+  ]
 }

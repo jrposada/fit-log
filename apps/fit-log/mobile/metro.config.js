@@ -2,7 +2,7 @@ const { getDefaultConfig } = require('expo/metro-config');
 const path = require('node:path');
 
 const projectRoot = __dirname;
-const monorepoRoot = path.resolve(projectRoot, '../..');
+const monorepoRoot = path.resolve(projectRoot, '../../..');
 
 const config = getDefaultConfig(projectRoot);
 
@@ -21,10 +21,13 @@ if (process.env.EXPO_USE_SOURCE) {
   ];
 
   const sourceAliases = {
-    '@jrposada/fit-log-shared': path.join(monorepoRoot, 'packages/shared/src'),
+    '@jrposada/fit-log-shared': path.join(
+      monorepoRoot,
+      'apps/fit-log/shared/src'
+    ),
     '@jrposada/fit-log-shared-react': path.join(
       monorepoRoot,
-      'packages/shared-react/src'
+      'apps/fit-log/shared-react/src'
     ),
   };
 

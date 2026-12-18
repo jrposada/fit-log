@@ -19,8 +19,8 @@ KEYCLOAK_PORT=3380
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROOT="$(dirname "$SCRIPT_DIR")"
-MOBILE_ENV="$ROOT/packages/app-mobile/.env"
-BACKEND_ENV="$ROOT/packages/backend/.env"
+MOBILE_ENV="$ROOT/apps/fit-log/mobile/.env"
+BACKEND_ENV="$ROOT/apps/fit-log/backend/.env"
 
 detect_ip() {
   # macOS: IP of the interface carrying the default route.
@@ -93,9 +93,9 @@ elif ! command -v docker >/dev/null 2>&1; then
   echo "  warn  docker not found — recreate Keycloak manually once available." >&2
 else
   echo "Recreating Keycloak (KC_HOSTNAME_URL changed)..."
-  if ! (cd "$ROOT/packages/backend" && docker compose -p fit-log up -d --force-recreate keycloak); then
+  if ! (cd "$ROOT/apps/fit-log/backend" && docker compose -p fit-log up -d --force-recreate keycloak); then
     echo "  warn  Keycloak recreate failed; run it yourself:" >&2
-    echo "          cd packages/backend && docker compose -p fit-log up -d --force-recreate keycloak" >&2
+    echo "          cd apps/fit-log/backend && docker compose -p fit-log up -d --force-recreate keycloak" >&2
   fi
 fi
 

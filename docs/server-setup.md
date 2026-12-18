@@ -63,14 +63,14 @@ The **Release** workflow deploys over SSH as a dedicated `deploy` user into `/op
 
 3. Create `/opt/fit-log/backend/.env.prod` (owned by `deploy`, `chmod 600`) with the [environment variables](infrastructure.md#environment-variables). The deploy stops with an error if it is missing.
 
-4. Create the GitHub environment `production` (repo → Settings → Environments) and its secrets. Check the scanned host key against the VPS's own fingerprint (`ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub` on the VPS vs `ssh-keygen -lf known_hosts` locally):
+4. Create the repository secrets (repo → Settings → Secrets and variables → Actions). Check the scanned host key against the VPS's own fingerprint (`ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub` on the VPS vs `ssh-keygen -lf known_hosts` locally):
 
    ```bash
    ssh-keyscan -t ed25519 <vps-ip> > known_hosts
-   gh secret set VPS_HOST --env production --body '<vps-ip>'
-   gh secret set VPS_USER --env production --body deploy
-   gh secret set VPS_SSH_KEY --env production < fit-log-deploy
-   gh secret set VPS_KNOWN_HOSTS --env production < known_hosts
+   gh secret set VPS_HOST --body '<vps-ip>'
+   gh secret set VPS_USER --body deploy
+   gh secret set VPS_SSH_KEY < fit-log-deploy
+   gh secret set VPS_KNOWN_HOSTS < known_hosts
    ```
 
    Then delete the local `fit-log-deploy` private key.
