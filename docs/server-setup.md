@@ -77,7 +77,7 @@ The **Release** workflow deploys over SSH as a dedicated `deploy` user into `/op
 
 ## 5. Start the stack
 
-Run **Release** by hand: Actions → Release → Run workflow on `main`, with `version` set to the latest release, without the `v` (e.g. `0.1.0`). To follow Caddy on the VPS:
+Run **Release** by hand: Actions → Release → Run workflow on `main`, with `version` set to the latest backend release, without the `fit-log-backend@` prefix (e.g. `0.1.0`). To follow Caddy on the VPS:
 
 ```bash
 cd /opt/fit-log/backend
