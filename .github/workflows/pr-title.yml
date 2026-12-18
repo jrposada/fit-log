@@ -1,6 +1,6 @@
 name: PR title
 
-# PRs are squash-merged, so the title is the commit semantic-release reads.
+# PRs are squash-merged, so the title is the commit multi-semantic-release reads.
 on:
   pull_request:
     types: [opened, edited, synchronize]

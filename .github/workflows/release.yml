@@ -1,6 +1,6 @@
 name: Release
 
-# Push to main: release (semantic-release), build the image, deploy to the VPS.
+# Push to main: release the backend (multi-semantic-release, tags fit-log-backend@X.Y.Z), build the image, deploy to the VPS.
 # Push to beta: prerelease and image only; deploy one by hand with `version`.
 # Manual run with `version`: redeploy that existing release (or roll back).
 on:
@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: Existing release to deploy, without the v (e.g. 1.2.0 or 1.3.0-beta.1). Empty runs a release.
+        description: Existing backend release to deploy, as X.Y.Z (e.g. 1.2.0 or 1.3.0-beta.1; the tag is fit-log-backend@<version>). Empty runs a release.
         type: string
         required: false
 
@@ -48,16 +48,18 @@ jobs:
 
       # Tags already on HEAD (a re-run, or beta fast-forwarded to a released main commit) are not new releases.
       - id: before
-        run: echo "tags=$(git tag --points-at HEAD --list 'v*' | tr '\n' ' ')" >> "$GITHUB_OUTPUT"
+        run: echo "tags=$(git tag --points-at HEAD --list 'fit-log-backend@*' | tr '\n' ' ')" >> "$GITHUB_OUTPUT"
 
-      - run: pnpm exec semantic-release
+      - run: pnpm exec multi-semantic-release
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-      # The tag semantic-release just created on this branch's channel (prereleases on beta, stable on main).
+      # The backend tag multi-semantic-release just created on this branch's channel (prereleases on beta, stable on main).
       # Empty when nothing was released: image and deploy are then skipped.
       - id: version
-        run: v=$(git tag --points-at HEAD --list 'v*' | grep -vxF -f <(printf '%s\n' $BEFORE) | { if [ "${REF_NAME:-$(git branch --show-current)}" = beta ]; then grep -e -; else grep -v -e -; fi; } | head -n1); echo "version=${v#v}" >> "$GITHUB_OUTPUT"
+        run: |
+          # shellcheck disable=SC2086 # $BEFORE is split on purpose: one tag per line.
+          v=$(git tag --points-at HEAD --list 'fit-log-backend@*' | grep -vxF -f <(printf '%s\n' $BEFORE) | { if [ "${REF_NAME:-$(git branch --show-current)}" = beta ]; then grep -E '@[0-9.]+-'; else grep -vE '@[0-9.]+-'; fi; } | head -n1); echo "version=${v#fit-log-backend@}" >> "$GITHUB_OUTPUT"
         env:
           BEFORE: ${{ steps.before.outputs.tags }}
           REF_NAME: ${{ github.ref_name }}
@@ -118,7 +120,6 @@ jobs:
     # !cancelled(): a manual run skips release and image, which would otherwise skip this job too.
     if: ${{ !cancelled() && (inputs.version != '' || (needs.image.result == 'success' && github.ref_name == 'main')) }}
     runs-on: ubuntu-24.04
-    environment: production
     permissions:
       contents: read
     env:
@@ -127,14 +128,14 @@ jobs:
       - name: Check version
         run: |
           if [[ ! $VERSION =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]]; then
-            echo "::error::Invalid version '$VERSION': expected X.Y.Z or X.Y.Z-beta.N, without the v."
+            echo "::error::Invalid version '$VERSION': expected X.Y.Z or X.Y.Z-beta.N, without the fit-log-backend@ prefix."
             exit 1
           fi
 
       # The release's own deploy files, so a rollback restores them too.
       - uses: actions/checkout@v4
         with:
-          ref: v${{ env.VERSION }}
+          ref: fit-log-backend@${{ env.VERSION }}
 
       - name: SSH setup
         env:
@@ -164,7 +165,9 @@ jobs:
             | ssh vps 'tar -xzf - -C /opt/fit-log/backend'
 
       - name: Deploy
-        run: ssh vps "bash -s -- $VERSION" < .github/scripts/deploy-backend.sh
+        run: |
+          # shellcheck disable=SC2029 # $VERSION is meant to expand on the runner.
+          ssh vps "bash -s -- $VERSION" < .github/scripts/deploy-backend.sh
 
       # Keycloak and Mongo start slowly on 1 vCPU: allow about 2 minutes.
       - name: Health check
