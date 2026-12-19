@@ -27,28 +27,28 @@ packages/
     database/          @jrposada/server-database
     jobs/              @jrposada/server-jobs
     logger/            @jrposada/server-logger
+    moonboard-sdk/     @jrposada/server-moonboard-sdk
   client/              frontend only (React, React Native)
     api/               @jrposada/client-api
     auth/              @jrposada/client-auth
   contract/            @jrposada/contract: types both sides share
-  moonboard-sdk/       @jrposada/moonboard-sdk
 ```
 
 - `apps/<product>/<part>` holds one product's packages, including libraries only that product uses.
 - `infra/` holds the platform's stacks, shared by every product: production (see [Infrastructure](docs/infrastructure.md)) and local dev (`infra/docker-compose.dev.yml`, see the [developer guide](CONTRIBUTING.md#getting-started)).
 - `packages/` holds code shared across products, split by side: `server/` for backends, `client/` for apps, and `contract` for types both use.
 
-  | Package           | What it does                                                                                                        |
-  | ----------------- | ------------------------------------------------------------------------------------------------------------------- |
-  | `server-api`      | Express server with `/health`, `HttpError` and error responses, handler wrapper, validation and logging middlewares |
-  | `server-auth`     | Verifies Keycloak access tokens                                                                                     |
-  | `server-database` | Database connection and document helpers (upsert, refs)                                                             |
-  | `server-jobs`     | Redis connection and the background jobs manager                                                                    |
-  | `server-logger`   | Logger and request context (trace ids)                                                                              |
-  | `client-api`      | Query and mutation wrappers that refresh the token on 401/403                                                       |
-  | `client-auth`     | React auth context and `useAuth`                                                                                    |
-  | `contract`        | Types the API and its clients share, such as `ApiResponse`                                                          |
-  | `moonboard-sdk`   | Moonboard API client                                                                                                |
+  | Package                | What it does                                                                                                        |
+  | ---------------------- | ------------------------------------------------------------------------------------------------------------------- |
+  | `server-api`           | Express server with `/health`, `HttpError` and error responses, handler wrapper, validation and logging middlewares |
+  | `server-auth`          | Verifies Keycloak access tokens                                                                                     |
+  | `server-database`      | Database connection and document helpers (upsert, refs)                                                             |
+  | `server-jobs`          | Redis connection and the background jobs manager                                                                    |
+  | `server-logger`        | Logger and request context (trace ids)                                                                              |
+  | `client-api`           | Query and mutation wrappers that refresh the token on 401/403                                                       |
+  | `client-auth`          | React auth context and `useAuth`                                                                                    |
+  | `contract`             | Types the API and its clients share, such as `ApiResponse`                                                          |
+  | `server-moonboard-sdk` | Moonboard API client                                                                                                |
 
 ### Rules for `packages/`
 

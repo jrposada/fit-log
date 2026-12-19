@@ -29,4 +29,21 @@ export default [
       'simple-import-sort/exports': 'error',
     },
   },
+  {
+    // Backend code never imports frontend packages (see README, Rules for packages).
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          patterns: [
+            {
+              group: ['@jrposada/client-*', 'react', 'react-native'],
+              message:
+                'Backend code never imports frontend packages (see README, Rules for packages).',
+            },
+          ],
+        },
+      ],
+    },
+  },
 ];

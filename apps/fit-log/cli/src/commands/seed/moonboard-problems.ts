@@ -1,7 +1,7 @@
 import { createRequire } from 'module';
 import { fileURLToPath } from 'url';
 import path from 'path';
-import { MoonboardFetchResult } from '@jrposada/moonboard-sdk';
+import { MoonboardFetchResult } from '@jrposada/server-moonboard-sdk';
 
 export async function seedMoonboardProblems(): Promise<void> {
   const dataPath = path.resolve(

@@ -1,5 +1,5 @@
 import type { Command } from 'commander';
-import { MoonboardClient } from '@jrposada/moonboard-sdk';
+import { MoonboardClient } from '@jrposada/server-moonboard-sdk';
 
 export default function registerMoonboardCommand(program: Command): void {
   const moonboardCmd = program
