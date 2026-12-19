@@ -6,7 +6,7 @@ This is a multi-product monorepo (pnpm workspaces):
 ```
 apps/<product>/<part>   one product's packages, e.g. apps/fit-log/backend
 packages/<name>         code shared across products, e.g. packages/moonboard-sdk
-infra/                  the production stack every product shares (compose, Caddy, Keycloak realm)
+infra/                  the stacks every product shares: production (compose, Caddy, Keycloak realm) and local dev
 ```
 
 Packages are named for one job each (`api`, `auth`, `database`, `jobs`, `logger`), not for the library behind it; never add a core, common, utils or shared package (see the README). Code only one product uses lives in `apps/<product>/`; move it to `packages/` once a second product needs it. The sections below describe fit-log (`apps/fit-log/`).

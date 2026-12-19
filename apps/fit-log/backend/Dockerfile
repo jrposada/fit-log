@@ -136,7 +136,7 @@ ENV QT_QPA_PLATFORM=offscreen
 
 ##
 ## ---- dev ---------------------------------------------------------------
-## `docker-compose.yml`'s `backend` service targets this and bind-mounts the
+## `infra/docker-compose.dev.yml`'s `backend` service targets this and bind-mounts the
 ## repo at /repo — no source is baked into the image, so pnpm install + tsx
 ## watch run fresh (well, pnpm-cached) at every container start.
 ##
