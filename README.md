@@ -15,7 +15,6 @@ Private monorepo for jrposada's apps and their backends. The products share the 
 apps/
   fit-log/
     backend/        @jrposada/fit-log-backend
-    web/            @jrposada/fit-log-app-web
     mobile/         @jrposada/fit-log-app-mobile
     cli/            @jrposada/fit-log-cli
     shared/         @jrposada/fit-log-shared

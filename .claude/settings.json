@@ -8,11 +8,6 @@
       "Bash(pnpm --filter @jrposada/fit-log-app-mobile lint:types)",
       "Bash(pnpm --filter @jrposada/fit-log-app-mobile lint)",
 
-      "Bash(pnpm --filter @jrposada/fit-log-app-web lint:eslint)",
-      "Bash(pnpm --filter @jrposada/fit-log-app-web lint:format)",
-      "Bash(pnpm --filter @jrposada/fit-log-app-web lint:types)",
-      "Bash(pnpm --filter @jrposada/fit-log-app-web lint)",
-
       "Bash(pnpm --filter @jrposada/fit-log-backend lint:eslint)",
       "Bash(pnpm --filter @jrposada/fit-log-backend lint:format)",
       "Bash(pnpm --filter @jrposada/fit-log-backend lint:types)",
