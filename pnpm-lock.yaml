@@ -119,12 +119,24 @@ importers:
 
   apps/fit-log/backend:
     dependencies:
-      '@jrposada/backend-core':
-        specifier: workspace:*
-        version: link:../../../packages/backend-core
       '@jrposada/fit-log-shared':
         specifier: workspace:*
         version: link:../shared
+      '@jrposada/http-server':
+        specifier: workspace:*
+        version: link:../../../packages/http-server
+      '@jrposada/jobs':
+        specifier: workspace:*
+        version: link:../../../packages/jobs
+      '@jrposada/keycloak-auth':
+        specifier: workspace:*
+        version: link:../../../packages/keycloak-auth
+      '@jrposada/logger':
+        specifier: workspace:*
+        version: link:../../../packages/logger
+      '@jrposada/mongo':
+        specifier: workspace:*
+        version: link:../../../packages/mongo
       bullmq:
         specifier: ^6.1.1
         version: 6.1.1(ioredis@6.0.0)
@@ -213,12 +225,12 @@ importers:
       '@inquirer/prompts':
         specifier: 8.4.2
         version: 8.4.2(@types/node@22.19.18)
-      '@jrposada/backend-core':
-        specifier: workspace:*
-        version: link:../../../packages/backend-core
       '@jrposada/fit-log-shared':
         specifier: workspace:*
         version: link:../shared
+      '@jrposada/mongo':
+        specifier: workspace:*
+        version: link:../../../packages/mongo
       '@jrposada/moonboard-sdk':
         specifier: workspace:*
         version: link:../../../packages/moonboard-sdk
@@ -666,29 +678,47 @@ importers:
         specifier: 3.2.4
         version: 3.2.4(@types/node@22.19.18)(jiti@2.7.0)(lightningcss@1.32.0)(terser@5.47.1)(tsx@4.21.0)(yaml@2.9.1)
 
-  packages/backend-core:
+  packages/api-contract:
+    devDependencies:
+      '@eslint/js':
+        specifier: 'catalog:'
+        version: 9.39.4
+      eslint:
+        specifier: 'catalog:'
+        version: 9.39.4(jiti@2.7.0)
+      eslint-plugin-simple-import-sort:
+        specifier: 'catalog:'
+        version: 12.1.1(eslint@9.39.4(jiti@2.7.0))
+      globals:
+        specifier: 'catalog:'
+        version: 16.5.0
+      npm-run-all:
+        specifier: 'catalog:'
+        version: 4.1.5
+      prettier:
+        specifier: 'catalog:'
+        version: 3.8.3
+      typescript:
+        specifier: 'catalog:'
+        version: 6.0.3
+      typescript-eslint:
+        specifier: 'catalog:'
+        version: 8.59.2(eslint@9.39.4(jiti@2.7.0))(typescript@6.0.3)
+
+  packages/http-server:
     dependencies:
-      '@jrposada/common':
+      '@jrposada/api-contract':
         specifier: workspace:*
-        version: link:../common
+        version: link:../api-contract
+      '@jrposada/logger':
+        specifier: workspace:*
+        version: link:../logger
       cors:
         specifier: 2.8.6
         version: 2.8.6
       express:
         specifier: 4.22.1
         version: 4.22.1
-      ioredis:
-        specifier: ^6.0.0
-        version: 6.0.0
-      jsonwebtoken:
-        specifier: 9.0.3
-        version: 9.0.3
-      jwks-rsa:
-        specifier: 3.2.2
-        version: 3.2.2
-      mongoose:
-        specifier: 'catalog:'
-        version: 9.1.6
       zod:
         specifier: 'catalog:'
         version: 3.25.76
@@ -702,6 +732,80 @@ importers:
       '@types/express':
         specifier: 5.0.6
         version: 5.0.6
+      '@types/node':
+        specifier: 'catalog:'
+        version: 22.19.18
+      eslint:
+        specifier: 'catalog:'
+        version: 9.39.4(jiti@2.7.0)
+      eslint-plugin-simple-import-sort:
+        specifier: 'catalog:'
+        version: 12.1.1(eslint@9.39.4(jiti@2.7.0))
+      globals:
+        specifier: 'catalog:'
+        version: 16.5.0
+      npm-run-all:
+        specifier: 'catalog:'
+        version: 4.1.5
+      prettier:
+        specifier: 'catalog:'
+        version: 3.8.3
+      typescript:
+        specifier: 'catalog:'
+        version: 6.0.3
+      typescript-eslint:
+        specifier: 'catalog:'
+        version: 8.59.2(eslint@9.39.4(jiti@2.7.0))(typescript@6.0.3)
+
+  packages/jobs:
+    dependencies:
+      '@jrposada/logger':
+        specifier: workspace:*
+        version: link:../logger
+      ioredis:
+        specifier: ^6.0.0
+        version: 6.0.0
+    devDependencies:
+      '@eslint/js':
+        specifier: 'catalog:'
+        version: 9.39.4
+      '@types/node':
+        specifier: 'catalog:'
+        version: 22.19.18
+      eslint:
+        specifier: 'catalog:'
+        version: 9.39.4(jiti@2.7.0)
+      eslint-plugin-simple-import-sort:
+        specifier: 'catalog:'
+        version: 12.1.1(eslint@9.39.4(jiti@2.7.0))
+      globals:
+        specifier: 'catalog:'
+        version: 16.5.0
+      npm-run-all:
+        specifier: 'catalog:'
+        version: 4.1.5
+      prettier:
+        specifier: 'catalog:'
+        version: 3.8.3
+      typescript:
+        specifier: 'catalog:'
+        version: 6.0.3
+      typescript-eslint:
+        specifier: 'catalog:'
+        version: 8.59.2(eslint@9.39.4(jiti@2.7.0))(typescript@6.0.3)
+
+  packages/keycloak-auth:
+    dependencies:
+      jsonwebtoken:
+        specifier: 9.0.3
+        version: 9.0.3
+      jwks-rsa:
+        specifier: 3.2.2
+        version: 3.2.2
+    devDependencies:
+      '@eslint/js':
+        specifier: 'catalog:'
+        version: 9.39.4
       '@types/jsonwebtoken':
         specifier: 9.0.10
         version: 9.0.10
@@ -730,11 +834,51 @@ importers:
         specifier: 'catalog:'
         version: 8.59.2(eslint@9.39.4(jiti@2.7.0))(typescript@6.0.3)
 
-  packages/common:
+  packages/logger:
     devDependencies:
       '@eslint/js':
         specifier: 'catalog:'
         version: 9.39.4
+      '@types/node':
+        specifier: 'catalog:'
+        version: 22.19.18
+      eslint:
+        specifier: 'catalog:'
+        version: 9.39.4(jiti@2.7.0)
+      eslint-plugin-simple-import-sort:
+        specifier: 'catalog:'
+        version: 12.1.1(eslint@9.39.4(jiti@2.7.0))
+      globals:
+        specifier: 'catalog:'
+        version: 16.5.0
+      npm-run-all:
+        specifier: 'catalog:'
+        version: 4.1.5
+      prettier:
+        specifier: 'catalog:'
+        version: 3.8.3
+      typescript:
+        specifier: 'catalog:'
+        version: 6.0.3
+      typescript-eslint:
+        specifier: 'catalog:'
+        version: 8.59.2(eslint@9.39.4(jiti@2.7.0))(typescript@6.0.3)
+
+  packages/mongo:
+    dependencies:
+      '@jrposada/logger':
+        specifier: workspace:*
+        version: link:../logger
+      mongoose:
+        specifier: 'catalog:'
+        version: 9.1.6
+    devDependencies:
+      '@eslint/js':
+        specifier: 'catalog:'
+        version: 9.39.4
+      '@types/node':
+        specifier: 'catalog:'
+        version: 22.19.18
       eslint:
         specifier: 'catalog:'
         version: 9.39.4(jiti@2.7.0)
@@ -6510,11 +6654,6 @@ packages:
     resolution: {integrity: sha512-BR7VvDCVHO+q2xBEWskxS6DJE1qRnb7DxzUrogb71CWoSficBxYsiAGd+Kl0mmq/MprG9yArRkyrQxTO6XjMzA==}
     hasBin: true
 
-  semver@7.7.4:
-    resolution: {integrity: sha512-vFKC2IEtQnVhpT78h1Yp8wzwrf8CM+MzKMHGJZfBtzhZNycRFnXsHk6E5TxIkkMsgNS7mdX3AGB7x2QM2di4lA==}
-    engines: {node: '>=10'}
-    hasBin: true
-
   semver@7.8.5:
     resolution: {integrity: sha512-Y7/KDsb8LjooZpwaqGyulO6DQlksgCncchHGk+sZIY4SBvUocMBEFH5Ur1fI4dV+Jvl0w6cjvucaIi40puRioA==}
     engines: {node: '>=10'}
@@ -8329,7 +8468,7 @@ snapshots:
       globals: 14.0.0
       ignore: 5.3.2
       import-fresh: 3.3.1
-      js-yaml: 4.1.1
+      js-yaml: 4.3.3
       minimatch: 3.1.5
       strip-json-comments: 3.1.1
     transitivePeerDependencies:
@@ -8727,7 +8866,7 @@ snapshots:
     dependencies:
       '@babel/code-frame': 7.29.0
       chalk: 4.1.2
-      js-yaml: 4.1.1
+      js-yaml: 4.3.3
 
   '@faker-js/faker@10.4.0': {}
 
@@ -9429,9 +9568,7 @@ snapshots:
       metro-runtime: 0.87.1
     transitivePeerDependencies:
       - '@babel/core'
-      - bufferutil
       - supports-color
-      - utf-8-validate
 
   '@react-native/normalize-colors@0.88.1': {}
 
@@ -12350,7 +12487,7 @@ snapshots:
       lodash.isstring: 4.0.1
       lodash.once: 4.1.1
       ms: 2.1.3
-      semver: 7.7.4
+      semver: 7.8.5
 
   jsx-ast-utils@3.3.5:
     dependencies:
@@ -13812,8 +13949,6 @@ snapshots:
   semver@5.7.2: {}
 
   semver@6.3.1: {}
-
-  semver@7.7.4: {}
 
   semver@7.8.5: {}
 

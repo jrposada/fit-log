@@ -1,9 +1,9 @@
-import { toRequestHandler } from '@jrposada/backend-core/api/to-request-handler';
 import type {
   TrainingSessionsGetQuery,
   TrainingSessionsGetResponse,
 } from '@jrposada/fit-log-shared/models/training-sessions/training-sessions-get';
 import { assert } from '@jrposada/fit-log-shared/utils/assert';
+import { toRequestHandler } from '@jrposada/http-server/to-request-handler';
 import { Types } from 'mongoose';
 
 import type { TrainingSessionsCursor } from '../../../services/training-session.ts';

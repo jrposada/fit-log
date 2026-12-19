@@ -1,5 +1,5 @@
-import Keycloak from '@jrposada/backend-core/auth/keycloak';
-import Logger from '@jrposada/backend-core/logger';
+import Keycloak from '@jrposada/keycloak-auth/keycloak';
+import Logger from '@jrposada/logger/logger';
 import type { NextFunction, Request, Response } from 'express';
 
 import { User } from '../../data/models/user.ts';

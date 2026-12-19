@@ -36,8 +36,12 @@ services:
       - repo-node-modules:/repo/node_modules
       - backend-node-modules:/repo/apps/fit-log/backend/node_modules
       - shared-node-modules:/repo/apps/fit-log/shared/node_modules
-      - common-node-modules:/repo/packages/common/node_modules
-      - backend-core-node-modules:/repo/packages/backend-core/node_modules
+      - logger-node-modules:/repo/packages/logger/node_modules
+      - api-contract-node-modules:/repo/packages/api-contract/node_modules
+      - http-server-node-modules:/repo/packages/http-server/node_modules
+      - keycloak-auth-node-modules:/repo/packages/keycloak-auth/node_modules
+      - mongo-node-modules:/repo/packages/mongo/node_modules
+      - jobs-node-modules:/repo/packages/jobs/node_modules
       - pnpm-store:/pnpm-store
     depends_on:
       database:
@@ -131,9 +135,17 @@ volumes:
     external: false
   shared-node-modules:
     external: false
-  common-node-modules:
+  logger-node-modules:
     external: false
-  backend-core-node-modules:
+  api-contract-node-modules:
+    external: false
+  http-server-node-modules:
+    external: false
+  keycloak-auth-node-modules:
+    external: false
+  mongo-node-modules:
+    external: false
+  jobs-node-modules:
     external: false
   pnpm-store:
     external: false

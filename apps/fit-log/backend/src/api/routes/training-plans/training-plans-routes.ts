@@ -1,7 +1,7 @@
-import { logRequest } from '@jrposada/backend-core/api/middlewares/log-request';
-import { logResponse } from '@jrposada/backend-core/api/middlewares/log-response';
-import { validateParams } from '@jrposada/backend-core/api/middlewares/validate-params';
 import { trainingPlansGetByIdParamsSchema } from '@jrposada/fit-log-shared/models/training-plans/training-plans-get-by-id';
+import { logRequest } from '@jrposada/http-server/middlewares/log-request';
+import { logResponse } from '@jrposada/http-server/middlewares/log-response';
+import { validateParams } from '@jrposada/http-server/middlewares/validate-params';
 import type { Router } from 'express';
 
 import { authenticate } from '../../middlewares/authenticate.ts';

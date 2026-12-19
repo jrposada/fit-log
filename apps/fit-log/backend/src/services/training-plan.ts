@@ -1,4 +1,4 @@
-import ResourceNotFound from '@jrposada/backend-core/errors/not-found-error';
+import ResourceNotFound from '@jrposada/http-server/errors/not-found-error';
 
 import type { ITrainingPlan } from '../data/models/training-plan.ts';
 import { TrainingPlan } from '../data/models/training-plan.ts';

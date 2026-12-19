@@ -1,9 +1,9 @@
-import { toRequestHandler } from '@jrposada/backend-core/api/to-request-handler';
 import type {
   BenchmarkResultsDeleteParams,
   BenchmarkResultsDeleteResponse,
 } from '@jrposada/fit-log-shared/models/benchmark-results/benchmark-results-delete';
 import { assert } from '@jrposada/fit-log-shared/utils/assert';
+import { toRequestHandler } from '@jrposada/http-server/to-request-handler';
 
 import { deleteBenchmarkResult } from '../../../services/benchmark-result.ts';
 

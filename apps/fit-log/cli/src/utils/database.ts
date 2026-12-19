@@ -1,4 +1,4 @@
-import { createDatabase } from '@jrposada/backend-core/data/database';
+import { createDatabase } from '@jrposada/mongo/database';
 
 const database = createDatabase();
 

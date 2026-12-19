@@ -1,9 +1,9 @@
-import type { WithDepopulatedRefs } from '@jrposada/backend-core/data/with-depopulated-refs';
-import type { WithPopulatedRefs } from '@jrposada/backend-core/data/with-populated-refs';
-import type { WithRequiredRefs } from '@jrposada/backend-core/data/with-required-refs';
 import type { WithDepopulatedOwnership } from '@jrposada/fit-log-shared/models/auth/with-ownership';
 import type { Sector } from '@jrposada/fit-log-shared/models/sectors/sector';
 import type { SectorsPutRequest } from '@jrposada/fit-log-shared/models/sectors/sectors-put';
+import type { WithDepopulatedRefs } from '@jrposada/mongo/with-depopulated-refs';
+import type { WithPopulatedRefs } from '@jrposada/mongo/with-populated-refs';
+import type { WithRequiredRefs } from '@jrposada/mongo/with-required-refs';
 import { Types } from 'mongoose';
 
 import type { WithRequiredOwnership } from '../../data/models/_collaborator.ts';

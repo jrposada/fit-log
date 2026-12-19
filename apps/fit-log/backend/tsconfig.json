@@ -28,6 +28,10 @@
   "include": ["src"],
   "references": [
     { "path": "../shared" },
-    { "path": "../../../packages/backend-core" }
+    { "path": "../../../packages/http-server" },
+    { "path": "../../../packages/jobs" },
+    { "path": "../../../packages/keycloak-auth" },
+    { "path": "../../../packages/logger" },
+    { "path": "../../../packages/mongo" }
   ]
 }

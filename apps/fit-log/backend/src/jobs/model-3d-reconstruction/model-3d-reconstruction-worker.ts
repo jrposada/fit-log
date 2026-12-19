@@ -1,10 +1,10 @@
-import { createBullMqRedisConnection } from '@jrposada/backend-core/jobs/redis';
-import type { Lifecycle } from '@jrposada/backend-core/lifecycle';
-import Logger from '@jrposada/backend-core/logger';
+import { createBullMqRedisConnection } from '@jrposada/jobs/redis';
+import Logger from '@jrposada/logger/logger';
 import type { Job } from 'bullmq';
 import { Worker } from 'bullmq';
 import fs from 'fs/promises';
 
+import type { Lifecycle } from '../../infrastructure/lifecycle.ts';
 import {
   completeModel3dReconstruction,
   failModel3dReconstruction,

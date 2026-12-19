@@ -1,6 +1,6 @@
-import type { EntityAttributes } from '@jrposada/backend-core/data/entity-attributes';
-import { upsertDocument } from '@jrposada/backend-core/data/upsert-document';
-import ResourceNotFound from '@jrposada/backend-core/errors/not-found-error';
+import ResourceNotFound from '@jrposada/http-server/errors/not-found-error';
+import type { EntityAttributes } from '@jrposada/mongo/entity-attributes';
+import { upsertDocument } from '@jrposada/mongo/upsert-document';
 import { Types } from 'mongoose';
 
 import type { IWorkout } from '../data/models/workout.ts';

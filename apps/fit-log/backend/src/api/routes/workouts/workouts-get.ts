@@ -1,9 +1,9 @@
-import { toRequestHandler } from '@jrposada/backend-core/api/to-request-handler';
 import type {
   WorkoutsGetQuery,
   WorkoutsGetResponse,
 } from '@jrposada/fit-log-shared/models/workout/workout-get';
 import { assert } from '@jrposada/fit-log-shared/utils/assert';
+import { toRequestHandler } from '@jrposada/http-server/to-request-handler';
 import { Types } from 'mongoose';
 
 import type { WorkoutsCursor } from '../../../services/workout.ts';

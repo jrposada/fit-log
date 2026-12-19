@@ -1,9 +1,9 @@
-import type { WithPopulatedRefs } from '@jrposada/backend-core/data/with-populated-refs';
-import type { WithRequiredRefs } from '@jrposada/backend-core/data/with-required-refs';
 import type {
   Collaborator,
   DepopulatedCollaborator,
 } from '@jrposada/fit-log-shared/models/auth/with-ownership';
+import type { WithPopulatedRefs } from '@jrposada/mongo/with-populated-refs';
+import type { WithRequiredRefs } from '@jrposada/mongo/with-required-refs';
 
 import type {
   CollaboratorRequiredRefs,

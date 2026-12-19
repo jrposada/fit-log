@@ -1,9 +1,9 @@
-import { toRequestHandler } from '@jrposada/backend-core/api/to-request-handler';
 import type {
   ClimbHistoryProjectRequest,
   ClimbHistoryProjectResponse,
 } from '@jrposada/fit-log-shared/models/climb-histories/climb-histories-project';
 import { assert } from '@jrposada/fit-log-shared/utils/assert';
+import { toRequestHandler } from '@jrposada/http-server/to-request-handler';
 
 import { setClimbHistoryProject } from '../../../services/climb-history.ts';
 import { toApiClimbHistory } from '../../mappers/climb-histories.ts';

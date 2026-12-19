@@ -1,9 +1,9 @@
-import { toRequestHandler } from '@jrposada/backend-core/api/to-request-handler';
 import type {
   TrainingSessionsGetByIdParams,
   TrainingSessionsGetByIdResponse,
 } from '@jrposada/fit-log-shared/models/training-sessions/training-sessions-get-by-id';
 import { assert } from '@jrposada/fit-log-shared/utils/assert';
+import { toRequestHandler } from '@jrposada/http-server/to-request-handler';
 
 import { getTrainingSessionById } from '../../../services/training-session.ts';
 import { toApiTrainingSession } from '../../mappers/training-sessions.ts';

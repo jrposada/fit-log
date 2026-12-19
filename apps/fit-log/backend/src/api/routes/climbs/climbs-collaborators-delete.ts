@@ -1,7 +1,7 @@
-import { toRequestHandler } from '@jrposada/backend-core/api/to-request-handler';
 import type { CollaboratorDeleteParams } from '@jrposada/fit-log-shared/models/auth/collaborator-delete';
 import type { ClimbsCollaboratorsResponse } from '@jrposada/fit-log-shared/models/climbs/climbs-collaborators';
 import { assert } from '@jrposada/fit-log-shared/utils/assert';
+import { toRequestHandler } from '@jrposada/http-server/to-request-handler';
 
 import { removeClimbCollaborator } from '../../../services/climb.ts';
 import { toApiClimb } from '../../mappers/climbs.ts';

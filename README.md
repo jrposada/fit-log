@@ -21,20 +21,37 @@ apps/
     shared/         @jrposada/fit-log-shared
     shared-react/   @jrposada/fit-log-shared-react
 packages/
-  backend-core/     @jrposada/backend-core
-  common/           @jrposada/common
+  api-contract/     @jrposada/api-contract
+  http-server/      @jrposada/http-server
+  jobs/             @jrposada/jobs
+  keycloak-auth/    @jrposada/keycloak-auth
+  logger/           @jrposada/logger
+  mongo/            @jrposada/mongo
   moonboard-sdk/    @jrposada/moonboard-sdk
 ```
 
 - `apps/<product>/<part>` holds one product's packages, including libraries only that product uses.
-- `packages/<name>` holds code shared across products.
-  - `backend-core`: what every backend runs on: the Express server and `/health`, logger and trace ids, HTTP errors, request validation, Keycloak token checks, the Mongo connection and helpers, Redis and the jobs manager.
-  - `common`: code for backends and frontends alike, such as `assert`, `batch` and the API response type.
+- `packages/<name>` holds code shared across products, one job per package:
+
+  | Package         | What it does                                                            |
+  | --------------- | ----------------------------------------------------------------------- |
+  | `logger`        | Logger and request context (trace ids)                                  |
+  | `http-server`   | Express server, `/health`, `HttpError`, request handler and middlewares |
+  | `keycloak-auth` | Keycloak JWT verification                                               |
+  | `mongo`         | Mongo connection, upsert and refs helpers                               |
+  | `jobs`          | Redis connection and BullMQ jobs manager                                |
+  | `api-contract`  | Types the API and its clients share, such as the response envelope      |
+
+### Rules for `packages/`
+
+1. A package is named for what it does. If the only honest name is core, common, utils, shared or misc, it doesn't become a package.
+2. Only product-agnostic code moves here. Packages never import from `apps/`.
+3. Small helpers stay with the code that uses them instead of getting a package of their own.
 
 ## Adding a product
 
 1. Create its packages under `apps/<product>/<part>`, named `@jrposada/<product>-<part>`.
-2. Build its backend on `@jrposada/backend-core` (see `apps/fit-log/backend/src/index.ts` and `src/api/server.ts`). Keep code only that product uses inside `apps/<product>/`. Move code to `packages/<name>` once a second product needs it.
+2. Build its backend on the packages above (see `apps/fit-log/backend/src/index.ts` and `src/api/server.ts`). Keep code only that product uses inside `apps/<product>/`. Move code to `packages/<name>` once a second product needs it.
 3. Run `pnpm install`. The workspace globs (`apps/*/*`, `packages/*`) already pick up the new packages.
 4. New packages are never released by default: `ignorePackages` in `.multi-releaserc.json` ignores everything but `apps/fit-log/backend`. To release a deployable (for example `apps/dow4/backend`), change the globs so they skip it (e.g. replace `apps/!(fit-log)/**` with `apps/!(fit-log|dow4)/**` and add `apps/dow4/!(backend)`). Then add a `rootFiles` entry for its shared code, and give it its own image and deploy jobs in `.github/workflows/release.yml`.
 

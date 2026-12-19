@@ -1,7 +1,7 @@
-import { createServer as createCoreServer } from '@jrposada/backend-core/api/server';
-import type { Lifecycle } from '@jrposada/backend-core/lifecycle';
+import { createServer as createCoreServer } from '@jrposada/http-server/server';
 import express from 'express';
 
+import type { Lifecycle } from '../infrastructure/lifecycle.ts';
 import { FilesService } from '../services/files.ts';
 import { router } from './routes/router.ts';
 

@@ -29,8 +29,12 @@
     "lint": "run-p lint:*"
   },
   "dependencies": {
-    "@jrposada/backend-core": "workspace:*",
     "@jrposada/fit-log-shared": "workspace:*",
+    "@jrposada/http-server": "workspace:*",
+    "@jrposada/jobs": "workspace:*",
+    "@jrposada/keycloak-auth": "workspace:*",
+    "@jrposada/logger": "workspace:*",
+    "@jrposada/mongo": "workspace:*",
     "bullmq": "^6.1.1",
     "cors": "2.8.6",
     "dotenv": "catalog:",

@@ -1,6 +1,3 @@
-import type { WithPopulatedRefs } from '@jrposada/backend-core/data/with-populated-refs';
-import type { WithRequiredRefs } from '@jrposada/backend-core/data/with-required-refs';
-import ResourceNotFound from '@jrposada/backend-core/errors/not-found-error';
 import { GRADE_OPTIONS } from '@jrposada/fit-log-shared/common/climbs/grades';
 import type { ClimbHistoriesGetQueryStatus } from '@jrposada/fit-log-shared/models/climb-histories/climb-histories-get';
 import type {
@@ -8,6 +5,9 @@ import type {
   ClimbHistoriesStatsResponse,
 } from '@jrposada/fit-log-shared/models/climb-histories/climb-histories-stats';
 import { assert } from '@jrposada/fit-log-shared/utils/assert';
+import ResourceNotFound from '@jrposada/http-server/errors/not-found-error';
+import type { WithPopulatedRefs } from '@jrposada/mongo/with-populated-refs';
+import type { WithRequiredRefs } from '@jrposada/mongo/with-required-refs';
 import type { MergeType } from 'mongoose';
 import { Types } from 'mongoose';
 

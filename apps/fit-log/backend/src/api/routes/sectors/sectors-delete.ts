@@ -1,9 +1,9 @@
-import { toRequestHandler } from '@jrposada/backend-core/api/to-request-handler';
 import type {
   SectorsDeleteParams,
   SectorsDeleteResponse,
 } from '@jrposada/fit-log-shared/models/sectors/sectors-delete';
 import { assert } from '@jrposada/fit-log-shared/utils/assert';
+import { toRequestHandler } from '@jrposada/http-server/to-request-handler';
 
 import { deleteSector } from '../../../services/sector.ts';
 

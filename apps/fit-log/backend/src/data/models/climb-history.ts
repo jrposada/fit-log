@@ -1,6 +1,6 @@
-import type { WithRefs } from '@jrposada/backend-core/data/with-refs';
 import type { ClimbHistoryStatus } from '@jrposada/fit-log-shared/common/climb-histories/climb-history-statuses';
 import { CLIMB_HISTORY_STATUSES } from '@jrposada/fit-log-shared/common/climb-histories/climb-history-statuses';
+import type { WithRefs } from '@jrposada/mongo/with-refs';
 import type { Document, Types, WithTimestamps } from 'mongoose';
 import { model, Schema } from 'mongoose';
 

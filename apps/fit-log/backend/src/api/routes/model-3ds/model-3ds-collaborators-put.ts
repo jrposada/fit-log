@@ -1,10 +1,10 @@
-import { toRequestHandler } from '@jrposada/backend-core/api/to-request-handler';
 import type {
   CollaboratorPutParams,
   CollaboratorPutRequest,
 } from '@jrposada/fit-log-shared/models/auth/collaborator-put';
 import type { Model3dsCollaboratorsResponse } from '@jrposada/fit-log-shared/models/model-3d/model-3ds-collaborators';
 import { assert } from '@jrposada/fit-log-shared/utils/assert';
+import { toRequestHandler } from '@jrposada/http-server/to-request-handler';
 
 import { addModel3dCollaborator } from '../../../services/model-3d.ts';
 import { toApiModel3d } from '../../mappers/model-3ds.ts';

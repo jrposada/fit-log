@@ -1,4 +1,4 @@
-import Logger from '@jrposada/backend-core/logger';
+import Logger from '@jrposada/logger/logger';
 import fs from 'fs/promises';
 import path from 'path';
 import sharp from 'sharp';

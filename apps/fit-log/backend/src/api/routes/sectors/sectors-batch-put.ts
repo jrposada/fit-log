@@ -1,9 +1,9 @@
-import { toRequestHandler } from '@jrposada/backend-core/api/to-request-handler';
 import type {
   SectorsBatchPutRequest,
   SectorsBatchPutResponse,
 } from '@jrposada/fit-log-shared/models/sectors/sectors-batch-put';
 import { assert } from '@jrposada/fit-log-shared/utils/assert';
+import { toRequestHandler } from '@jrposada/http-server/to-request-handler';
 
 import { batchUpsertSectors } from '../../../services/sector.ts';
 import { toApiSector, toUpsertSectorInput } from '../../mappers/sectors.ts';

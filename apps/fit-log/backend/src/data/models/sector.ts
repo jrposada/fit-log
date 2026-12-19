@@ -1,4 +1,4 @@
-import type { WithRefs } from '@jrposada/backend-core/data/with-refs';
+import type { WithRefs } from '@jrposada/mongo/with-refs';
 import type { Document, Types, WithTimestamps } from 'mongoose';
 import { model, Schema } from 'mongoose';
 

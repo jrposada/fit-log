@@ -1,9 +1,9 @@
-import { toRequestHandler } from '@jrposada/backend-core/api/to-request-handler';
 import type {
   LocationsDeleteParams,
   LocationsDeleteResponse,
 } from '@jrposada/fit-log-shared/models/locations/locations-delete';
 import { assert } from '@jrposada/fit-log-shared/utils/assert';
+import { toRequestHandler } from '@jrposada/http-server/to-request-handler';
 
 import { deleteLocation } from '../../../services/location.ts';
 

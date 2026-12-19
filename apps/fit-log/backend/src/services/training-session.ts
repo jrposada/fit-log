@@ -1,11 +1,11 @@
-import type { EntityAttributes } from '@jrposada/backend-core/data/entity-attributes';
-import type { WithRequiredRefs } from '@jrposada/backend-core/data/with-required-refs';
-import ResourceNotFound from '@jrposada/backend-core/errors/not-found-error';
-import ValidationError from '@jrposada/backend-core/errors/validation-error';
 import { GRADE_OPTIONS } from '@jrposada/fit-log-shared/common/climbs/grades';
 import { validatePlannedSession } from '@jrposada/fit-log-shared/common/training-plans/validate-planned-session';
 import type { SessionSummaryData } from '@jrposada/fit-log-shared/models/feed/feed';
 import type { TrainingSessionItemLog } from '@jrposada/fit-log-shared/models/training-sessions/training-session';
+import ResourceNotFound from '@jrposada/http-server/errors/not-found-error';
+import ValidationError from '@jrposada/http-server/errors/validation-error';
+import type { EntityAttributes } from '@jrposada/mongo/entity-attributes';
+import type { WithRequiredRefs } from '@jrposada/mongo/with-required-refs';
 import type { MergeType } from 'mongoose';
 import { Types } from 'mongoose';
 

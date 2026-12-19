@@ -1,6 +1,6 @@
-import type { WithRefs } from '@jrposada/backend-core/data/with-refs';
 import type { HoldType } from '@jrposada/fit-log-shared/common/climbs/holds';
 import { HOLD_TYPES } from '@jrposada/fit-log-shared/common/climbs/holds';
+import type { WithRefs } from '@jrposada/mongo/with-refs';
 import type { Document, Types, WithTimestamps } from 'mongoose';
 import { model, Schema } from 'mongoose';
 

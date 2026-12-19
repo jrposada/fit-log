@@ -159,20 +159,16 @@ WORKDIR /repo
 COPY pnpm-workspace.yaml pnpm-lock.yaml package.json ./
 COPY apps/fit-log/backend/package.json apps/fit-log/backend/package.json
 COPY apps/fit-log/shared/package.json apps/fit-log/shared/package.json
-COPY packages/common/package.json packages/common/package.json
-COPY packages/backend-core/package.json packages/backend-core/package.json
+# Shared packages (packages/*), whole: small, and new ones are picked up without editing this file.
+COPY packages packages
 
 RUN pnpm install --frozen-lockfile --filter @jrposada/fit-log-backend...
 
-COPY packages/common packages/common
-COPY packages/backend-core packages/backend-core
 COPY apps/fit-log/shared apps/fit-log/shared
 COPY apps/fit-log/backend apps/fit-log/backend
 
-RUN pnpm --filter @jrposada/common build
-RUN pnpm --filter @jrposada/backend-core build
-RUN pnpm --filter @jrposada/fit-log-shared build
-RUN pnpm --filter @jrposada/fit-log-backend build
+# The backend and every workspace package it depends on, dependencies first.
+RUN pnpm --filter "@jrposada/fit-log-backend..." run build
 
 ##
 ## ---- runtime -----------------------------------------------------------
@@ -203,20 +199,16 @@ WORKDIR /repo
 COPY pnpm-workspace.yaml pnpm-lock.yaml package.json ./
 COPY apps/fit-log/backend/package.json apps/fit-log/backend/package.json
 COPY apps/fit-log/shared/package.json apps/fit-log/shared/package.json
-COPY packages/common/package.json packages/common/package.json
-COPY packages/backend-core/package.json packages/backend-core/package.json
+# Shared packages (packages/*), whole: small, and new ones are picked up without editing this file.
+COPY packages packages
 
 RUN pnpm install --frozen-lockfile --filter @jrposada/fit-log-backend...
 
-COPY packages/common packages/common
-COPY packages/backend-core packages/backend-core
 COPY apps/fit-log/shared apps/fit-log/shared
 COPY apps/fit-log/backend apps/fit-log/backend
 
-RUN pnpm --filter @jrposada/common build
-RUN pnpm --filter @jrposada/backend-core build
-RUN pnpm --filter @jrposada/fit-log-shared build
-RUN pnpm --filter @jrposada/fit-log-backend build
+# The backend and every workspace package it depends on, dependencies first.
+RUN pnpm --filter "@jrposada/fit-log-backend..." run build
 
 ##
 ## ---- production --------------------------------------------------------

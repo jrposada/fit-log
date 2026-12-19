@@ -1,6 +1,6 @@
-import { toRequestHandler } from '@jrposada/backend-core/api/to-request-handler';
 import type { MeResponse } from '@jrposada/fit-log-shared/models/auth/me';
 import { assert } from '@jrposada/fit-log-shared/utils/assert';
+import { toRequestHandler } from '@jrposada/http-server/to-request-handler';
 
 import { toApiMe } from '../../mappers/me.ts';
 

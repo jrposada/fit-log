@@ -1,8 +1,3 @@
-import { logRequest } from '@jrposada/backend-core/api/middlewares/log-request';
-import { logResponse } from '@jrposada/backend-core/api/middlewares/log-response';
-import { validateBody } from '@jrposada/backend-core/api/middlewares/validate-body';
-import { validateParams } from '@jrposada/backend-core/api/middlewares/validate-params';
-import { validateQuery } from '@jrposada/backend-core/api/middlewares/validate-query';
 import { collaboratorDeleteParamsSchema } from '@jrposada/fit-log-shared/models/auth/collaborator-delete';
 import {
   collaboratorPutParamsSchema,
@@ -13,6 +8,11 @@ import { climbsGetQuerySchema } from '@jrposada/fit-log-shared/models/climbs/cli
 import { climbsGetByIdParamsSchema } from '@jrposada/fit-log-shared/models/climbs/climbs-get-by-id';
 import { climbsPutRequestSchema } from '@jrposada/fit-log-shared/models/climbs/climbs-put';
 import { climbsSearchQuerySchema } from '@jrposada/fit-log-shared/models/climbs/climbs-search';
+import { logRequest } from '@jrposada/http-server/middlewares/log-request';
+import { logResponse } from '@jrposada/http-server/middlewares/log-response';
+import { validateBody } from '@jrposada/http-server/middlewares/validate-body';
+import { validateParams } from '@jrposada/http-server/middlewares/validate-params';
+import { validateQuery } from '@jrposada/http-server/middlewares/validate-query';
 import type { Router } from 'express';
 
 import { authenticate } from '../../middlewares/authenticate.ts';

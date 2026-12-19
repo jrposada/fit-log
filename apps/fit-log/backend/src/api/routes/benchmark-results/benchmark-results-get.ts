@@ -1,9 +1,9 @@
-import { toRequestHandler } from '@jrposada/backend-core/api/to-request-handler';
 import type {
   BenchmarkResultsGetQuery,
   BenchmarkResultsGetResponse,
 } from '@jrposada/fit-log-shared/models/benchmark-results/benchmark-results-get';
 import { assert } from '@jrposada/fit-log-shared/utils/assert';
+import { toRequestHandler } from '@jrposada/http-server/to-request-handler';
 
 import { getBenchmarkResults } from '../../../services/benchmark-result.ts';
 import { toApiBenchmarkResult } from '../../mappers/benchmark-results.ts';

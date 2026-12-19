@@ -1,9 +1,9 @@
-import { toRequestHandler } from '@jrposada/backend-core/api/to-request-handler';
 import type {
   WorkoutsDeleteParams,
   WorkoutsDeleteResponse,
 } from '@jrposada/fit-log-shared/models/workout/workout-delete';
 import { assert } from '@jrposada/fit-log-shared/utils/assert';
+import { toRequestHandler } from '@jrposada/http-server/to-request-handler';
 
 import { deleteWorkout } from '../../../services/workout.ts';
 

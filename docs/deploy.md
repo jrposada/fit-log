@@ -5,7 +5,7 @@ Feature PRs are squash-merged into `beta`, which publishes prereleases without d
 Only the backend is released, as GitHub Release and git tag `fit-log-backend@X.Y.Z` (`fit-log-backend@X.Y.Z-beta.N` on `beta`). multi-semantic-release decides by commit type and path:
 
 - Commits under `apps/fit-log/backend` release by type: `feat` → minor, `fix` → patch, a breaking change → major. `docs`, `chore`, `ci` and the like release nothing.
-- Any commit that touches `apps/fit-log/shared`, `packages/common`, `packages/backend-core`, `.github/scripts/deploy-backend.sh` or `pnpm-workspace.yaml`, **whatever its type** (`chore` and `docs` included), releases a backend **patch**. A `feat` touching only shared is a patch too. A `pnpm-lock.yaml` change does the same, but only when it changes the backend's production dependencies.
+- Any commit that touches `apps/fit-log/shared`, the backend's packages under `packages/` (listed in `.multi-releaserc.json`), `.github/scripts/deploy-backend.sh` or `pnpm-workspace.yaml`, **whatever its type** (`chore` and `docs` included), releases a backend **patch**. A `feat` touching only shared is a patch too. A `pnpm-lock.yaml` change does the same, but only when it changes the backend's production dependencies.
 - Commits that touch only other paths release nothing.
 
 ## 1. Before you start

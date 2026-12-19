@@ -1,6 +1,6 @@
 import fs from 'node:fs/promises';
 
-import Logger from '@jrposada/backend-core/logger';
+import Logger from '@jrposada/logger/logger';
 import obj2gltf from 'obj2gltf';
 
 /**

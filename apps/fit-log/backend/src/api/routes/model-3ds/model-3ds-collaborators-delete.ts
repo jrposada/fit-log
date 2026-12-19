@@ -1,7 +1,7 @@
-import { toRequestHandler } from '@jrposada/backend-core/api/to-request-handler';
 import type { CollaboratorDeleteParams } from '@jrposada/fit-log-shared/models/auth/collaborator-delete';
 import type { Model3dsCollaboratorsResponse } from '@jrposada/fit-log-shared/models/model-3d/model-3ds-collaborators';
 import { assert } from '@jrposada/fit-log-shared/utils/assert';
+import { toRequestHandler } from '@jrposada/http-server/to-request-handler';
 
 import { removeModel3dCollaborator } from '../../../services/model-3d.ts';
 import { toApiModel3d } from '../../mappers/model-3ds.ts';

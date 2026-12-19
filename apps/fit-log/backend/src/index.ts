@@ -1,10 +1,10 @@
-import { createDatabase } from '@jrposada/backend-core/data/database';
-import { createJobsManager } from '@jrposada/backend-core/jobs/jobs-manager';
-import type { Lifecycle } from '@jrposada/backend-core/lifecycle';
-import Logger from '@jrposada/backend-core/logger';
+import { createJobsManager } from '@jrposada/jobs/jobs-manager';
+import Logger from '@jrposada/logger/logger';
+import { createDatabase } from '@jrposada/mongo/database';
 import dotenv from 'dotenv';
 
 import { createServer } from './api/server.ts';
+import type { Lifecycle } from './infrastructure/lifecycle.ts';
 import { registerQueues, registerWorkers } from './jobs/registry.ts';
 
 dotenv.config();

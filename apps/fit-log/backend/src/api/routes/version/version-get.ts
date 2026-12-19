@@ -1,4 +1,4 @@
-import { toRequestHandler } from '@jrposada/backend-core/api/to-request-handler';
+import { toRequestHandler } from '@jrposada/http-server/to-request-handler';
 
 import pkg from '../../../../package.json' with { type: 'json' };
 

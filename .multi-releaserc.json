@@ -9,8 +9,12 @@
   "rootFiles": {
     "files": [
       "apps/fit-log/shared",
-      "packages/common",
-      "packages/backend-core",
+      "packages/logger",
+      "packages/api-contract",
+      "packages/http-server",
+      "packages/keycloak-auth",
+      "packages/mongo",
+      "packages/jobs",
       ".github/scripts/deploy-backend.sh",
       "pnpm-lock.yaml",
       "pnpm-workspace.yaml"

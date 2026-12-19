@@ -1,7 +1,7 @@
-import type { EntityAttributes } from '@jrposada/backend-core/data/entity-attributes';
-import type { WithRequiredRefs } from '@jrposada/backend-core/data/with-required-refs';
-import ResourceNotFound from '@jrposada/backend-core/errors/not-found-error';
 import type { CollaboratorPermission } from '@jrposada/fit-log-shared/models/auth/with-ownership';
+import ResourceNotFound from '@jrposada/http-server/errors/not-found-error';
+import type { EntityAttributes } from '@jrposada/mongo/entity-attributes';
+import type { WithRequiredRefs } from '@jrposada/mongo/with-required-refs';
 import type { MergeType } from 'mongoose';
 import { Types } from 'mongoose';
 
