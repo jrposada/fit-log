@@ -1,4 +1,6 @@
-# Production stack for a single VM. Run from this directory:
+# Production stack for the platform, on a single VM: the shared Caddy, Mongo,
+# Redis and Keycloak, and one backend service per product. The release
+# workflow copies this folder to the VPS (/opt/fit-log/backend) and runs, there:
 #
 #   docker compose -f docker-compose.prod.yml --env-file .env.prod --env-file release.env up -d
 #
@@ -7,6 +9,12 @@
 #
 # Only caddy publishes ports; everything else is reachable only over the
 # compose network. See docs/infrastructure.md for the .env.prod variables.
+
+# Pinned: the volumes below are named <project>_<volume>, and the project was
+# "backend" (the VPS folder's name) before this file left apps/fit-log/backend.
+# Changing it, or moving the VPS folder without it, starts on empty volumes.
+name: backend
+
 services:
   caddy:
     image: caddy:2
@@ -18,19 +26,21 @@ services:
     environment:
       - FITLOG_HOST=${FITLOG_HOST}
     volumes:
-      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./caddy/Caddyfile:/etc/caddy/Caddyfile:ro
       - caddy-data:/data
       - caddy-config:/config
     depends_on:
-      - backend
+      - fit-log-backend
       - keycloak
 
-  backend:
+  fit-log-backend:
     image: ghcr.io/jrposada/fit-log-backend:${BACKEND_TAG:-latest}
     restart: unless-stopped
     env_file:
       - .env.prod
     volumes:
+      # fit-log's uploaded files. The volume keeps its old name so the
+      # existing files stay attached.
       - backend-data:/data
     depends_on:
       database:

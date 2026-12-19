@@ -9,6 +9,7 @@
   "rootFiles": {
     "files": [
       "apps/fit-log/shared",
+      "infra",
       "packages/api",
       "packages/auth",
       "packages/database",
