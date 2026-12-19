@@ -23,7 +23,8 @@
     "lint:types": "tsc --noEmit -p tsconfig.dev.json",
     "lint": "run-p lint:*",
     "android": "expo run:android",
-    "ios": "expo run:ios"
+    "ios": "expo run:ios",
+    "ios:device": "expo run:ios --device --configuration Release"
   },
   "dependencies": {
     "@expo-google-fonts/inter": "^0.4.2",

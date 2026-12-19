@@ -70,7 +70,7 @@ Uploaded files are served from `https://<host>/files/...` (the `imageUrl` return
 
 ## Mobile app build
 
-The app reads its backend URLs at build time (`EXPO_PUBLIC_*`), so it must be rebuilt after the host changes. Use these values in `apps/fit-log/mobile/.env` for the production build:
+The app reads its backend URLs at build time (`EXPO_PUBLIC_*`), so it must be rebuilt after the host changes. Use these values in `apps/fit-log/mobile/.env.production` (copy `.example.env.production`) for the production build:
 
 ```bash
 EXPO_PUBLIC_API_BASE_URL=https://api.jrposada.dev/api
@@ -79,7 +79,7 @@ EXPO_PUBLIC_KEYCLOAK_REALM="FIT Log"
 EXPO_PUBLIC_KEYCLOAK_CLIENT_ID=fit-log-mobile
 ```
 
-Then sign in on the device and upload an image to confirm the whole path.
+Then sign in on the device and upload an image to confirm the whole path. [mobile-release.md](mobile-release.md) has the steps to install it on an iPhone.
 
 ## Runbooks
 

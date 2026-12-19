@@ -1,0 +1,86 @@
+name: Mobile Android APK
+
+# Manual: builds a release APK of the fit-log app against the production backend
+# and uploads it as a workflow artifact, to install by hand (not a store release).
+# See docs/mobile-release.md.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mobile-android-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  apk:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: apps/fit-log/mobile
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - run: pnpm install --frozen-lockfile
+
+      # The production URLs are public. The release bundle reads .env.production.
+      - run: cp .example.env.production .env.production
+
+      # app.config.ts writes the Maps key into the Android manifest.
+      - name: Prebuild
+        env:
+          GOOGLE_MAPS_ANDROID_API_KEY: ${{ secrets.GOOGLE_MAPS_ANDROID_API_KEY }}
+        run: |
+          if [ -z "$GOOGLE_MAPS_ANDROID_API_KEY" ]; then
+            echo "::warning::GOOGLE_MAPS_ANDROID_API_KEY is not set: maps will be blank on Android."
+          fi
+          npx expo prebuild -p android --no-install
+
+      - run: ./gradlew assembleRelease --no-daemon
+        working-directory: apps/fit-log/mobile/android
+
+      # Gradle signs the release with the template's debug key. With the keystore
+      # secrets set, re-sign with the app's own key, so later APKs install as updates.
+      - name: Sign
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          apk=android/app/build/outputs/apk/release/app-release.apk
+          out="$RUNNER_TEMP/fit-log-${GITHUB_SHA::7}.apk"
+          if [ -z "$ANDROID_KEYSTORE_BASE64" ]; then
+            echo "::warning::ANDROID_KEYSTORE_BASE64 is not set: the APK is signed with the public debug key."
+            cp "$apk" "$out"
+          else
+            printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.jks"
+            apksigner=$(ls -d "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -n1)
+            "$apksigner" sign --ks "$RUNNER_TEMP/release.jks" \
+              --ks-pass env:ANDROID_KEYSTORE_PASSWORD --ks-key-alias "$ANDROID_KEY_ALIAS" \
+              --key-pass env:ANDROID_KEY_PASSWORD --out "$out" "$apk"
+            rm "$RUNNER_TEMP/release.jks"
+          fi
+          echo "APK=$out" >> "$GITHUB_ENV"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fit-log-android-${{ github.sha }}
+          path: ${{ env.APK }}
+          retention-days: 30
