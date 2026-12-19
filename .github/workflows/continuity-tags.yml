@@ -1,7 +1,8 @@
 name: Continuity tags (one-off)
 
-# One-off: pushes the fit-log-backend@ continuity tags and their semantic-release
-# notes (docs/infrastructure.md, "Switch to per-app release tags", step 2).
+# One-off: creates the missing fit-log-backend@0.1.1-beta.1 continuity tag
+# (docs/infrastructure.md, "Switch to per-app release tags", step 2) through the
+# REST API. The other tag and both notes were pushed by the previous run.
 # Runs only on this temporary branch, which is deleted afterwards.
 on:
   push:
@@ -14,23 +15,12 @@ jobs:
   tags:
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-
-      - name: Create and push tags and notes
+      - name: Create fit-log-backend@0.1.1-beta.1
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
         run: |
           set -euo pipefail
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git fetch origin 'refs/notes/*:refs/notes/*'
-          test "$(git rev-parse 'v0.1.0^{commit}')" = "$(git rev-parse 4b65bc1)"
-          test "$(git rev-parse 'v0.1.1-beta.1^{commit}')" = "$(git rev-parse 40b6b78)"
-          git tag fit-log-backend@0.1.0 4b65bc1
-          git tag fit-log-backend@0.1.1-beta.1 40b6b78
-          git notes --ref 'semantic-release-fit-log-backend@0.1.0' add -m '{"channels":[null]}' 4b65bc1
-          git notes --ref 'semantic-release-fit-log-backend@0.1.1-beta.1' add -m '{"channels":["beta"]}' 40b6b78
-          git push origin fit-log-backend@0.1.0 fit-log-backend@0.1.1-beta.1 \
-            'refs/notes/semantic-release-fit-log-backend@0.1.0' \
-            'refs/notes/semantic-release-fit-log-backend@0.1.1-beta.1'
-          git ls-remote origin 'refs/tags/fit-log-backend@*' 'refs/notes/semantic-release-fit-log-backend@*'
+          sha=$(gh api "repos/$REPO/commits/40b6b78" --jq .sha)
+          gh api -X POST "repos/$REPO/git/refs" -f ref='refs/tags/fit-log-backend@0.1.1-beta.1' -f sha="$sha"
+          gh api "repos/$REPO/git/matching-refs/tags/fit-log-backend@" --jq '.[]|[.ref,.object.sha]|@tsv'
