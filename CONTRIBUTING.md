@@ -54,6 +54,8 @@ export PATH="$PATH:/Applications/Docker.app/Contents/Resources/bin/"
 pnpm --filter <app-name> dev
 ```
 
+   The backend's `dev` first starts the local stack (Mongo, Redis, Keycloak, OpenSearch) from `infra/docker-compose.dev.yml`, reading `apps/fit-log/backend/.env`. To run the backend itself in a container with the 3D reconstruction toolchain, use `pnpm --filter @jrposada/fit-log-backend docker:dev`.
+
 5. Initialize local database
 
 ```

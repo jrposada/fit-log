@@ -1,5 +1,15 @@
+# Local dev stack: Mongo (single-node replica set), Redis, Keycloak and
+# OpenSearch, plus an opt-in fit-log backend container. Production lives in
+# docker-compose.prod.yml. Run from the fit-log backend, which owns the .env
+# this reads (compose interpolation needs it passed with --env-file):
+#
+#   pnpm --filter @jrposada/fit-log-backend dev:db
+#
+# The project name stays `fit-log` so existing local volumes are kept.
+name: fit-log
+
 services:
-  # Runs the backend with tsx watch against your live source (bind-mounted
+  # Runs the fit-log backend with tsx watch against your live source (bind-mounted
   # below), but inside the `dev` image target — which carries colmap/ffmpeg/
   # OpenMVS. Opt-in: `pnpm dev`/`dev:server` still run the backend directly
   # on the host and don't need any of this. Reach for this service when you
@@ -7,11 +17,11 @@ services:
   backend:
     container_name: backend
     build:
-      context: ../../..
+      context: ..
       dockerfile: apps/fit-log/backend/Dockerfile
       target: dev
     env_file:
-      - .env
+      - ../apps/fit-log/backend/.env
     environment:
       # Compose-internal service DNS names, overriding whatever .env has
       # (host-oriented, e.g. localhost/LAN IP) for these two. Everything
@@ -32,7 +42,7 @@ services:
     ports:
       - '3100:3100'
     volumes:
-      - ../../..:/repo
+      - ..:/repo
       - repo-node-modules:/repo/node_modules
       - backend-node-modules:/repo/apps/fit-log/backend/node_modules
       - shared-node-modules:/repo/apps/fit-log/shared/node_modules
@@ -91,7 +101,7 @@ services:
       - KC_HOSTNAME_URL=${KEYCLOAK_ENDPOINT}
     volumes:
       - keycloak-data:/opt/keycloak/data
-      - ./keycloak/realm-export.json:/opt/keycloak/data/import/realm-export.json
+      - ./keycloak/realm-export.dev.json:/opt/keycloak/data/import/realm-export.json
 
   opensearch-local:
     container_name: opensearch-local
