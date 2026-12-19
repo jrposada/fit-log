@@ -157,12 +157,19 @@ jobs:
             StrictHostKeyChecking yes
           EOF
 
-      # Releases cut before the monorepo restructure keep the backend in packages/backend.
+      # Older releases keep these files in apps/fit-log/backend (or, before the
+      # monorepo restructure, packages/backend), with the Caddyfile in deploy/.
+      # Each release's deploy-backend.sh reads the layout it was cut with.
       - name: Copy deploy files
         run: |
-          dir=apps/fit-log/backend; [ -d "$dir" ] || dir=packages/backend
-          tar -C "$dir" -czf - docker-compose.prod.yml deploy/Caddyfile keycloak/realm-export.prod.json \
-            | ssh vps 'tar -xzf - -C /opt/fit-log/backend'
+          if [ -f infra/docker-compose.prod.yml ]; then
+            tar -C infra -czf - docker-compose.prod.yml caddy/Caddyfile keycloak/realm-export.prod.json \
+              | ssh vps 'tar -xzf - -C /opt/fit-log/backend'
+          else
+            dir=apps/fit-log/backend; [ -d "$dir" ] || dir=packages/backend
+            tar -C "$dir" -czf - docker-compose.prod.yml deploy/Caddyfile keycloak/realm-export.prod.json \
+              | ssh vps 'tar -xzf - -C /opt/fit-log/backend'
+          fi
 
       - name: Deploy
         run: |

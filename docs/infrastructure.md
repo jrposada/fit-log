@@ -8,13 +8,15 @@ The production backend runs as a docker compose stack on a Hostinger VPS (KVM 1:
 
 | Path                   | Served by                |
 | ---------------------- | ------------------------ |
-| `https://<host>/api`   | backend                  |
-| `https://<host>/files` | backend (uploaded files) |
+| `https://<host>/api`   | fit-log backend          |
+| `https://<host>/files` | fit-log backend (files)  |
 | `https://<host>/auth`  | Keycloak                 |
 
 Only Caddy publishes ports (80, 443). Mongo, Redis, Postgres and Keycloak are reachable only over the compose network. Caddy obtains and renews the TLS certificate itself; there is nothing else to install.
 
-Files: `apps/fit-log/backend/docker-compose.prod.yml`, `apps/fit-log/backend/deploy/Caddyfile`, `apps/fit-log/backend/keycloak/realm-export.prod.json`.
+The stack is the platform's, not one product's, and lives in `infra/`: `infra/docker-compose.prod.yml`, `infra/caddy/Caddyfile` and `infra/keycloak/realm-export.prod.json`. Caddy, Mongo, Redis and Keycloak run once and are shared. Each product adds its own backend service (`fit-log-backend` today), its routes in the Caddyfile, and its own Mongo database.
+
+On the VPS the stack still runs from `/opt/fit-log/backend`. The compose file pins the project name to `backend` (`name: backend`), so its volumes stay `backend_<volume>` wherever the folder is. Moving the folder later (for example to `/opt/platform`) only needs the files and `.env.prod` moved, plus the path updated in `release.yml` and `deploy-backend.sh`.
 
 The backend image is `ghcr.io/jrposada/fit-log-backend`. The **Release** workflow (`.github/workflows/release.yml`) builds it; it is never built on the VPS. Every release is tagged `:X.Y.Z`; `:latest` is the last `main` release and `:beta` the last `beta` prerelease. The GHCR package is public, so the VPS pulls it without `docker login`.
 

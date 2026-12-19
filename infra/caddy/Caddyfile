@@ -1,17 +1,17 @@
-# Single public entry point for the production stack (docker-compose.prod.yml).
-# `handle` (not `handle_path`) keeps the path prefix: the backend serves
+# Single public entry point for the production stack (infra/docker-compose.prod.yml).
+# `handle` (not `handle_path`) keeps the path prefix: fit-log's backend serves
 # /api and /files itself, and Keycloak runs under KC_HTTP_RELATIVE_PATH=/auth.
 # reverse_proxy sets X-Forwarded-For/Proto/Host, which Keycloak reads
 # (KC_PROXY_HEADERS=xforwarded).
 {$FITLOG_HOST} {
 	handle /health {
-		reverse_proxy backend:3100
+		reverse_proxy fit-log-backend:3100
 	}
 	handle /api* {
-		reverse_proxy backend:3100
+		reverse_proxy fit-log-backend:3100
 	}
 	handle /files* {
-		reverse_proxy backend:3100
+		reverse_proxy fit-log-backend:3100
 	}
 	handle /auth* {
 		reverse_proxy keycloak:8080
