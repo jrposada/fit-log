@@ -1,6 +1,10 @@
 # Training plans
 
 Date: 2026-10-23
+
+> **Status: built** (2026-10-23, commits `2e4402b` to `1e85df6`): plan catalog
+> and seed command, enrollment, today card, plan overview, planned session
+> detail with per-set item logging.
 Source: `climbing-plan-brief.md`, `climbing-plan.json`
 
 ## Goal
