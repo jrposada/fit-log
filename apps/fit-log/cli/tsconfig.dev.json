@@ -12,8 +12,8 @@
         "../../../packages/server/database/src/*"
       ],
       "@jrposada/fit-log-shared/*": ["../shared/src/*"],
-      "@jrposada/moonboard-sdk": [
-        "../../../packages/moonboard-sdk/src/index.ts"
+      "@jrposada/server-moonboard-sdk": [
+        "../../../packages/server/moonboard-sdk/src/index.ts"
       ]
     }
   }

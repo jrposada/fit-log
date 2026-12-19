@@ -29,7 +29,7 @@
   },
   "include": ["src", "bin"],
   "references": [
-    { "path": "../../../packages/moonboard-sdk" },
+    { "path": "../../../packages/server/moonboard-sdk" },
     { "path": "../shared" }
   ]
 }

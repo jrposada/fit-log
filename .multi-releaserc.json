@@ -13,7 +13,11 @@
       "infra/docker-compose.prod.yml",
       "infra/keycloak/realm-export.prod.json",
       "packages/contract",
-      "packages/server",
+      "packages/server/api",
+      "packages/server/auth",
+      "packages/server/database",
+      "packages/server/jobs",
+      "packages/server/logger",
       ".github/scripts/deploy-backend.sh",
       "pnpm-lock.yaml",
       "pnpm-workspace.yaml"

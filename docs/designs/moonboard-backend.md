@@ -35,7 +35,7 @@ Stored as environment variables on the server — no DB storage, no UI:
 
 The sync job is a no-op if either variable is unset.
 
-### Moonboard SDK — `packages/moonboard-sdk`
+### Moonboard SDK — `packages/server/moonboard-sdk`
 
 The SDK targets the legacy MoonBoard **mobile** API at
 `restapimoonboard.ems-x.com` (no Cloudflare, OAuth2 password grant), based on
@@ -98,7 +98,7 @@ To discover the new MoonBoard mobile API:
 5. Drop those captures into a ticket — the SDK update is then a mechanical
    change: swap `API_HOST`, `CLIENT_ID`, `API_VERSION`, the `/token` body
    shape, and the `/v1/_moonapi/problems/...` URL template in
-   `packages/moonboard-sdk/src/index.ts`. Pagination strategy may need to
+   `packages/server/moonboard-sdk/src/index.ts`. Pagination strategy may need to
    change too (e.g. opaque cursor vs `apiId`).
 
 If TLS pinning blocks step 2 and no rooted/jailbroken device is available, the
