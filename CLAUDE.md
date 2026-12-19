@@ -8,7 +8,7 @@ apps/<product>/<part>   one product's packages, e.g. apps/fit-log/backend
 packages/server/<name>  backend-only shared code, e.g. packages/server/api (@jrposada/server-api)
 packages/client/<name>  frontend-only shared code, e.g. packages/client/auth (@jrposada/client-auth)
 packages/contract       types backends and apps share, e.g. ApiResponse
-infra/                  the production stack every product shares (compose, Caddy, Keycloak realm)
+infra/                  the stacks every product shares: production (compose, Caddy, Keycloak realm) and local dev
 ```
 
 Packages are named for one job each, not for the library behind it; never add a core, common, utils or shared package. Backend and frontend code never share a package or import each other; ESLint enforces it (see the README). Code only one product uses lives in `apps/<product>/`; move it to `packages/` once a second product needs it. The sections below describe fit-log (`apps/fit-log/`).

@@ -1,7 +1,7 @@
 #!/usr/bin/env sh
 #
 # Container entrypoint for the `dev` Dockerfile target. The repo is
-# bind-mounted at /repo (see docker-compose.yml's `backend` service) with
+# bind-mounted at /repo (see infra/docker-compose.dev.yml's `backend` service) with
 # node_modules on named volumes, so install + watch run here at container
 # start rather than being baked into the image.
 set -e

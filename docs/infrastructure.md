@@ -14,7 +14,7 @@ The production backend runs as a docker compose stack on a Hostinger VPS (KVM 1:
 
 Only Caddy publishes ports (80, 443). Mongo, Redis, Postgres and Keycloak are reachable only over the compose network. Caddy obtains and renews the TLS certificate itself; there is nothing else to install.
 
-The stack is the platform's, not one product's, and lives in `infra/`: `infra/docker-compose.prod.yml`, `infra/caddy/Caddyfile` and `infra/keycloak/realm-export.prod.json`. Caddy, Mongo, Redis and Keycloak run once and are shared. Each product adds its own backend service (`fit-log-backend` today), its routes in the Caddyfile, and its own Mongo database.
+The stack is the platform's, not one product's, and lives in `infra/`: `infra/docker-compose.prod.yml`, `infra/caddy/Caddyfile` and `infra/keycloak/realm-export.prod.json`. Caddy, Mongo, Redis and Keycloak run once and are shared. Each product adds its own backend service (`fit-log-backend` today), its routes in the Caddyfile, and its own Mongo database. The local dev stack sits beside it in `infra/docker-compose.dev.yml` and `infra/keycloak/realm-export.dev.json` and is never deployed.
 
 On the VPS the stack still runs from `/opt/fit-log/backend`. The compose file pins the project name to `backend` (`name: backend`), so its volumes stay `backend_<volume>` wherever the folder is. Moving the folder later (for example to `/opt/platform`) only needs the files and `.env.prod` moved, plus the path updated in `release.yml` and `deploy-backend.sh`.
 

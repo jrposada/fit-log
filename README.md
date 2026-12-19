@@ -15,12 +15,11 @@ Private monorepo for jrposada's apps and their backends. The products share the 
 apps/
   fit-log/
     backend/        @jrposada/fit-log-backend
-    web/            @jrposada/fit-log-app-web
     mobile/         @jrposada/fit-log-app-mobile
     cli/            @jrposada/fit-log-cli
     shared/         @jrposada/fit-log-shared
     shared-react/   @jrposada/fit-log-shared-react
-infra/             production stack: Caddy, Mongo, Redis, Keycloak, one backend per product
+infra/             shared stacks: production (Caddy, Mongo, Redis, Keycloak, one backend per product) and local dev
 packages/
   server/              backend only (Node)
     api/               @jrposada/server-api
@@ -36,7 +35,7 @@ packages/
 ```
 
 - `apps/<product>/<part>` holds one product's packages, including libraries only that product uses.
-- `infra/` holds the platform's production stack, shared by every product (see [Infrastructure](docs/infrastructure.md)).
+- `infra/` holds the platform's stacks, shared by every product: production (see [Infrastructure](docs/infrastructure.md)) and local dev (`infra/docker-compose.dev.yml`, see the [developer guide](CONTRIBUTING.md#getting-started)).
 - `packages/` holds code shared across products, split by side: `server/` for backends, `client/` for apps, and `contract` for types both use.
 
   | Package           | What it does                                                                                                        |
@@ -64,7 +63,7 @@ packages/
 2. Build its backend on the packages above (see `apps/fit-log/backend/src/index.ts` and `src/api/server.ts`). Keep code only that product uses inside `apps/<product>/`. Move code to `packages/<name>` once a second product needs it.
 3. Run `pnpm install`. The workspace globs (`apps/*/*`, `packages/*`, `packages/*/*`) already pick up the new packages.
 4. New packages are never released by default: `ignorePackages` in `.multi-releaserc.json` ignores everything but `apps/fit-log/backend`. To release a deployable (for example `apps/dow4/backend`), change the globs so they skip it (e.g. replace `apps/!(fit-log)/**` with `apps/!(fit-log|dow4)/**` and add `apps/dow4/!(backend)`). Then add a `rootFiles` entry for its shared code, and give it its own image and deploy jobs in `.github/workflows/release.yml`.
-5. Add its backend to the shared stack: a `<product>-backend` service in `infra/docker-compose.prod.yml` with its own `DATABASE_ENDPOINT` database, its routes in `infra/caddy/Caddyfile`, and a client for it in the Keycloak realm.
+5. Add its backend to the shared stack: a `<product>-backend` service in `infra/docker-compose.prod.yml` with its own `DATABASE_ENDPOINT` database, its routes in `infra/caddy/Caddyfile`, and a client for it in the Keycloak realm (`infra/keycloak/realm-export.prod.json`, and `realm-export.dev.json` for local dev).
 
 ## Contributing
 

@@ -85,17 +85,17 @@ set_kv "$BACKEND_ENV" KEYCLOAK_ENDPOINT "$new_kc"
 
 # Recreate Keycloak when its host changed: it bakes KEYCLOAK_ENDPOINT into
 # KC_HOSTNAME_URL (the login page's links) and the JWT issuer claim, neither of
-# which updates without a fresh container. The compose stack uses the "fit-log"
-# project name (see backend's dev:db script), so target that explicitly.
+# which updates without a fresh container. The dev stack is infra/docker-compose.dev.yml,
+# which reads the backend .env for KEYCLOAK_ENDPOINT.
 if [ "$new_kc" = "$prev_kc" ]; then
   echo "Keycloak host unchanged — no recreate needed."
 elif ! command -v docker >/dev/null 2>&1; then
   echo "  warn  docker not found — recreate Keycloak manually once available." >&2
 else
   echo "Recreating Keycloak (KC_HOSTNAME_URL changed)..."
-  if ! (cd "$ROOT/apps/fit-log/backend" && docker compose -p fit-log up -d --force-recreate keycloak); then
+  if ! docker compose -f "$ROOT/infra/docker-compose.dev.yml" --env-file "$BACKEND_ENV" up -d --force-recreate keycloak; then
     echo "  warn  Keycloak recreate failed; run it yourself:" >&2
-    echo "          cd apps/fit-log/backend && docker compose -p fit-log up -d --force-recreate keycloak" >&2
+    echo "          docker compose -f infra/docker-compose.dev.yml --env-file apps/fit-log/backend/.env up -d --force-recreate keycloak" >&2
   fi
 fi
 

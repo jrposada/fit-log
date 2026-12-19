@@ -94,7 +94,7 @@ For a fix that can't wait for what is on `beta`. This is the only time anything 
 
 ## Not covered by a deploy
 
-The mobile and web apps. For mobile, see [mobile app build](infrastructure.md#mobile-app-build).
+The mobile app. See [mobile app build](infrastructure.md#mobile-app-build).
 
 ## See also
 

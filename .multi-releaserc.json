@@ -9,7 +9,9 @@
   "rootFiles": {
     "files": [
       "apps/fit-log/shared",
-      "infra",
+      "infra/caddy",
+      "infra/docker-compose.prod.yml",
+      "infra/keycloak/realm-export.prod.json",
       "packages/contract",
       "packages/server",
       ".github/scripts/deploy-backend.sh",
