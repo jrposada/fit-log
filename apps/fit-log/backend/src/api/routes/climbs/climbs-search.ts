@@ -1,3 +1,4 @@
+import { toRequestHandler } from '@jrposada/api/to-request-handler';
 import type {
   ClimbSearchResult,
   ClimbsSearchQuery,
@@ -6,7 +7,6 @@ import type {
 import { assert } from '@jrposada/fit-log-shared/utils/assert';
 
 import { searchClimbs } from '../../../services/climb.ts';
-import { toRequestHandler } from '../../infrastructure/to-request-handler.ts';
 import { toApiClimb } from '../../mappers/climbs.ts';
 
 const handler = toRequestHandler<

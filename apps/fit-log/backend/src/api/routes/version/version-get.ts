@@ -1,5 +1,6 @@
+import { toRequestHandler } from '@jrposada/api/to-request-handler';
+
 import pkg from '../../../../package.json' with { type: 'json' };
-import { toRequestHandler } from '../../infrastructure/to-request-handler.ts';
 
 const handler = toRequestHandler(async () => {
   const version = pkg.version;

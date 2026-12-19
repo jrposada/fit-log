@@ -1,6 +1,5 @@
+import Logger from '@jrposada/logger/logger';
 import type { NextFunction, Request, Response } from 'express';
-
-import Logger from '../../infrastructure/logger.ts';
 
 export async function logRequest(
   req: Request,

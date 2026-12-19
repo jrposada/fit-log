@@ -1,3 +1,4 @@
+import { toRequestHandler } from '@jrposada/api/to-request-handler';
 import type {
   CollaboratorPutParams,
   CollaboratorPutRequest,
@@ -6,7 +7,6 @@ import type { Model3dsCollaboratorsResponse } from '@jrposada/fit-log-shared/mod
 import { assert } from '@jrposada/fit-log-shared/utils/assert';
 
 import { addModel3dCollaborator } from '../../../services/model-3d.ts';
-import { toRequestHandler } from '../../infrastructure/to-request-handler.ts';
 import { toApiModel3d } from '../../mappers/model-3ds.ts';
 
 const handler = toRequestHandler<

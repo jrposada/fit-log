@@ -1,3 +1,8 @@
+import { logRequest } from '@jrposada/api/middlewares/log-request';
+import { logResponse } from '@jrposada/api/middlewares/log-response';
+import { validateBody } from '@jrposada/api/middlewares/validate-body';
+import { validateParams } from '@jrposada/api/middlewares/validate-params';
+import { validateQuery } from '@jrposada/api/middlewares/validate-query';
 import { workoutsDeleteParamsSchema } from '@jrposada/fit-log-shared/models/workout/workout-delete';
 import { workoutsGetQuerySchema } from '@jrposada/fit-log-shared/models/workout/workout-get';
 import { workoutsGetByIdParamsSchema } from '@jrposada/fit-log-shared/models/workout/workout-get-by-id';
@@ -5,11 +10,6 @@ import { workoutsPutRequestSchema } from '@jrposada/fit-log-shared/models/workou
 import type { Router } from 'express';
 
 import { authenticate } from '../../middlewares/authenticate.ts';
-import { logRequest } from '../../middlewares/log-request.ts';
-import { logResponse } from '../../middlewares/log-response.ts';
-import { validateBody } from '../../middlewares/validate-body.ts';
-import { validateParams } from '../../middlewares/validate-params.ts';
-import { validateQuery } from '../../middlewares/validate-query.ts';
 import { handler as workoutsDelete } from './workouts-delete.ts';
 import { handler as workoutsGet } from './workouts-get.ts';
 import { handler as workoutsGetById } from './workouts-get-by-id.ts';

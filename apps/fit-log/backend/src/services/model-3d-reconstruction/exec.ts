@@ -1,6 +1,6 @@
 import { spawn } from 'node:child_process';
 
-import Logger from '../../infrastructure/logger.ts';
+import Logger from '@jrposada/logger/logger';
 
 const OUTPUT_TAIL_CHARS = 2000;
 

@@ -1,3 +1,4 @@
+import { toRequestHandler } from '@jrposada/api/to-request-handler';
 import type {
   ImagesDeleteParams,
   ImagesDeleteResponse,
@@ -5,7 +6,6 @@ import type {
 import { assert } from '@jrposada/fit-log-shared/utils/assert';
 
 import { deleteImage } from '../../../services/image.ts';
-import { toRequestHandler } from '../../infrastructure/to-request-handler.ts';
 
 const handler = toRequestHandler<ImagesDeleteResponse, ImagesDeleteParams>(
   async (request) => {

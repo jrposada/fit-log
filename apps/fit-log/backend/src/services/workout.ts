@@ -1,10 +1,10 @@
+import ResourceNotFound from '@jrposada/api/errors/not-found-error';
+import type { EntityAttributes } from '@jrposada/database/entity-attributes';
+import { upsertDocument } from '@jrposada/database/upsert-document';
 import { Types } from 'mongoose';
 
-import type { EntityAttributes } from '../data/infrastructure/entity-attributes.ts';
-import { upsertDocument } from '../data/infrastructure/upsert-document.ts';
 import type { IWorkout } from '../data/models/workout.ts';
 import { Workout } from '../data/models/workout.ts';
-import ResourceNotFound from '../infrastructure/not-found-error.ts';
 
 const DEFAULT_LIMIT = 20;
 

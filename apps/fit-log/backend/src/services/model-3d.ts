@@ -1,3 +1,4 @@
+import ResourceNotFound from '@jrposada/api/errors/not-found-error';
 import type { CollaboratorPermission } from '@jrposada/fit-log-shared/models/auth/with-ownership';
 
 import { deletableBy } from '../auth/deletable-filter.ts';
@@ -12,7 +13,6 @@ import { upsertOwnedDocument } from '../data/infrastructure/upsert-owned-documen
 import type { IModel3d } from '../data/models/model-3d.ts';
 import { Model3d } from '../data/models/model-3d.ts';
 import type { IUser } from '../data/models/user.ts';
-import ResourceNotFound from '../infrastructure/not-found-error.ts';
 import { enqueueModel3dReconstruction } from '../jobs/model-3d-reconstruction/model-3d-reconstruction-queue.ts';
 import type { ProcessedModel3d } from './model-3d-processor.ts';
 import { Model3dProcessor } from './model-3d-processor.ts';

@@ -1,6 +1,7 @@
+import ResourceNotFound from '@jrposada/api/errors/not-found-error';
+
 import type { ITrainingPlan } from '../data/models/training-plan.ts';
 import { TrainingPlan } from '../data/models/training-plan.ts';
-import ResourceNotFound from '../infrastructure/not-found-error.ts';
 
 async function getTrainingPlans(): Promise<ITrainingPlan[]> {
   return TrainingPlan.find().sort({ name: 1 });

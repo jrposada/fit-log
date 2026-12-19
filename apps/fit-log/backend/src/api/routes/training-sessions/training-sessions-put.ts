@@ -1,3 +1,4 @@
+import { toRequestHandler } from '@jrposada/api/to-request-handler';
 import type {
   TrainingSessionsPutRequest,
   TrainingSessionsPutResponse,
@@ -5,7 +6,6 @@ import type {
 import { assert } from '@jrposada/fit-log-shared/utils/assert';
 
 import { upsertTrainingSession } from '../../../services/training-session.ts';
-import { toRequestHandler } from '../../infrastructure/to-request-handler.ts';
 import {
   toApiTrainingSession,
   toUpsertTrainingSessionInput,

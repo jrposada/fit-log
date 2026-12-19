@@ -3,6 +3,11 @@
   "compilerOptions": {
     "paths": {
       "@backend/*": ["../backend/src/*"],
+      "@jrposada/api/*": ["../../../packages/api/src/*"],
+      "@jrposada/jobs/*": ["../../../packages/jobs/src/*"],
+      "@jrposada/auth/*": ["../../../packages/auth/src/*"],
+      "@jrposada/logger/*": ["../../../packages/logger/src/*"],
+      "@jrposada/database/*": ["../../../packages/database/src/*"],
       "@jrposada/fit-log-shared/*": ["../shared/src/*"],
       "@jrposada/moonboard-sdk": [
         "../../../packages/moonboard-sdk/src/index.ts"

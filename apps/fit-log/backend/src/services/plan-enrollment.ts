@@ -1,11 +1,11 @@
+import ResourceNotFound from '@jrposada/api/errors/not-found-error';
+import ValidationError from '@jrposada/api/errors/validation-error';
+import type { EntityAttributes } from '@jrposada/database/entity-attributes';
 import { isMonday } from '@jrposada/fit-log-shared/common/training-plans/dates';
 import type { Types } from 'mongoose';
 
-import type { EntityAttributes } from '../data/infrastructure/entity-attributes.ts';
 import type { IPlanEnrollment } from '../data/models/plan-enrollment.ts';
 import { PlanEnrollment } from '../data/models/plan-enrollment.ts';
-import ResourceNotFound from '../infrastructure/not-found-error.ts';
-import ValidationError from '../infrastructure/validation-error.ts';
 import { getTrainingPlanById } from './training-plan.ts';
 
 /** `owner` is set by the service from the authenticated user. */

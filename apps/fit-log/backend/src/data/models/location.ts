@@ -1,7 +1,7 @@
+import type { WithRefs } from '@jrposada/database/with-refs';
 import type { Document, Types, WithTimestamps } from 'mongoose';
 import { model, Schema } from 'mongoose';
 
-import type { WithRefs } from '../infrastructure/with-refs.ts';
 import type { WithOwnership } from './_collaborator.ts';
 import { ownershipFields } from './_collaborator.ts';
 import type { ISector } from './sector.ts';

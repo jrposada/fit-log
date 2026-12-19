@@ -1,3 +1,4 @@
+import { toRequestHandler } from '@jrposada/api/to-request-handler';
 import type {
   ClimbsGetByIdParams,
   ClimbsGetByIdResponse,
@@ -5,7 +6,6 @@ import type {
 import { assert } from '@jrposada/fit-log-shared/utils/assert';
 
 import { getClimbById } from '../../../services/climb.ts';
-import { toRequestHandler } from '../../infrastructure/to-request-handler.ts';
 import { toApiClimb } from '../../mappers/climbs.ts';
 
 const handler = toRequestHandler<ClimbsGetByIdResponse, ClimbsGetByIdParams>(

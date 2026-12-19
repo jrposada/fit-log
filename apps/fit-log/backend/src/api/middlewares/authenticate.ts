@@ -1,8 +1,8 @@
+import Keycloak from '@jrposada/auth/keycloak';
+import Logger from '@jrposada/logger/logger';
 import type { NextFunction, Request, Response } from 'express';
 
 import { User } from '../../data/models/user.ts';
-import Logger from '../../infrastructure/logger.ts';
-import Keycloak from '../../services/keycloak.ts';
 
 export async function authenticate(
   req: Request,

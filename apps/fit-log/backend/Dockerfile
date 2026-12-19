@@ -150,7 +150,7 @@ CMD ["/usr/local/bin/dev-entrypoint.sh"]
 
 ##
 ## ---- builder -------------------------------------------------------------
-## Builds the TypeScript backend and its shared workspace dependency for the
+## Builds the TypeScript backend and its workspace dependencies for the
 ## `runtime` target below.
 ##
 FROM toolchain AS builder
@@ -159,14 +159,16 @@ WORKDIR /repo
 COPY pnpm-workspace.yaml pnpm-lock.yaml package.json ./
 COPY apps/fit-log/backend/package.json apps/fit-log/backend/package.json
 COPY apps/fit-log/shared/package.json apps/fit-log/shared/package.json
+# Shared packages (packages/*), whole: small, and new ones are picked up without editing this file.
+COPY packages packages
 
 RUN pnpm install --frozen-lockfile --filter @jrposada/fit-log-backend...
 
 COPY apps/fit-log/shared apps/fit-log/shared
 COPY apps/fit-log/backend apps/fit-log/backend
 
-RUN pnpm --filter @jrposada/fit-log-shared build
-RUN pnpm --filter @jrposada/fit-log-backend build
+# The backend and every workspace package it depends on, dependencies first.
+RUN pnpm --filter "@jrposada/fit-log-backend..." run build
 
 ##
 ## ---- runtime -----------------------------------------------------------
@@ -197,14 +199,16 @@ WORKDIR /repo
 COPY pnpm-workspace.yaml pnpm-lock.yaml package.json ./
 COPY apps/fit-log/backend/package.json apps/fit-log/backend/package.json
 COPY apps/fit-log/shared/package.json apps/fit-log/shared/package.json
+# Shared packages (packages/*), whole: small, and new ones are picked up without editing this file.
+COPY packages packages
 
 RUN pnpm install --frozen-lockfile --filter @jrposada/fit-log-backend...
 
 COPY apps/fit-log/shared apps/fit-log/shared
 COPY apps/fit-log/backend apps/fit-log/backend
 
-RUN pnpm --filter @jrposada/fit-log-shared build
-RUN pnpm --filter @jrposada/fit-log-backend build
+# The backend and every workspace package it depends on, dependencies first.
+RUN pnpm --filter "@jrposada/fit-log-backend..." run build
 
 ##
 ## ---- production --------------------------------------------------------

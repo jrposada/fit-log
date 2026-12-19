@@ -1,12 +1,12 @@
+import ResourceNotFound from '@jrposada/api/errors/not-found-error';
+import ValidationError from '@jrposada/api/errors/validation-error';
+import type { EntityAttributes } from '@jrposada/database/entity-attributes';
 import { planWeekForDate } from '@jrposada/fit-log-shared/common/training-plans/plan-week-for-date';
 import type { Types } from 'mongoose';
 
-import type { EntityAttributes } from '../data/infrastructure/entity-attributes.ts';
 import type { IBenchmarkResult } from '../data/models/benchmark-result.ts';
 import { BenchmarkResult } from '../data/models/benchmark-result.ts';
 import { PlanEnrollment } from '../data/models/plan-enrollment.ts';
-import ResourceNotFound from '../infrastructure/not-found-error.ts';
-import ValidationError from '../infrastructure/validation-error.ts';
 import { getTrainingPlanById } from './training-plan.ts';
 
 const STRING_UNITS = ['v_grade', 'text'];

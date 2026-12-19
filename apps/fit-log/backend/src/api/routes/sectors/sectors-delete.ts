@@ -1,3 +1,4 @@
+import { toRequestHandler } from '@jrposada/api/to-request-handler';
 import type {
   SectorsDeleteParams,
   SectorsDeleteResponse,
@@ -5,7 +6,6 @@ import type {
 import { assert } from '@jrposada/fit-log-shared/utils/assert';
 
 import { deleteSector } from '../../../services/sector.ts';
-import { toRequestHandler } from '../../infrastructure/to-request-handler.ts';
 
 const handler = toRequestHandler<SectorsDeleteResponse, SectorsDeleteParams>(
   async (request) => {

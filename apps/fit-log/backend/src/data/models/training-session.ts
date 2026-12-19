@@ -1,3 +1,4 @@
+import type { WithRefs } from '@jrposada/database/with-refs';
 import type { Sport } from '@jrposada/fit-log-shared/common/sports/sports';
 import { SPORTS } from '@jrposada/fit-log-shared/common/sports/sports';
 import type { SessionSummaryData } from '@jrposada/fit-log-shared/models/feed/feed';
@@ -14,7 +15,6 @@ import {
 import type { Document, Types, WithTimestamps } from 'mongoose';
 import { model, Schema } from 'mongoose';
 
-import type { WithRefs } from '../infrastructure/with-refs.ts';
 import type { IClimb } from './climb.ts';
 import type { IClimbHistory } from './climb-history.ts';
 import type { ILocation } from './location.ts';

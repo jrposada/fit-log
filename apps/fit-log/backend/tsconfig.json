@@ -26,5 +26,12 @@
     "types": ["node"]
   },
   "include": ["src"],
-  "references": [{ "path": "../shared" }]
+  "references": [
+    { "path": "../shared" },
+    { "path": "../../../packages/api" },
+    { "path": "../../../packages/jobs" },
+    { "path": "../../../packages/auth" },
+    { "path": "../../../packages/logger" },
+    { "path": "../../../packages/database" }
+  ]
 }

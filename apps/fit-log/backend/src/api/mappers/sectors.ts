@@ -1,11 +1,11 @@
+import type { WithDepopulatedRefs } from '@jrposada/database/with-depopulated-refs';
+import type { WithPopulatedRefs } from '@jrposada/database/with-populated-refs';
+import type { WithRequiredRefs } from '@jrposada/database/with-required-refs';
 import type { WithDepopulatedOwnership } from '@jrposada/fit-log-shared/models/auth/with-ownership';
 import type { Sector } from '@jrposada/fit-log-shared/models/sectors/sector';
 import type { SectorsPutRequest } from '@jrposada/fit-log-shared/models/sectors/sectors-put';
 import { Types } from 'mongoose';
 
-import type { WithDepopulatedRefs } from '../../data/infrastructure/with-depopulated-refs.ts';
-import type { WithPopulatedRefs } from '../../data/infrastructure/with-populated-refs.ts';
-import type { WithRequiredRefs } from '../../data/infrastructure/with-required-refs.ts';
 import type { WithRequiredOwnership } from '../../data/models/_collaborator.ts';
 import type { IImage } from '../../data/models/image.ts';
 import type { IModel3d } from '../../data/models/model-3d.ts';

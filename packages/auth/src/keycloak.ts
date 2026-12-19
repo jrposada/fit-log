@@ -1,4 +1,3 @@
-import { assert } from '@jrposada/fit-log-shared/utils/assert';
 import type { JwtHeader, JwtPayload } from 'jsonwebtoken';
 import jwt from 'jsonwebtoken';
 import type { JwksClient } from 'jwks-rsa';
@@ -25,15 +24,8 @@ class Keycloak {
   private readonly jwks: JwksClient;
 
   private constructor() {
-    assert(process.env.KEYCLOAK_ENDPOINT, {
-      msg: 'KEYCLOAK_ENDPOINT environment variable is not set',
-    });
-    this.url = process.env.KEYCLOAK_ENDPOINT;
-
-    assert(process.env.KEYCLOAK_REALM, {
-      msg: 'KEYCLOAK_REALM environment variable is not set',
-    });
-    this.realm = process.env.KEYCLOAK_REALM;
+    this.url = requireEnv('KEYCLOAK_ENDPOINT');
+    this.realm = requireEnv('KEYCLOAK_REALM');
 
     // Host/LAN-reachable (KEYCLOAK_ENDPOINT) is what browsers/physical
     // devices use, and what's baked into the token's issuer claim — but
@@ -84,18 +76,19 @@ class Keycloak {
 
           const decodedToken = decoded as jwt.JwtPayload;
 
-          assert(decodedToken.sub, {
-            msg: 'Token does not contain subject (sub) claim',
-          });
-          assert(decodedToken.name, {
-            msg: 'Token does not contain name claim',
-          });
-          assert(decodedToken.email, {
-            msg: 'Token does not contain email claim',
-          });
-          assert(decodedToken.realm_access, {
-            msg: 'Token does not contain realm_access claim',
-          });
+          requireClaim(
+            decodedToken.sub,
+            'Token does not contain subject (sub) claim'
+          );
+          requireClaim(decodedToken.name, 'Token does not contain name claim');
+          requireClaim(
+            decodedToken.email,
+            'Token does not contain email claim'
+          );
+          requireClaim(
+            decodedToken.realm_access,
+            'Token does not contain realm_access claim'
+          );
 
           resolve({
             authId: decodedToken.sub,
@@ -132,3 +125,20 @@ class Keycloak {
 export default Keycloak;
 
 export type { KeycloakTokenPayload };
+
+function requireEnv(name: string): string {
+  const value = process.env[name];
+  if (!value) {
+    throw new Error(`${name} environment variable is not set`);
+  }
+  return value;
+}
+
+function requireClaim<T>(
+  value: T,
+  message: string
+): asserts value is Exclude<T, null | undefined | ''> {
+  if (value === null || value === undefined || value === '') {
+    throw new Error(message);
+  }
+}

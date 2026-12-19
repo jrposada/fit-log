@@ -1,4 +1,3 @@
-import { assert } from '@jrposada/fit-log-shared/utils/assert';
 import { Redis } from 'ioredis';
 
 /**
@@ -7,11 +6,15 @@ import { Redis } from 'ioredis';
  * internally by BullMQ throw instead of blocking.
  */
 export function createBullMqRedisConnection(): Redis {
-  assert(process.env.REDIS_ENDPOINT, {
-    msg: 'REDIS_ENDPOINT environment variable is not set',
-  });
-
-  return new Redis(process.env.REDIS_ENDPOINT, {
+  return new Redis(requireEnv('REDIS_ENDPOINT'), {
     maxRetriesPerRequest: null,
   });
+}
+
+function requireEnv(name: string): string {
+  const value = process.env[name];
+  if (!value) {
+    throw new Error(`${name} environment variable is not set`);
+  }
+  return value;
 }

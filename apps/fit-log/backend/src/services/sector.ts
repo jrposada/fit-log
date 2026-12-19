@@ -1,3 +1,5 @@
+import ResourceNotFound from '@jrposada/api/errors/not-found-error';
+import type { EntityAttributes } from '@jrposada/database/entity-attributes';
 import type { CollaboratorPermission } from '@jrposada/fit-log-shared/models/auth/with-ownership';
 import type { ClientSession, MergeType } from 'mongoose';
 import mongoose from 'mongoose';
@@ -10,7 +12,6 @@ import type {
 import { OWNERSHIP_POPULATE } from '../auth/ownership-populate.ts';
 import type { BatchUpsertOwnedItem } from '../data/infrastructure/batch-upsert-owned-document.ts';
 import { batchUpsertOwnedDocument } from '../data/infrastructure/batch-upsert-owned-document.ts';
-import type { EntityAttributes } from '../data/infrastructure/entity-attributes.ts';
 import { removeCollaborator } from '../data/infrastructure/remove-collaborator.ts';
 import { upsertCollaborator } from '../data/infrastructure/upsert-collaborator.ts';
 import { upsertOwnedDocument } from '../data/infrastructure/upsert-owned-document.ts';
@@ -24,7 +25,6 @@ import type { IModel3d } from '../data/models/model-3d.ts';
 import type { ISector } from '../data/models/sector.ts';
 import { Sector } from '../data/models/sector.ts';
 import type { IUser } from '../data/models/user.ts';
-import ResourceNotFound from '../infrastructure/not-found-error.ts';
 
 /** Fully populated sector, as returned to API mappers. */
 type ValidSector = MergeType<

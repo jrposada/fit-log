@@ -36,6 +36,11 @@ services:
       - repo-node-modules:/repo/node_modules
       - backend-node-modules:/repo/apps/fit-log/backend/node_modules
       - shared-node-modules:/repo/apps/fit-log/shared/node_modules
+      - api-node-modules:/repo/packages/api/node_modules
+      - auth-node-modules:/repo/packages/auth/node_modules
+      - database-node-modules:/repo/packages/database/node_modules
+      - jobs-node-modules:/repo/packages/jobs/node_modules
+      - logger-node-modules:/repo/packages/logger/node_modules
       - pnpm-store:/pnpm-store
     depends_on:
       database:
@@ -128,6 +133,16 @@ volumes:
   backend-node-modules:
     external: false
   shared-node-modules:
+    external: false
+  api-node-modules:
+    external: false
+  auth-node-modules:
+    external: false
+  database-node-modules:
+    external: false
+  jobs-node-modules:
+    external: false
+  logger-node-modules:
     external: false
   pnpm-store:
     external: false

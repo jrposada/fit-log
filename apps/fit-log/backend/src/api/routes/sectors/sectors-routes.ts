@@ -1,3 +1,7 @@
+import { logRequest } from '@jrposada/api/middlewares/log-request';
+import { logResponse } from '@jrposada/api/middlewares/log-response';
+import { validateBody } from '@jrposada/api/middlewares/validate-body';
+import { validateParams } from '@jrposada/api/middlewares/validate-params';
 import { collaboratorDeleteParamsSchema } from '@jrposada/fit-log-shared/models/auth/collaborator-delete';
 import {
   collaboratorPutParamsSchema,
@@ -10,10 +14,6 @@ import { sectorsPutRequestSchema } from '@jrposada/fit-log-shared/models/sectors
 import type { Router } from 'express';
 
 import { authenticate } from '../../middlewares/authenticate.ts';
-import { logRequest } from '../../middlewares/log-request.ts';
-import { logResponse } from '../../middlewares/log-response.ts';
-import { validateBody } from '../../middlewares/validate-body.ts';
-import { validateParams } from '../../middlewares/validate-params.ts';
 import { handler as sectorsBatchDelete } from './sectors-batch-delete.ts';
 import { handler as sectorsBatchPut } from './sectors-batch-put.ts';
 import { handler as sectorsCollaboratorsDelete } from './sectors-collaborators-delete.ts';

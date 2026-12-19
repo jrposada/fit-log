@@ -1,6 +1,5 @@
+import { RequestContext } from '@jrposada/logger/request-context';
 import type { NextFunction, Request, Response } from 'express';
-
-import { RequestContext } from '../../services/request-context.ts';
 
 const TRACE_ID_HEADER = 'x-trace-id';
 

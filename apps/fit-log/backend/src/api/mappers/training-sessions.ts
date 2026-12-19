@@ -1,3 +1,4 @@
+import type { WithRequiredRefs } from '@jrposada/database/with-required-refs';
 import type { ClimbHistory } from '@jrposada/fit-log-shared/models/climb-histories/climb-history';
 import type {
   TrainingSession,
@@ -7,7 +8,6 @@ import type {
 import type { TrainingSessionsPutRequest } from '@jrposada/fit-log-shared/models/training-sessions/training-sessions-put';
 import { Types } from 'mongoose';
 
-import type { WithRequiredRefs } from '../../data/infrastructure/with-required-refs.ts';
 import type {
   ITrainingSession,
   ITrainingSessionPlanned,

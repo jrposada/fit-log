@@ -1,10 +1,10 @@
+import type { WithPopulatedRefs } from '@jrposada/database/with-populated-refs';
+import type { WithRequiredRefs } from '@jrposada/database/with-required-refs';
 import type {
   Collaborator,
   DepopulatedCollaborator,
 } from '@jrposada/fit-log-shared/models/auth/with-ownership';
 
-import type { WithPopulatedRefs } from '../../data/infrastructure/with-populated-refs.ts';
-import type { WithRequiredRefs } from '../../data/infrastructure/with-required-refs.ts';
 import type {
   CollaboratorRequiredRefs,
   ICollaborator,

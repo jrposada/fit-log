@@ -1,3 +1,6 @@
+import ResourceNotFound from '@jrposada/api/errors/not-found-error';
+import type { WithPopulatedRefs } from '@jrposada/database/with-populated-refs';
+import type { WithRequiredRefs } from '@jrposada/database/with-required-refs';
 import { GRADE_OPTIONS } from '@jrposada/fit-log-shared/common/climbs/grades';
 import type { ClimbHistoriesGetQueryStatus } from '@jrposada/fit-log-shared/models/climb-histories/climb-histories-get';
 import type {
@@ -8,8 +11,6 @@ import { assert } from '@jrposada/fit-log-shared/utils/assert';
 import type { MergeType } from 'mongoose';
 import { Types } from 'mongoose';
 
-import type { WithPopulatedRefs } from '../data/infrastructure/with-populated-refs.ts';
-import type { WithRequiredRefs } from '../data/infrastructure/with-required-refs.ts';
 import type { WithRequiredOwnership } from '../data/models/_collaborator.ts';
 import type { ClimbRequiredRefs, IClimb } from '../data/models/climb.ts';
 import type {
@@ -29,7 +30,6 @@ import type { IModel3d } from '../data/models/model-3d.ts';
 import type { ISector } from '../data/models/sector.ts';
 import type { ITrainingSession } from '../data/models/training-session.ts';
 import { TrainingSession } from '../data/models/training-session.ts';
-import ResourceNotFound from '../infrastructure/not-found-error.ts';
 import RelatedEntityRequiredError from '../infrastructure/related-entity-required-error.ts';
 import { recomputeTrainingSessionSummary } from './training-session.ts';
 

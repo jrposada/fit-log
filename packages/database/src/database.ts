@@ -1,8 +1,19 @@
-import { assert } from '@jrposada/fit-log-shared/utils/assert';
+import Logger from '@jrposada/logger/logger';
 import mongoose from 'mongoose';
 
-import type { Lifecycle } from '../infrastructure/lifecycle.ts';
-import Logger from '../infrastructure/logger.ts';
+/** Started and stopped by the app's entry point, like its own `Lifecycle`. */
+export type Lifecycle = {
+  start: () => Promise<void>;
+  stop: () => Promise<void>;
+};
+
+function requireEnv(name: string): string {
+  const value = process.env[name];
+  if (!value) {
+    throw new Error(`${name} environment variable is not set`);
+  }
+  return value;
+}
 
 export function createDatabase(): Lifecycle {
   function onConnection() {
@@ -18,15 +29,13 @@ export function createDatabase(): Lifecycle {
   }
 
   async function start(): Promise<void> {
-    assert(process.env.DATABASE_ENDPOINT, {
-      msg: 'DATABASE_ENDPOINT is not set',
-    });
+    const endpoint = requireEnv('DATABASE_ENDPOINT');
 
     mongoose.connection.on('connection', onConnection);
     mongoose.connection.on('error', onError);
     mongoose.connection.on('disconnected', onDisconnected);
 
-    await mongoose.connect(process.env.DATABASE_ENDPOINT);
+    await mongoose.connect(endpoint);
   }
 
   async function stop(): Promise<void> {
