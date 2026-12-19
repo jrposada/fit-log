@@ -1,8 +1,8 @@
-import { logRequest } from '@jrposada/api/middlewares/log-request';
-import { logResponse } from '@jrposada/api/middlewares/log-response';
-import { validateQuery } from '@jrposada/api/middlewares/validate-query';
 import { feedGetQuerySchema } from '@jrposada/fit-log-shared/models/feed/feed-get';
 import { feedStatsQuerySchema } from '@jrposada/fit-log-shared/models/feed/feed-stats';
+import { logRequest } from '@jrposada/server-api/middlewares/log-request';
+import { logResponse } from '@jrposada/server-api/middlewares/log-response';
+import { validateQuery } from '@jrposada/server-api/middlewares/validate-query';
 import type { Router } from 'express';
 
 import { authenticate } from '../../middlewares/authenticate.ts';

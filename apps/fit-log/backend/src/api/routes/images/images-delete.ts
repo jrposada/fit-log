@@ -1,9 +1,9 @@
-import { toRequestHandler } from '@jrposada/api/to-request-handler';
 import type {
   ImagesDeleteParams,
   ImagesDeleteResponse,
 } from '@jrposada/fit-log-shared/models/images/images-delete';
 import { assert } from '@jrposada/fit-log-shared/utils/assert';
+import { toRequestHandler } from '@jrposada/server-api/to-request-handler';
 
 import { deleteImage } from '../../../services/image.ts';
 

@@ -1,7 +1,7 @@
-import ResourceNotFound from '@jrposada/api/errors/not-found-error';
-import ValidationError from '@jrposada/api/errors/validation-error';
-import type { EntityAttributes } from '@jrposada/database/entity-attributes';
 import { planWeekForDate } from '@jrposada/fit-log-shared/common/training-plans/plan-week-for-date';
+import ResourceNotFound from '@jrposada/server-api/errors/not-found-error';
+import ValidationError from '@jrposada/server-api/errors/validation-error';
+import type { EntityAttributes } from '@jrposada/server-database/entity-attributes';
 import type { Types } from 'mongoose';
 
 import type { IBenchmarkResult } from '../data/models/benchmark-result.ts';

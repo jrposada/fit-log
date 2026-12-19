@@ -21,6 +21,12 @@ if (process.env.EXPO_USE_SOURCE) {
   ];
 
   const sourceAliases = {
+    '@jrposada/client-api': path.join(monorepoRoot, 'packages/client/api/src'),
+    '@jrposada/contract': path.join(monorepoRoot, 'packages/contract/src'),
+    '@jrposada/client-auth': path.join(
+      monorepoRoot,
+      'packages/client/auth/src'
+    ),
     '@jrposada/fit-log-shared': path.join(
       monorepoRoot,
       'apps/fit-log/shared/src'

@@ -1,9 +1,9 @@
-import { toRequestHandler } from '@jrposada/api/to-request-handler';
 import type {
   ClimbsPutRequest,
   ClimbsPutResponse,
 } from '@jrposada/fit-log-shared/models/climbs/climbs-put';
 import { assert } from '@jrposada/fit-log-shared/utils/assert';
+import { toRequestHandler } from '@jrposada/server-api/to-request-handler';
 
 import { upsertClimb } from '../../../services/climb.ts';
 import { toApiClimb, toUpsertClimbInput } from '../../mappers/climbs.ts';

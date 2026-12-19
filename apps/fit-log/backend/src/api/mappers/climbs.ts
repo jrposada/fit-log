@@ -1,8 +1,8 @@
-import type { WithDepopulatedRefs } from '@jrposada/database/with-depopulated-refs';
-import type { WithRequiredRefs } from '@jrposada/database/with-required-refs';
 import type { WithDepopulatedOwnership } from '@jrposada/fit-log-shared/models/auth/with-ownership';
 import type { Climb } from '@jrposada/fit-log-shared/models/climbs/climb';
 import type { ClimbsPutRequest } from '@jrposada/fit-log-shared/models/climbs/climbs-put';
+import type { WithDepopulatedRefs } from '@jrposada/server-database/with-depopulated-refs';
+import type { WithRequiredRefs } from '@jrposada/server-database/with-required-refs';
 import { Types } from 'mongoose';
 
 import type { WithRequiredOwnership } from '../../data/models/_collaborator.ts';

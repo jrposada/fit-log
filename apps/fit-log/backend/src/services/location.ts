@@ -1,7 +1,7 @@
-import ResourceNotFound from '@jrposada/api/errors/not-found-error';
-import type { EntityAttributes } from '@jrposada/database/entity-attributes';
 import type { Sport } from '@jrposada/fit-log-shared/common/sports/sports';
 import type { CollaboratorPermission } from '@jrposada/fit-log-shared/models/auth/with-ownership';
+import ResourceNotFound from '@jrposada/server-api/errors/not-found-error';
+import type { EntityAttributes } from '@jrposada/server-database/entity-attributes';
 import type { MergeType } from 'mongoose';
 import { Types } from 'mongoose';
 

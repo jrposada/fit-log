@@ -1,9 +1,9 @@
-import { toRequestHandler } from '@jrposada/api/to-request-handler';
 import type {
   LocationsPutRequest,
   LocationsPutResponse,
 } from '@jrposada/fit-log-shared/models/locations/locations-put';
 import { assert } from '@jrposada/fit-log-shared/utils/assert';
+import { toRequestHandler } from '@jrposada/server-api/to-request-handler';
 
 import { upsertLocation } from '../../../services/location.ts';
 import {

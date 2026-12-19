@@ -1,9 +1,9 @@
-import { ApiResponse } from '@jrposada/fit-log-shared/models/api-response';
+import { query } from '@jrposada/client-api/query';
+import { ApiResponse } from '@jrposada/contract/api-response';
 import { useQuery } from '@tanstack/react-query';
 import axios from 'axios';
 
 import { getEnvVariable } from '../../infrastructure/get-env-variable';
-import { query } from '../query';
 
 export function useVersion() {
   const apiBaseUrl = getEnvVariable('PUBLIC_API_BASE_URL');

@@ -28,10 +28,10 @@
   "include": ["src"],
   "references": [
     { "path": "../shared" },
-    { "path": "../../../packages/api" },
-    { "path": "../../../packages/jobs" },
-    { "path": "../../../packages/auth" },
-    { "path": "../../../packages/logger" },
-    { "path": "../../../packages/database" }
+    { "path": "../../../packages/server/api" },
+    { "path": "../../../packages/server/jobs" },
+    { "path": "../../../packages/server/auth" },
+    { "path": "../../../packages/server/logger" },
+    { "path": "../../../packages/server/database" }
   ]
 }

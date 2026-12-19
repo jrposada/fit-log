@@ -1,7 +1,7 @@
-import { toRequestHandler } from '@jrposada/api/to-request-handler';
 import type { CollaboratorDeleteParams } from '@jrposada/fit-log-shared/models/auth/collaborator-delete';
 import type { SectorsCollaboratorsResponse } from '@jrposada/fit-log-shared/models/sectors/sectors-collaborators';
 import { assert } from '@jrposada/fit-log-shared/utils/assert';
+import { toRequestHandler } from '@jrposada/server-api/to-request-handler';
 
 import { removeSectorCollaborator } from '../../../services/sector.ts';
 import { toApiSector } from '../../mappers/sectors.ts';

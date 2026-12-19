@@ -1,7 +1,7 @@
-import type { WithDepopulatedRefs } from '@jrposada/database/with-depopulated-refs';
-import type { WithRequiredRefs } from '@jrposada/database/with-required-refs';
 import type { ClimbHistoriesPutRequest } from '@jrposada/fit-log-shared/models/climb-histories/climb-histories-put';
 import type { ClimbHistory } from '@jrposada/fit-log-shared/models/climb-histories/climb-history';
+import type { WithDepopulatedRefs } from '@jrposada/server-database/with-depopulated-refs';
+import type { WithRequiredRefs } from '@jrposada/server-database/with-required-refs';
 
 import type {
   ClimbHistoryPopulatedRefs,

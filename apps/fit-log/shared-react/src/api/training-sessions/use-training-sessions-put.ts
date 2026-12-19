@@ -1,5 +1,7 @@
+import { mutation } from '@jrposada/client-api/mutation';
+import { useAuth } from '@jrposada/client-auth/use-auth';
+import { ApiResponse } from '@jrposada/contract/api-response';
 import { toTrainingSessionsPutRequest } from '@jrposada/fit-log-shared/common/training-sessions/to-training-sessions-put-request';
-import { ApiResponse } from '@jrposada/fit-log-shared/models/api-response';
 import { TrainingSession } from '@jrposada/fit-log-shared/models/training-sessions/training-session';
 import {
   TrainingSessionsPutRequest,
@@ -8,9 +10,7 @@ import {
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import axios from 'axios';
 
-import { useAuth } from '../../contexts/auth/use-auth';
 import { getEnvVariable } from '../../infrastructure/get-env-variable';
-import { mutation } from '../mutation';
 
 type UseTrainingSessionsPutParams = {
   onError?: (message: string) => void;

@@ -29,4 +29,26 @@ export default [
       'simple-import-sort/exports': 'error',
     },
   },
+  {
+    // Shared types packages import neither backend nor frontend packages (see README, Rules for packages).
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          patterns: [
+            {
+              group: [
+                '@jrposada/server-*',
+                '@jrposada/client-*',
+                'react',
+                'react-native',
+              ],
+              message:
+                'Shared types packages import neither backend nor frontend packages (see README, Rules for packages).',
+            },
+          ],
+        },
+      ],
+    },
+  },
 ];

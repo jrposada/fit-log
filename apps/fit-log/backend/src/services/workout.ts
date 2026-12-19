@@ -1,6 +1,6 @@
-import ResourceNotFound from '@jrposada/api/errors/not-found-error';
-import type { EntityAttributes } from '@jrposada/database/entity-attributes';
-import { upsertDocument } from '@jrposada/database/upsert-document';
+import ResourceNotFound from '@jrposada/server-api/errors/not-found-error';
+import type { EntityAttributes } from '@jrposada/server-database/entity-attributes';
+import { upsertDocument } from '@jrposada/server-database/upsert-document';
 import { Types } from 'mongoose';
 
 import type { IWorkout } from '../data/models/workout.ts';

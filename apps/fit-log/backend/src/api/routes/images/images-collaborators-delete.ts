@@ -1,7 +1,7 @@
-import { toRequestHandler } from '@jrposada/api/to-request-handler';
 import type { CollaboratorDeleteParams } from '@jrposada/fit-log-shared/models/auth/collaborator-delete';
 import type { ImagesCollaboratorsResponse } from '@jrposada/fit-log-shared/models/images/images-collaborators';
 import { assert } from '@jrposada/fit-log-shared/utils/assert';
+import { toRequestHandler } from '@jrposada/server-api/to-request-handler';
 
 import { removeImageCollaborator } from '../../../services/image.ts';
 import { toApiImage } from '../../mappers/images.ts';

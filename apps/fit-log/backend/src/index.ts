@@ -1,6 +1,6 @@
-import { createDatabase } from '@jrposada/database/database';
-import { createJobsManager } from '@jrposada/jobs/jobs-manager';
-import Logger from '@jrposada/logger/logger';
+import { createDatabase } from '@jrposada/server-database/database';
+import { createJobsManager } from '@jrposada/server-jobs/jobs-manager';
+import Logger from '@jrposada/server-logger/logger';
 import dotenv from 'dotenv';
 
 import { createServer } from './api/server.ts';

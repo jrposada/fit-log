@@ -1,7 +1,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
-import Logger from '@jrposada/logger/logger';
+import Logger from '@jrposada/server-logger/logger';
 
 import { reconstructionConfig } from './config.ts';
 import { runBinary } from './exec.ts';

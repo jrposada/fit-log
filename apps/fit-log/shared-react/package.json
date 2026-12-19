@@ -35,6 +35,9 @@
     "react": "catalog:"
   },
   "dependencies": {
+    "@jrposada/client-api": "workspace:*",
+    "@jrposada/contract": "workspace:*",
+    "@jrposada/client-auth": "workspace:*",
     "axios": "catalog:"
   },
   "devDependencies": {

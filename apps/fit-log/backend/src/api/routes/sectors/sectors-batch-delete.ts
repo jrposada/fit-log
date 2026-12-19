@@ -1,9 +1,9 @@
-import { toRequestHandler } from '@jrposada/api/to-request-handler';
 import type {
   SectorsBatchDeleteRequest,
   SectorsBatchDeleteResponse,
 } from '@jrposada/fit-log-shared/models/sectors/sectors-batch-delete';
 import { assert } from '@jrposada/fit-log-shared/utils/assert';
+import { toRequestHandler } from '@jrposada/server-api/to-request-handler';
 
 import { batchDeleteSectors } from '../../../services/sector.ts';
 

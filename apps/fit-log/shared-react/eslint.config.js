@@ -38,4 +38,21 @@ export default [
       ],
     },
   },
+  {
+    // Frontend code never imports backend packages (see README, Rules for packages).
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          patterns: [
+            {
+              group: ['@jrposada/server-*'],
+              message:
+                'Frontend code never imports backend packages (see README, Rules for packages).',
+            },
+          ],
+        },
+      ],
+    },
+  },
 ];
