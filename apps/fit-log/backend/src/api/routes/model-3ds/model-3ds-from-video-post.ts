@@ -1,3 +1,4 @@
+import { toRequestHandler } from '@jrposada/backend-core/api/to-request-handler';
 import type {
   Model3dsFromVideoPostRequest,
   Model3dsFromVideoPostResponse,
@@ -5,7 +6,6 @@ import type {
 import { assert } from '@jrposada/fit-log-shared/utils/assert';
 
 import { createModel3dFromVideo } from '../../../services/model-3d.ts';
-import { toRequestHandler } from '../../infrastructure/to-request-handler.ts';
 import { toApiModel3d } from '../../mappers/model-3ds.ts';
 
 const handler = toRequestHandler<

@@ -1,3 +1,5 @@
+import type { WithDepopulatedRefs } from '@jrposada/backend-core/data/with-depopulated-refs';
+import type { WithRequiredRefs } from '@jrposada/backend-core/data/with-required-refs';
 import type { Sport } from '@jrposada/fit-log-shared/common/sports/sports';
 import type { WithDepopulatedOwnership } from '@jrposada/fit-log-shared/models/auth/with-ownership';
 import type { Location } from '@jrposada/fit-log-shared/models/locations/location';
@@ -5,8 +7,6 @@ import type { LocationsPutRequest } from '@jrposada/fit-log-shared/models/locati
 import type { MergeType } from 'mongoose';
 import { Types } from 'mongoose';
 
-import type { WithDepopulatedRefs } from '../../data/infrastructure/with-depopulated-refs.ts';
-import type { WithRequiredRefs } from '../../data/infrastructure/with-required-refs.ts';
 import type { WithRequiredOwnership } from '../../data/models/_collaborator.ts';
 import type {
   ILocation,

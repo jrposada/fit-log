@@ -1,3 +1,4 @@
+import { toRequestHandler } from '@jrposada/backend-core/api/to-request-handler';
 import type {
   TrainingSessionsGetQuery,
   TrainingSessionsGetResponse,
@@ -7,7 +8,6 @@ import { Types } from 'mongoose';
 
 import type { TrainingSessionsCursor } from '../../../services/training-session.ts';
 import { getTrainingSessions } from '../../../services/training-session.ts';
-import { toRequestHandler } from '../../infrastructure/to-request-handler.ts';
 import { toApiTrainingSession } from '../../mappers/training-sessions.ts';
 
 function decodeCursor(raw: string): TrainingSessionsCursor | null {

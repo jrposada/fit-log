@@ -1,3 +1,4 @@
+import { toRequestHandler } from '@jrposada/backend-core/api/to-request-handler';
 import type {
   ImagesPostRequest,
   ImagesPostResponse,
@@ -5,7 +6,6 @@ import type {
 import { assert } from '@jrposada/fit-log-shared/utils/assert';
 
 import { createImage } from '../../../services/image.ts';
-import { toRequestHandler } from '../../infrastructure/to-request-handler.ts';
 import { toApiImage } from '../../mappers/images.ts';
 
 const handler = toRequestHandler<

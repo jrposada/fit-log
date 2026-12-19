@@ -1,3 +1,4 @@
+import { toRequestHandler } from '@jrposada/backend-core/api/to-request-handler';
 import type {
   ClimbsGetQuery,
   ClimbsGetResponse,
@@ -7,7 +8,6 @@ import { Types } from 'mongoose';
 
 import type { ClimbsCursor } from '../../../services/climb.ts';
 import { getClimbs } from '../../../services/climb.ts';
-import { toRequestHandler } from '../../infrastructure/to-request-handler.ts';
 import { toApiClimb } from '../../mappers/climbs.ts';
 
 function decodeCursor(raw: string): ClimbsCursor | null {

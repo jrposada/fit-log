@@ -3,6 +3,8 @@
   "compilerOptions": {
     "paths": {
       "@backend/*": ["../backend/src/*"],
+      "@jrposada/backend-core/*": ["../../../packages/backend-core/src/*"],
+      "@jrposada/common/*": ["../../../packages/common/src/*"],
       "@jrposada/fit-log-shared/*": ["../shared/src/*"],
       "@jrposada/moonboard-sdk": [
         "../../../packages/moonboard-sdk/src/index.ts"

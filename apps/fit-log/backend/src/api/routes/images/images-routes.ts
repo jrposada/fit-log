@@ -1,3 +1,7 @@
+import { logRequest } from '@jrposada/backend-core/api/middlewares/log-request';
+import { logResponse } from '@jrposada/backend-core/api/middlewares/log-response';
+import { validateBody } from '@jrposada/backend-core/api/middlewares/validate-body';
+import { validateParams } from '@jrposada/backend-core/api/middlewares/validate-params';
 import { collaboratorDeleteParamsSchema } from '@jrposada/fit-log-shared/models/auth/collaborator-delete';
 import {
   collaboratorPutParamsSchema,
@@ -8,10 +12,6 @@ import { imagesPostRequestSchema } from '@jrposada/fit-log-shared/models/images/
 import type { Router } from 'express';
 
 import { authenticate } from '../../middlewares/authenticate.ts';
-import { logRequest } from '../../middlewares/log-request.ts';
-import { logResponse } from '../../middlewares/log-response.ts';
-import { validateBody } from '../../middlewares/validate-body.ts';
-import { validateParams } from '../../middlewares/validate-params.ts';
 import { handler as imagesCollaboratorsDelete } from './images-collaborators-delete.ts';
 import { handler as imagesCollaboratorsPut } from './images-collaborators-put.ts';
 import { handler as imagesDelete } from './images-delete.ts';

@@ -1,3 +1,4 @@
+import { toRequestHandler } from '@jrposada/backend-core/api/to-request-handler';
 import type {
   WorkoutsGetByIdParams,
   WorkoutsGetByIdResponse,
@@ -5,7 +6,6 @@ import type {
 import { assert } from '@jrposada/fit-log-shared/utils/assert';
 
 import { getWorkoutById } from '../../../services/workout.ts';
-import { toRequestHandler } from '../../infrastructure/to-request-handler.ts';
 import { toApiWorkout } from '../../mappers/workouts.ts';
 
 const handler = toRequestHandler<

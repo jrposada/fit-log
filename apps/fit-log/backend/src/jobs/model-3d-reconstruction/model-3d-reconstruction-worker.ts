@@ -1,9 +1,10 @@
+import { createBullMqRedisConnection } from '@jrposada/backend-core/jobs/redis';
+import type { Lifecycle } from '@jrposada/backend-core/lifecycle';
+import Logger from '@jrposada/backend-core/logger';
 import type { Job } from 'bullmq';
 import { Worker } from 'bullmq';
 import fs from 'fs/promises';
 
-import type { Lifecycle } from '../../infrastructure/lifecycle.ts';
-import Logger from '../../infrastructure/logger.ts';
 import {
   completeModel3dReconstruction,
   failModel3dReconstruction,
@@ -11,7 +12,6 @@ import {
 import { Model3dProcessor } from '../../services/model-3d-processor.ts';
 import type { ReconstructionResult } from '../../services/model-3d-reconstruction.ts';
 import { reconstructionProcessor } from '../../services/model-3d-reconstruction.ts';
-import { createBullMqRedisConnection } from '../infrastructure/redis.ts';
 import type { Model3dReconstructionJobData } from './model-3d-reconstruction-queue.ts';
 import { MODEL_3D_RECONSTRUCTION_QUEUE_NAME } from './model-3d-reconstruction-queue.ts';
 

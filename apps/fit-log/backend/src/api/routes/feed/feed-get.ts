@@ -1,3 +1,4 @@
+import { toRequestHandler } from '@jrposada/backend-core/api/to-request-handler';
 import { SPORTS } from '@jrposada/fit-log-shared/common/sports/sports';
 import type {
   FeedGetQuery,
@@ -7,7 +8,6 @@ import { assert } from '@jrposada/fit-log-shared/utils/assert';
 
 import type { FeedCursor } from '../../../services/feed.ts';
 import { getFeed } from '../../../services/feed.ts';
-import { toRequestHandler } from '../../infrastructure/to-request-handler.ts';
 
 function decodeCursor(raw: string): FeedCursor | null {
   try {

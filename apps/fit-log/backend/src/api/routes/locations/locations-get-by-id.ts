@@ -1,3 +1,4 @@
+import { toRequestHandler } from '@jrposada/backend-core/api/to-request-handler';
 import type {
   LocationsGetByIdParams,
   LocationsGetByIdResponse,
@@ -5,7 +6,6 @@ import type {
 import { assert } from '@jrposada/fit-log-shared/utils/assert';
 
 import { getLocationById } from '../../../services/location.ts';
-import { toRequestHandler } from '../../infrastructure/to-request-handler.ts';
 import { toApiLocation } from '../../mappers/locations.ts';
 
 const handler = toRequestHandler<

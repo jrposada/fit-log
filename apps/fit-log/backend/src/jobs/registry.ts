@@ -1,4 +1,5 @@
-import type { Lifecycle } from '../infrastructure/lifecycle.ts';
+import type { Lifecycle } from '@jrposada/backend-core/lifecycle';
+
 import { createModel3dReconstructionQueue } from './model-3d-reconstruction/model-3d-reconstruction-queue.ts';
 import { createModel3dReconstructionWorker } from './model-3d-reconstruction/model-3d-reconstruction-worker.ts';
 

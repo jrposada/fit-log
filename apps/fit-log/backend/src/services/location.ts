@@ -1,3 +1,5 @@
+import type { EntityAttributes } from '@jrposada/backend-core/data/entity-attributes';
+import ResourceNotFound from '@jrposada/backend-core/errors/not-found-error';
 import type { Sport } from '@jrposada/fit-log-shared/common/sports/sports';
 import type { CollaboratorPermission } from '@jrposada/fit-log-shared/models/auth/with-ownership';
 import type { MergeType } from 'mongoose';
@@ -9,7 +11,6 @@ import type {
   WithPopulatedOwnership,
 } from '../auth/ownership-populate.ts';
 import { OWNERSHIP_POPULATE } from '../auth/ownership-populate.ts';
-import type { EntityAttributes } from '../data/infrastructure/entity-attributes.ts';
 import { removeCollaborator } from '../data/infrastructure/remove-collaborator.ts';
 import { upsertCollaborator } from '../data/infrastructure/upsert-collaborator.ts';
 import { upsertOwnedDocument } from '../data/infrastructure/upsert-owned-document.ts';
@@ -23,7 +24,6 @@ import { Location } from '../data/models/location.ts';
 import type { IModel3d } from '../data/models/model-3d.ts';
 import type { ISector } from '../data/models/sector.ts';
 import type { IUser } from '../data/models/user.ts';
-import ResourceNotFound from '../infrastructure/not-found-error.ts';
 import { getSportsByLocationId } from './feed.ts';
 
 /** Sector-population shape shared by every location lookup below. */

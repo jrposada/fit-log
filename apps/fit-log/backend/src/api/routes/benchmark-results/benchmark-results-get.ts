@@ -1,3 +1,4 @@
+import { toRequestHandler } from '@jrposada/backend-core/api/to-request-handler';
 import type {
   BenchmarkResultsGetQuery,
   BenchmarkResultsGetResponse,
@@ -5,7 +6,6 @@ import type {
 import { assert } from '@jrposada/fit-log-shared/utils/assert';
 
 import { getBenchmarkResults } from '../../../services/benchmark-result.ts';
-import { toRequestHandler } from '../../infrastructure/to-request-handler.ts';
 import { toApiBenchmarkResult } from '../../mappers/benchmark-results.ts';
 
 const handler = toRequestHandler<

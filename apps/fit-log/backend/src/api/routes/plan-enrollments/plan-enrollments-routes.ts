@@ -1,10 +1,10 @@
+import { logRequest } from '@jrposada/backend-core/api/middlewares/log-request';
+import { logResponse } from '@jrposada/backend-core/api/middlewares/log-response';
+import { validateBody } from '@jrposada/backend-core/api/middlewares/validate-body';
 import { planEnrollmentsPutRequestSchema } from '@jrposada/fit-log-shared/models/plan-enrollments/plan-enrollments-put';
 import type { Router } from 'express';
 
 import { authenticate } from '../../middlewares/authenticate.ts';
-import { logRequest } from '../../middlewares/log-request.ts';
-import { logResponse } from '../../middlewares/log-response.ts';
-import { validateBody } from '../../middlewares/validate-body.ts';
 import { handler as planEnrollmentsGetActive } from './plan-enrollments-get-active.ts';
 import { handler as planEnrollmentsPut } from './plan-enrollments-put.ts';
 

@@ -1,8 +1,8 @@
-import { assert } from '@jrposada/fit-log-shared/utils/assert';
+import { assert } from '@jrposada/common/utils/assert';
 import mongoose from 'mongoose';
 
-import type { Lifecycle } from '../infrastructure/lifecycle.ts';
-import Logger from '../infrastructure/logger.ts';
+import type { Lifecycle } from '../lifecycle.ts';
+import Logger from '../logger.ts';
 
 export function createDatabase(): Lifecycle {
   function onConnection() {

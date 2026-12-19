@@ -1,3 +1,4 @@
+import { toRequestHandler } from '@jrposada/backend-core/api/to-request-handler';
 import type {
   CollaboratorPutParams,
   CollaboratorPutRequest,
@@ -6,7 +7,6 @@ import type { SectorsCollaboratorsResponse } from '@jrposada/fit-log-shared/mode
 import { assert } from '@jrposada/fit-log-shared/utils/assert';
 
 import { addSectorCollaborator } from '../../../services/sector.ts';
-import { toRequestHandler } from '../../infrastructure/to-request-handler.ts';
 import { toApiSector } from '../../mappers/sectors.ts';
 
 const handler = toRequestHandler<

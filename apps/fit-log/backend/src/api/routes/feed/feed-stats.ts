@@ -1,3 +1,4 @@
+import { toRequestHandler } from '@jrposada/backend-core/api/to-request-handler';
 import type {
   FeedStatsQuery,
   FeedStatsResponse,
@@ -5,7 +6,6 @@ import type {
 import { assert } from '@jrposada/fit-log-shared/utils/assert';
 
 import { getFeedStats } from '../../../services/feed-stats.ts';
-import { toRequestHandler } from '../../infrastructure/to-request-handler.ts';
 
 const handler = toRequestHandler<FeedStatsResponse, unknown, FeedStatsQuery>(
   async (request) => {

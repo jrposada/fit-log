@@ -1,3 +1,4 @@
+import { toRequestHandler } from '@jrposada/backend-core/api/to-request-handler';
 import type {
   WorkoutsDeleteParams,
   WorkoutsDeleteResponse,
@@ -5,7 +6,6 @@ import type {
 import { assert } from '@jrposada/fit-log-shared/utils/assert';
 
 import { deleteWorkout } from '../../../services/workout.ts';
-import { toRequestHandler } from '../../infrastructure/to-request-handler.ts';
 
 const handler = toRequestHandler<WorkoutsDeleteResponse, WorkoutsDeleteParams>(
   async (request) => {

@@ -1,3 +1,4 @@
+import { toRequestHandler } from '@jrposada/backend-core/api/to-request-handler';
 import type {
   LocationsGetQuery,
   LocationsGetResponse,
@@ -7,7 +8,6 @@ import { Types } from 'mongoose';
 
 import type { LocationsCursor } from '../../../services/location.ts';
 import { getLocations } from '../../../services/location.ts';
-import { toRequestHandler } from '../../infrastructure/to-request-handler.ts';
 import { toApiLocation } from '../../mappers/locations.ts';
 
 function decodeCursor(raw: string): LocationsCursor | null {

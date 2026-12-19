@@ -1,3 +1,8 @@
+import { logRequest } from '@jrposada/backend-core/api/middlewares/log-request';
+import { logResponse } from '@jrposada/backend-core/api/middlewares/log-response';
+import { validateBody } from '@jrposada/backend-core/api/middlewares/validate-body';
+import { validateParams } from '@jrposada/backend-core/api/middlewares/validate-params';
+import { validateQuery } from '@jrposada/backend-core/api/middlewares/validate-query';
 import { trainingSessionsDeleteParamsSchema } from '@jrposada/fit-log-shared/models/training-sessions/training-sessions-delete';
 import { trainingSessionsGetQuerySchema } from '@jrposada/fit-log-shared/models/training-sessions/training-sessions-get';
 import { trainingSessionsGetByIdParamsSchema } from '@jrposada/fit-log-shared/models/training-sessions/training-sessions-get-by-id';
@@ -5,11 +10,6 @@ import { trainingSessionsPutRequestSchema } from '@jrposada/fit-log-shared/model
 import type { Router } from 'express';
 
 import { authenticate } from '../../middlewares/authenticate.ts';
-import { logRequest } from '../../middlewares/log-request.ts';
-import { logResponse } from '../../middlewares/log-response.ts';
-import { validateBody } from '../../middlewares/validate-body.ts';
-import { validateParams } from '../../middlewares/validate-params.ts';
-import { validateQuery } from '../../middlewares/validate-query.ts';
 import { handler as trainingSessionsDelete } from './training-sessions-delete.ts';
 import { handler as trainingSessionsGet } from './training-sessions-get.ts';
 import { handler as trainingSessionsGetById } from './training-sessions-get-by-id.ts';

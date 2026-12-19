@@ -1,3 +1,4 @@
+import { toRequestHandler } from '@jrposada/backend-core/api/to-request-handler';
 import type {
   ClimbsPutRequest,
   ClimbsPutResponse,
@@ -5,7 +6,6 @@ import type {
 import { assert } from '@jrposada/fit-log-shared/utils/assert';
 
 import { upsertClimb } from '../../../services/climb.ts';
-import { toRequestHandler } from '../../infrastructure/to-request-handler.ts';
 import { toApiClimb, toUpsertClimbInput } from '../../mappers/climbs.ts';
 
 const handler = toRequestHandler<

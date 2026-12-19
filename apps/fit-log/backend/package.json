@@ -29,6 +29,7 @@
     "lint": "run-p lint:*"
   },
   "dependencies": {
+    "@jrposada/backend-core": "workspace:*",
     "@jrposada/fit-log-shared": "workspace:*",
     "bullmq": "^6.1.1",
     "cors": "2.8.6",

@@ -1,12 +1,12 @@
 // TODO: Atomic split
 
+import type { WithRefs } from '@jrposada/backend-core/data/with-refs';
+import type { WithRequiredRefs } from '@jrposada/backend-core/data/with-required-refs';
 import type { CollaboratorPermission } from '@jrposada/fit-log-shared/models/auth/with-ownership';
 import { COLLABORATOR_PERMISSIONS } from '@jrposada/fit-log-shared/models/auth/with-ownership';
 import type { SchemaDefinition, Types } from 'mongoose';
 import { Schema } from 'mongoose';
 
-import type { WithRefs } from '../infrastructure/with-refs.ts';
-import type { WithRequiredRefs } from '../infrastructure/with-required-refs.ts';
 import type { IUser } from './user.ts';
 
 export type { CollaboratorPermission };

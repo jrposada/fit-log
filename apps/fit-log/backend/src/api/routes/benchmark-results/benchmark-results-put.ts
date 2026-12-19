@@ -1,3 +1,4 @@
+import { toRequestHandler } from '@jrposada/backend-core/api/to-request-handler';
 import type {
   BenchmarkResultsPutRequest,
   BenchmarkResultsPutResponse,
@@ -5,7 +6,6 @@ import type {
 import { assert } from '@jrposada/fit-log-shared/utils/assert';
 
 import { upsertBenchmarkResult } from '../../../services/benchmark-result.ts';
-import { toRequestHandler } from '../../infrastructure/to-request-handler.ts';
 import {
   toApiBenchmarkResult,
   toUpsertBenchmarkResultInput,

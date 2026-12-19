@@ -1,9 +1,9 @@
+import type { WithRefs } from '@jrposada/backend-core/data/with-refs';
 import type { HoldType } from '@jrposada/fit-log-shared/common/climbs/holds';
 import { HOLD_TYPES } from '@jrposada/fit-log-shared/common/climbs/holds';
 import type { Document, Types, WithTimestamps } from 'mongoose';
 import { model, Schema } from 'mongoose';
 
-import type { WithRefs } from '../infrastructure/with-refs.ts';
 import type { WithOwnership } from './_collaborator.ts';
 import { ownershipFields } from './_collaborator.ts';
 import type { ILocation } from './location.ts';

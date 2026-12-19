@@ -1,4 +1,4 @@
-import type { ApiResponse } from '@jrposada/fit-log-shared/models/api-response';
+import type { ApiResponse } from '@jrposada/common/models/api-response';
 import type { Request, Response } from 'express';
 
 import { handleApiError } from './handle-api-error.ts';

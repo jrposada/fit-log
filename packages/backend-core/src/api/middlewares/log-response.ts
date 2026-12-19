@@ -1,6 +1,6 @@
 import type { NextFunction, Request, Response } from 'express';
 
-import Logger from '../../infrastructure/logger.ts';
+import Logger from '../../logger.ts';
 
 export async function logResponse(
   req: Request,

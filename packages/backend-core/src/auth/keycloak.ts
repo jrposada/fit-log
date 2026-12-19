@@ -1,4 +1,4 @@
-import { assert } from '@jrposada/fit-log-shared/utils/assert';
+import { assert } from '@jrposada/common/utils/assert';
 import type { JwtHeader, JwtPayload } from 'jsonwebtoken';
 import jwt from 'jsonwebtoken';
 import type { JwksClient } from 'jwks-rsa';

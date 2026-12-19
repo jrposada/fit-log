@@ -1,3 +1,8 @@
+import { logRequest } from '@jrposada/backend-core/api/middlewares/log-request';
+import { logResponse } from '@jrposada/backend-core/api/middlewares/log-response';
+import { validateBody } from '@jrposada/backend-core/api/middlewares/validate-body';
+import { validateParams } from '@jrposada/backend-core/api/middlewares/validate-params';
+import { validateQuery } from '@jrposada/backend-core/api/middlewares/validate-query';
 import { collaboratorDeleteParamsSchema } from '@jrposada/fit-log-shared/models/auth/collaborator-delete';
 import {
   collaboratorPutParamsSchema,
@@ -10,11 +15,6 @@ import { locationsPutRequestSchema } from '@jrposada/fit-log-shared/models/locat
 import type { Router } from 'express';
 
 import { authenticate } from '../../middlewares/authenticate.ts';
-import { logRequest } from '../../middlewares/log-request.ts';
-import { logResponse } from '../../middlewares/log-response.ts';
-import { validateBody } from '../../middlewares/validate-body.ts';
-import { validateParams } from '../../middlewares/validate-params.ts';
-import { validateQuery } from '../../middlewares/validate-query.ts';
 import { handler as locationsCollaboratorsDelete } from './locations-collaborators-delete.ts';
 import { handler as locationsCollaboratorsPut } from './locations-collaborators-put.ts';
 import { handler as locationsDelete } from './locations-delete.ts';

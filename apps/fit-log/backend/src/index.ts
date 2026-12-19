@@ -1,10 +1,11 @@
+import { createDatabase } from '@jrposada/backend-core/data/database';
+import { createJobsManager } from '@jrposada/backend-core/jobs/jobs-manager';
+import type { Lifecycle } from '@jrposada/backend-core/lifecycle';
+import Logger from '@jrposada/backend-core/logger';
 import dotenv from 'dotenv';
 
 import { createServer } from './api/server.ts';
-import { createDatabase } from './data/database.ts';
-import type { Lifecycle } from './infrastructure/lifecycle.ts';
-import Logger from './infrastructure/logger.ts';
-import { createJobsManager } from './jobs/jobs-manager.ts';
+import { registerQueues, registerWorkers } from './jobs/registry.ts';
 
 dotenv.config();
 
@@ -16,7 +17,10 @@ async function main() {
   database = createDatabase();
   await database.start();
 
-  jobs = createJobsManager();
+  jobs = createJobsManager({
+    queues: registerQueues(),
+    workers: registerWorkers(),
+  });
   await jobs.start();
 
   api = createServer();

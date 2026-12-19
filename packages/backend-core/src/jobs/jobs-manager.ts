@@ -1,18 +1,22 @@
-import { batch } from '@jrposada/fit-log-shared/utils/batch';
+import { batch } from '@jrposada/common/utils/batch';
 
-import type { Lifecycle } from '../infrastructure/lifecycle.ts';
-import Logger from '../infrastructure/logger.ts';
-import { registerQueues, registerWorkers } from './registry.ts';
+import type { Lifecycle } from '../lifecycle.ts';
+import Logger from '../logger.ts';
+
+export type JobsManagerOptions = {
+  queues: Lifecycle[];
+  workers: Lifecycle[];
+};
 
 /**
- * Owns every background worker/queue in the app. `index.ts` only ever talks
- * to this one `Lifecycle` — adding a new job type means wiring it in here,
- * not touching `index.ts` again.
+ * Owns every background worker/queue in an app. The app's entry point only
+ * ever talks to this one `Lifecycle`: adding a new job type means adding it
+ * to the app's registry, not touching the entry point again.
  */
-export function createJobsManager(): Lifecycle {
-  const allWorkers = registerWorkers();
-  const allQueues = registerQueues();
-
+export function createJobsManager({
+  queues: allQueues,
+  workers: allWorkers,
+}: JobsManagerOptions): Lifecycle {
   async function start(): Promise<void> {
     let count = 0;
 

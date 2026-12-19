@@ -1,3 +1,4 @@
+import ResourceNotFound from '@jrposada/backend-core/errors/not-found-error';
 import type { CollaboratorPermission } from '@jrposada/fit-log-shared/models/auth/with-ownership';
 
 import { deletableBy } from '../auth/deletable-filter.ts';
@@ -12,7 +13,6 @@ import { upsertOwnedDocument } from '../data/infrastructure/upsert-owned-documen
 import type { IImage } from '../data/models/image.ts';
 import { Image } from '../data/models/image.ts';
 import type { IUser } from '../data/models/user.ts';
-import ResourceNotFound from '../infrastructure/not-found-error.ts';
 import { ImageProcessor } from './image-processor.ts';
 
 /** Fully populated image, as returned to API mappers. */

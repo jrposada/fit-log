@@ -2,9 +2,9 @@ import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 
+import Logger from '@jrposada/backend-core/logger';
 import { v4 as uuid } from 'uuid';
 
-import Logger from '../infrastructure/logger.ts';
 import { convertObjToGlb } from './model-3d-reconstruction/convert-to-glb.ts';
 import { extractFrames } from './model-3d-reconstruction/extract-frames.ts';
 import { runColmapSfm } from './model-3d-reconstruction/run-colmap.ts';

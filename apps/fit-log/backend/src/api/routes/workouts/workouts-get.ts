@@ -1,3 +1,4 @@
+import { toRequestHandler } from '@jrposada/backend-core/api/to-request-handler';
 import type {
   WorkoutsGetQuery,
   WorkoutsGetResponse,
@@ -7,7 +8,6 @@ import { Types } from 'mongoose';
 
 import type { WorkoutsCursor } from '../../../services/workout.ts';
 import { getWorkouts } from '../../../services/workout.ts';
-import { toRequestHandler } from '../../infrastructure/to-request-handler.ts';
 import { toApiWorkout } from '../../mappers/workouts.ts';
 
 function decodeCursor(raw: string): WorkoutsCursor | null {

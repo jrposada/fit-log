@@ -1,7 +1,6 @@
+import { createBullMqRedisConnection } from '@jrposada/backend-core/jobs/redis';
+import type { Lifecycle } from '@jrposada/backend-core/lifecycle';
 import { Queue } from 'bullmq';
-
-import type { Lifecycle } from '../../infrastructure/lifecycle.ts';
-import { createBullMqRedisConnection } from '../infrastructure/redis.ts';
 
 export const MODEL_3D_RECONSTRUCTION_QUEUE_NAME = 'model-3d-reconstruction';
 

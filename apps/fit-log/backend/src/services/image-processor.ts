@@ -1,9 +1,9 @@
+import Logger from '@jrposada/backend-core/logger';
 import fs from 'fs/promises';
 import path from 'path';
 import sharp from 'sharp';
 import { v4 as uuid } from 'uuid';
 
-import Logger from '../infrastructure/logger.ts';
 import { FilesService } from './files.ts';
 
 export interface ProcessedImage {

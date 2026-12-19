@@ -1,8 +1,8 @@
+import { toRequestHandler } from '@jrposada/backend-core/api/to-request-handler';
 import type { PlanEnrollmentsGetActiveResponse } from '@jrposada/fit-log-shared/models/plan-enrollments/plan-enrollments-get-active';
 import { assert } from '@jrposada/fit-log-shared/utils/assert';
 
 import { getActivePlanEnrollment } from '../../../services/plan-enrollment.ts';
-import { toRequestHandler } from '../../infrastructure/to-request-handler.ts';
 import { toApiPlanEnrollment } from '../../mappers/plan-enrollments.ts';
 
 const handler = toRequestHandler<PlanEnrollmentsGetActiveResponse>(

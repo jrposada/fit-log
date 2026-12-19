@@ -1,3 +1,7 @@
+import type { EntityAttributes } from '@jrposada/backend-core/data/entity-attributes';
+import type { WithRequiredRefs } from '@jrposada/backend-core/data/with-required-refs';
+import ResourceNotFound from '@jrposada/backend-core/errors/not-found-error';
+import ValidationError from '@jrposada/backend-core/errors/validation-error';
 import { GRADE_OPTIONS } from '@jrposada/fit-log-shared/common/climbs/grades';
 import { validatePlannedSession } from '@jrposada/fit-log-shared/common/training-plans/validate-planned-session';
 import type { SessionSummaryData } from '@jrposada/fit-log-shared/models/feed/feed';
@@ -5,8 +9,6 @@ import type { TrainingSessionItemLog } from '@jrposada/fit-log-shared/models/tra
 import type { MergeType } from 'mongoose';
 import { Types } from 'mongoose';
 
-import type { EntityAttributes } from '../data/infrastructure/entity-attributes.ts';
-import type { WithRequiredRefs } from '../data/infrastructure/with-required-refs.ts';
 import type { WithRequiredOwnership } from '../data/models/_collaborator.ts';
 import type { ClimbRequiredRefs, IClimb } from '../data/models/climb.ts';
 import type {
@@ -23,8 +25,6 @@ import {
   TrainingSession,
 } from '../data/models/training-session.ts';
 import type { IUser } from '../data/models/user.ts';
-import ResourceNotFound from '../infrastructure/not-found-error.ts';
-import ValidationError from '../infrastructure/validation-error.ts';
 import { hasRequiredRefs as hasRequiredClimbRefs } from './climb.ts';
 import { hasRequiredClimbHistoryRefs } from './climb-history.ts';
 import { getTrainingPlanById } from './training-plan.ts';

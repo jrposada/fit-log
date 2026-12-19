@@ -119,6 +119,9 @@ importers:
 
   apps/fit-log/backend:
     dependencies:
+      '@jrposada/backend-core':
+        specifier: workspace:*
+        version: link:../../../packages/backend-core
       '@jrposada/fit-log-shared':
         specifier: workspace:*
         version: link:../shared
@@ -210,6 +213,9 @@ importers:
       '@inquirer/prompts':
         specifier: 8.4.2
         version: 8.4.2(@types/node@22.19.18)
+      '@jrposada/backend-core':
+        specifier: workspace:*
+        version: link:../../../packages/backend-core
       '@jrposada/fit-log-shared':
         specifier: workspace:*
         version: link:../shared
@@ -659,6 +665,97 @@ importers:
       vitest:
         specifier: 3.2.4
         version: 3.2.4(@types/node@22.19.18)(jiti@2.7.0)(lightningcss@1.32.0)(terser@5.47.1)(tsx@4.21.0)(yaml@2.9.1)
+
+  packages/backend-core:
+    dependencies:
+      '@jrposada/common':
+        specifier: workspace:*
+        version: link:../common
+      cors:
+        specifier: 2.8.6
+        version: 2.8.6
+      express:
+        specifier: 4.22.1
+        version: 4.22.1
+      ioredis:
+        specifier: ^6.0.0
+        version: 6.0.0
+      jsonwebtoken:
+        specifier: 9.0.3
+        version: 9.0.3
+      jwks-rsa:
+        specifier: 3.2.2
+        version: 3.2.2
+      mongoose:
+        specifier: 'catalog:'
+        version: 9.1.6
+      zod:
+        specifier: 'catalog:'
+        version: 3.25.76
+    devDependencies:
+      '@eslint/js':
+        specifier: 'catalog:'
+        version: 9.39.4
+      '@types/cors':
+        specifier: 2.8.19
+        version: 2.8.19
+      '@types/express':
+        specifier: 5.0.6
+        version: 5.0.6
+      '@types/jsonwebtoken':
+        specifier: 9.0.10
+        version: 9.0.10
+      '@types/node':
+        specifier: 'catalog:'
+        version: 22.19.18
+      eslint:
+        specifier: 'catalog:'
+        version: 9.39.4(jiti@2.7.0)
+      eslint-plugin-simple-import-sort:
+        specifier: 'catalog:'
+        version: 12.1.1(eslint@9.39.4(jiti@2.7.0))
+      globals:
+        specifier: 'catalog:'
+        version: 16.5.0
+      npm-run-all:
+        specifier: 'catalog:'
+        version: 4.1.5
+      prettier:
+        specifier: 'catalog:'
+        version: 3.8.3
+      typescript:
+        specifier: 'catalog:'
+        version: 6.0.3
+      typescript-eslint:
+        specifier: 'catalog:'
+        version: 8.59.2(eslint@9.39.4(jiti@2.7.0))(typescript@6.0.3)
+
+  packages/common:
+    devDependencies:
+      '@eslint/js':
+        specifier: 'catalog:'
+        version: 9.39.4
+      eslint:
+        specifier: 'catalog:'
+        version: 9.39.4(jiti@2.7.0)
+      eslint-plugin-simple-import-sort:
+        specifier: 'catalog:'
+        version: 12.1.1(eslint@9.39.4(jiti@2.7.0))
+      globals:
+        specifier: 'catalog:'
+        version: 16.5.0
+      npm-run-all:
+        specifier: 'catalog:'
+        version: 4.1.5
+      prettier:
+        specifier: 'catalog:'
+        version: 3.8.3
+      typescript:
+        specifier: 'catalog:'
+        version: 6.0.3
+      typescript-eslint:
+        specifier: 'catalog:'
+        version: 8.59.2(eslint@9.39.4(jiti@2.7.0))(typescript@6.0.3)
 
   packages/moonboard-sdk:
     dependencies:
@@ -9332,7 +9429,9 @@ snapshots:
       metro-runtime: 0.87.1
     transitivePeerDependencies:
       - '@babel/core'
+      - bufferutil
       - supports-color
+      - utf-8-validate
 
   '@react-native/normalize-colors@0.88.1': {}
 

@@ -1,3 +1,8 @@
+import { logRequest } from '@jrposada/backend-core/api/middlewares/log-request';
+import { logResponse } from '@jrposada/backend-core/api/middlewares/log-response';
+import { validateBody } from '@jrposada/backend-core/api/middlewares/validate-body';
+import { validateParams } from '@jrposada/backend-core/api/middlewares/validate-params';
+import { validateQuery } from '@jrposada/backend-core/api/middlewares/validate-query';
 import {
   climbHistoriesDeleteParamsSchema,
   climbHistoriesDeleteQuerySchema,
@@ -10,11 +15,6 @@ import { climbHistoriesStatsQuerySchema } from '@jrposada/fit-log-shared/models/
 import type { Router } from 'express';
 
 import { authenticate } from '../../middlewares/authenticate.ts';
-import { logRequest } from '../../middlewares/log-request.ts';
-import { logResponse } from '../../middlewares/log-response.ts';
-import { validateBody } from '../../middlewares/validate-body.ts';
-import { validateParams } from '../../middlewares/validate-params.ts';
-import { validateQuery } from '../../middlewares/validate-query.ts';
 import { handler as climbHistoriesDelete } from './climb-histories-delete.ts';
 import { handler as climbHistoriesGet } from './climb-histories-get.ts';
 import { handler as climbHistoriesGetById } from './climb-histories-get-by-id.ts';

@@ -150,7 +150,7 @@ CMD ["/usr/local/bin/dev-entrypoint.sh"]
 
 ##
 ## ---- builder -------------------------------------------------------------
-## Builds the TypeScript backend and its shared workspace dependency for the
+## Builds the TypeScript backend and its workspace dependencies for the
 ## `runtime` target below.
 ##
 FROM toolchain AS builder
@@ -159,12 +159,18 @@ WORKDIR /repo
 COPY pnpm-workspace.yaml pnpm-lock.yaml package.json ./
 COPY apps/fit-log/backend/package.json apps/fit-log/backend/package.json
 COPY apps/fit-log/shared/package.json apps/fit-log/shared/package.json
+COPY packages/common/package.json packages/common/package.json
+COPY packages/backend-core/package.json packages/backend-core/package.json
 
 RUN pnpm install --frozen-lockfile --filter @jrposada/fit-log-backend...
 
+COPY packages/common packages/common
+COPY packages/backend-core packages/backend-core
 COPY apps/fit-log/shared apps/fit-log/shared
 COPY apps/fit-log/backend apps/fit-log/backend
 
+RUN pnpm --filter @jrposada/common build
+RUN pnpm --filter @jrposada/backend-core build
 RUN pnpm --filter @jrposada/fit-log-shared build
 RUN pnpm --filter @jrposada/fit-log-backend build
 
@@ -197,12 +203,18 @@ WORKDIR /repo
 COPY pnpm-workspace.yaml pnpm-lock.yaml package.json ./
 COPY apps/fit-log/backend/package.json apps/fit-log/backend/package.json
 COPY apps/fit-log/shared/package.json apps/fit-log/shared/package.json
+COPY packages/common/package.json packages/common/package.json
+COPY packages/backend-core/package.json packages/backend-core/package.json
 
 RUN pnpm install --frozen-lockfile --filter @jrposada/fit-log-backend...
 
+COPY packages/common packages/common
+COPY packages/backend-core packages/backend-core
 COPY apps/fit-log/shared apps/fit-log/shared
 COPY apps/fit-log/backend apps/fit-log/backend
 
+RUN pnpm --filter @jrposada/common build
+RUN pnpm --filter @jrposada/backend-core build
 RUN pnpm --filter @jrposada/fit-log-shared build
 RUN pnpm --filter @jrposada/fit-log-backend build
 

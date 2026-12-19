@@ -1,3 +1,4 @@
+import { toRequestHandler } from '@jrposada/backend-core/api/to-request-handler';
 import type {
   CollaboratorPutParams,
   CollaboratorPutRequest,
@@ -6,7 +7,6 @@ import type { ClimbsCollaboratorsResponse } from '@jrposada/fit-log-shared/model
 import { assert } from '@jrposada/fit-log-shared/utils/assert';
 
 import { addClimbCollaborator } from '../../../services/climb.ts';
-import { toRequestHandler } from '../../infrastructure/to-request-handler.ts';
 import { toApiClimb } from '../../mappers/climbs.ts';
 
 const handler = toRequestHandler<
