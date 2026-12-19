@@ -27,5 +27,5 @@
     "types": ["node"]
   },
   "include": ["src"],
-  "references": [{ "path": "../logger" }, { "path": "../api-contract" }]
+  "references": [{ "path": "../logger" }]
 }

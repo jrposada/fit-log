@@ -1,9 +1,9 @@
+import { toRequestHandler } from '@jrposada/api/to-request-handler';
 import type {
   LocationsGetByIdParams,
   LocationsGetByIdResponse,
 } from '@jrposada/fit-log-shared/models/locations/locations-get-by-id';
 import { assert } from '@jrposada/fit-log-shared/utils/assert';
-import { toRequestHandler } from '@jrposada/http-server/to-request-handler';
 
 import { getLocationById } from '../../../services/location.ts';
 import { toApiLocation } from '../../mappers/locations.ts';

@@ -1,10 +1,10 @@
+import { toRequestHandler } from '@jrposada/api/to-request-handler';
 import type {
   ClimbSearchResult,
   ClimbsSearchQuery,
   ClimbsSearchResponse,
 } from '@jrposada/fit-log-shared/models/climbs/climbs-search';
 import { assert } from '@jrposada/fit-log-shared/utils/assert';
-import { toRequestHandler } from '@jrposada/http-server/to-request-handler';
 
 import { searchClimbs } from '../../../services/climb.ts';
 import { toApiClimb } from '../../mappers/climbs.ts';

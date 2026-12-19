@@ -1,10 +1,10 @@
+import { toRequestHandler } from '@jrposada/api/to-request-handler';
 import type {
   ClimbHistoriesDeleteParams,
   ClimbHistoriesDeleteQuery,
   ClimbHistoriesDeleteResponse,
 } from '@jrposada/fit-log-shared/models/climb-histories/climb-histories-delete';
 import { assert } from '@jrposada/fit-log-shared/utils/assert';
-import { toRequestHandler } from '@jrposada/http-server/to-request-handler';
 
 import { deleteClimbHistory } from '../../../services/climb-history.ts';
 

@@ -1,4 +1,4 @@
-import type { ApiResponse } from '@jrposada/api-contract/api-response';
+import type { ApiResponse } from '@jrposada/api/api-response';
 import Logger from '@jrposada/logger/logger';
 import type { Response } from 'express';
 

@@ -1,3 +1,4 @@
+import type { WithRefs } from '@jrposada/database/with-refs';
 import type { Sport } from '@jrposada/fit-log-shared/common/sports/sports';
 import { SPORTS } from '@jrposada/fit-log-shared/common/sports/sports';
 import type { SessionSummaryData } from '@jrposada/fit-log-shared/models/feed/feed';
@@ -11,7 +12,6 @@ import {
   SESSION_STALE_MS,
   TRAINING_SESSION_ITEM_LOG_STATUSES,
 } from '@jrposada/fit-log-shared/models/training-sessions/training-session';
-import type { WithRefs } from '@jrposada/mongo/with-refs';
 import type { Document, Types, WithTimestamps } from 'mongoose';
 import { model, Schema } from 'mongoose';
 

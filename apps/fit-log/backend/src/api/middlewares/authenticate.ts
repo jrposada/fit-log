@@ -1,4 +1,4 @@
-import Keycloak from '@jrposada/keycloak-auth/keycloak';
+import Keycloak from '@jrposada/auth/keycloak';
 import Logger from '@jrposada/logger/logger';
 import type { NextFunction, Request, Response } from 'express';
 

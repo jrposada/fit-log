@@ -1,7 +1,7 @@
+import { toRequestHandler } from '@jrposada/api/to-request-handler';
 import type { CollaboratorDeleteParams } from '@jrposada/fit-log-shared/models/auth/collaborator-delete';
 import type { LocationsCollaboratorsResponse } from '@jrposada/fit-log-shared/models/locations/locations-collaborators';
 import { assert } from '@jrposada/fit-log-shared/utils/assert';
-import { toRequestHandler } from '@jrposada/http-server/to-request-handler';
 
 import { removeLocationCollaborator } from '../../../services/location.ts';
 import { toApiLocation } from '../../mappers/locations.ts';

@@ -1,10 +1,10 @@
+import { toRequestHandler } from '@jrposada/api/to-request-handler';
 import type {
   CollaboratorPutParams,
   CollaboratorPutRequest,
 } from '@jrposada/fit-log-shared/models/auth/collaborator-put';
 import type { ImagesCollaboratorsResponse } from '@jrposada/fit-log-shared/models/images/images-collaborators';
 import { assert } from '@jrposada/fit-log-shared/utils/assert';
-import { toRequestHandler } from '@jrposada/http-server/to-request-handler';
 
 import { addImageCollaborator } from '../../../services/image.ts';
 import { toApiImage } from '../../mappers/images.ts';

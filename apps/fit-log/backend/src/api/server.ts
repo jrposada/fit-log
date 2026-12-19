@@ -1,4 +1,4 @@
-import { createServer as createCoreServer } from '@jrposada/http-server/server';
+import { createServer as createCoreServer } from '@jrposada/api/server';
 import express from 'express';
 
 import type { Lifecycle } from '../infrastructure/lifecycle.ts';

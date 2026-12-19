@@ -1,5 +1,5 @@
+import ResourceNotFound from '@jrposada/api/errors/not-found-error';
 import type { CollaboratorPermission } from '@jrposada/fit-log-shared/models/auth/with-ownership';
-import ResourceNotFound from '@jrposada/http-server/errors/not-found-error';
 
 import { deletableBy } from '../auth/deletable-filter.ts';
 import type {

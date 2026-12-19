@@ -1,11 +1,11 @@
+import { logRequest } from '@jrposada/api/middlewares/log-request';
+import { logResponse } from '@jrposada/api/middlewares/log-response';
+import { validateBody } from '@jrposada/api/middlewares/validate-body';
+import { validateParams } from '@jrposada/api/middlewares/validate-params';
+import { validateQuery } from '@jrposada/api/middlewares/validate-query';
 import { benchmarkResultsDeleteParamsSchema } from '@jrposada/fit-log-shared/models/benchmark-results/benchmark-results-delete';
 import { benchmarkResultsGetQuerySchema } from '@jrposada/fit-log-shared/models/benchmark-results/benchmark-results-get';
 import { benchmarkResultsPutRequestSchema } from '@jrposada/fit-log-shared/models/benchmark-results/benchmark-results-put';
-import { logRequest } from '@jrposada/http-server/middlewares/log-request';
-import { logResponse } from '@jrposada/http-server/middlewares/log-response';
-import { validateBody } from '@jrposada/http-server/middlewares/validate-body';
-import { validateParams } from '@jrposada/http-server/middlewares/validate-params';
-import { validateQuery } from '@jrposada/http-server/middlewares/validate-query';
 import type { Router } from 'express';
 
 import { authenticate } from '../../middlewares/authenticate.ts';

@@ -1,7 +1,7 @@
+import { logRequest } from '@jrposada/api/middlewares/log-request';
+import { logResponse } from '@jrposada/api/middlewares/log-response';
+import { validateBody } from '@jrposada/api/middlewares/validate-body';
 import { planEnrollmentsPutRequestSchema } from '@jrposada/fit-log-shared/models/plan-enrollments/plan-enrollments-put';
-import { logRequest } from '@jrposada/http-server/middlewares/log-request';
-import { logResponse } from '@jrposada/http-server/middlewares/log-response';
-import { validateBody } from '@jrposada/http-server/middlewares/validate-body';
 import type { Router } from 'express';
 
 import { authenticate } from '../../middlewares/authenticate.ts';

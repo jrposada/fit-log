@@ -1,12 +1,12 @@
+import { logRequest } from '@jrposada/api/middlewares/log-request';
+import { logResponse } from '@jrposada/api/middlewares/log-response';
+import { validateBody } from '@jrposada/api/middlewares/validate-body';
+import { validateParams } from '@jrposada/api/middlewares/validate-params';
+import { validateQuery } from '@jrposada/api/middlewares/validate-query';
 import { workoutsDeleteParamsSchema } from '@jrposada/fit-log-shared/models/workout/workout-delete';
 import { workoutsGetQuerySchema } from '@jrposada/fit-log-shared/models/workout/workout-get';
 import { workoutsGetByIdParamsSchema } from '@jrposada/fit-log-shared/models/workout/workout-get-by-id';
 import { workoutsPutRequestSchema } from '@jrposada/fit-log-shared/models/workout/workout-put';
-import { logRequest } from '@jrposada/http-server/middlewares/log-request';
-import { logResponse } from '@jrposada/http-server/middlewares/log-response';
-import { validateBody } from '@jrposada/http-server/middlewares/validate-body';
-import { validateParams } from '@jrposada/http-server/middlewares/validate-params';
-import { validateQuery } from '@jrposada/http-server/middlewares/validate-query';
 import type { Router } from 'express';
 
 import { authenticate } from '../../middlewares/authenticate.ts';

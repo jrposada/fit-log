@@ -1,9 +1,9 @@
+import { toRequestHandler } from '@jrposada/api/to-request-handler';
 import type {
   ClimbHistoriesGetByIdParams,
   ClimbHistoriesGetByIdResponse,
 } from '@jrposada/fit-log-shared/models/climb-histories/climb-histories-get-by-id';
 import { assert } from '@jrposada/fit-log-shared/utils/assert';
-import { toRequestHandler } from '@jrposada/http-server/to-request-handler';
 
 import { getClimbHistoryById } from '../../../services/climb-history.ts';
 import { toApiClimbHistory } from '../../mappers/climb-histories.ts';

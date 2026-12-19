@@ -1,9 +1,9 @@
+import { toRequestHandler } from '@jrposada/api/to-request-handler';
 import type {
   PlanEnrollmentsPutRequest,
   PlanEnrollmentsPutResponse,
 } from '@jrposada/fit-log-shared/models/plan-enrollments/plan-enrollments-put';
 import { assert } from '@jrposada/fit-log-shared/utils/assert';
-import { toRequestHandler } from '@jrposada/http-server/to-request-handler';
 
 import { upsertPlanEnrollment } from '../../../services/plan-enrollment.ts';
 import {

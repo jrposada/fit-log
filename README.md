@@ -21,30 +21,29 @@ apps/
     shared/         @jrposada/fit-log-shared
     shared-react/   @jrposada/fit-log-shared-react
 packages/
-  api-contract/     @jrposada/api-contract
-  http-server/      @jrposada/http-server
-  jobs/             @jrposada/jobs
-  keycloak-auth/    @jrposada/keycloak-auth
-  logger/           @jrposada/logger
-  mongo/            @jrposada/mongo
-  moonboard-sdk/    @jrposada/moonboard-sdk
+  api/             @jrposada/api
+  auth/            @jrposada/auth
+  database/        @jrposada/database
+  jobs/            @jrposada/jobs
+  logger/          @jrposada/logger
+  moonboard-sdk/   @jrposada/moonboard-sdk
 ```
 
 - `apps/<product>/<part>` holds one product's packages, including libraries only that product uses.
 - `packages/<name>` holds code shared across products, one job per package:
 
-  | Package         | What it does                                                            |
-  | --------------- | ----------------------------------------------------------------------- |
-  | `logger`        | Logger and request context (trace ids)                                  |
-  | `http-server`   | Express server, `/health`, `HttpError`, request handler and middlewares |
-  | `keycloak-auth` | Keycloak JWT verification                                               |
-  | `mongo`         | Mongo connection, upsert and refs helpers                               |
-  | `jobs`          | Redis connection and BullMQ jobs manager                                |
-  | `api-contract`  | Types the API and its clients share, such as the response envelope      |
+  | Package         | What it does                                                                        |
+  | --------------- | ----------------------------------------------------------------------------------- |
+  | `api`           | Express server, `/health`, response type, `HttpError`, handler wrapper, middlewares |
+  | `auth`          | Verifies Keycloak access tokens                                                     |
+  | `database`      | Database connection and document helpers (upsert, refs)                             |
+  | `jobs`          | Redis connection and the background jobs manager                                    |
+  | `logger`        | Logger and request context (trace ids)                                              |
+  | `moonboard-sdk` | Moonboard API client                                                                |
 
 ### Rules for `packages/`
 
-1. A package is named for what it does. If the only honest name is core, common, utils, shared or misc, it doesn't become a package.
+1. A package is named for the job it does, not the library behind it (`database`, not `mongo`), so the library can change without renaming its users. If the only honest name is core, common, utils, shared or misc, it doesn't become a package.
 2. Only product-agnostic code moves here. Packages never import from `apps/`.
 3. Small helpers stay with the code that uses them instead of getting a package of their own.
 

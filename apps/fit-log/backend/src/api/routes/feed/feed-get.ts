@@ -1,10 +1,10 @@
+import { toRequestHandler } from '@jrposada/api/to-request-handler';
 import { SPORTS } from '@jrposada/fit-log-shared/common/sports/sports';
 import type {
   FeedGetQuery,
   FeedGetResponse,
 } from '@jrposada/fit-log-shared/models/feed/feed-get';
 import { assert } from '@jrposada/fit-log-shared/utils/assert';
-import { toRequestHandler } from '@jrposada/http-server/to-request-handler';
 
 import type { FeedCursor } from '../../../services/feed.ts';
 import { getFeed } from '../../../services/feed.ts';

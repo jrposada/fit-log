@@ -1,10 +1,10 @@
+import { toRequestHandler } from '@jrposada/api/to-request-handler';
 import type {
   CollaboratorPutParams,
   CollaboratorPutRequest,
 } from '@jrposada/fit-log-shared/models/auth/collaborator-put';
 import type { LocationsCollaboratorsResponse } from '@jrposada/fit-log-shared/models/locations/locations-collaborators';
 import { assert } from '@jrposada/fit-log-shared/utils/assert';
-import { toRequestHandler } from '@jrposada/http-server/to-request-handler';
 
 import { addLocationCollaborator } from '../../../services/location.ts';
 import { toApiLocation } from '../../mappers/locations.ts';

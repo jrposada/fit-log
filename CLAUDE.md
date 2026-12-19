@@ -8,7 +8,7 @@ apps/<product>/<part>   one product's packages, e.g. apps/fit-log/backend
 packages/<name>         code shared across products, e.g. packages/moonboard-sdk
 ```
 
-Packages are named for one job each (`logger`, `http-server`, `keycloak-auth`, `mongo`, `jobs`, `api-contract`); never add a core, common, utils or shared package (see the README). Code only one product uses lives in `apps/<product>/`; move it to `packages/` once a second product needs it. The sections below describe fit-log (`apps/fit-log/`).
+Packages are named for one job each (`api`, `auth`, `database`, `jobs`, `logger`), not for the library behind it; never add a core, common, utils or shared package (see the README). Code only one product uses lives in `apps/<product>/`; move it to `packages/` once a second product needs it. The sections below describe fit-log (`apps/fit-log/`).
 
 ## Tech Stack
 - **Backend**: Node.js with TypeScript

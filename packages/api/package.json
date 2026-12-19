@@ -1,5 +1,5 @@
 {
-  "name": "@jrposada/mongo",
+  "name": "@jrposada/api",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -31,10 +31,14 @@
   },
   "dependencies": {
     "@jrposada/logger": "workspace:*",
-    "mongoose": "catalog:"
+    "cors": "2.8.6",
+    "express": "4.22.1",
+    "zod": "catalog:"
   },
   "devDependencies": {
     "@eslint/js": "catalog:",
+    "@types/cors": "2.8.19",
+    "@types/express": "5.0.6",
     "@types/node": "catalog:",
     "eslint": "catalog:",
     "eslint-plugin-simple-import-sort": "catalog:",

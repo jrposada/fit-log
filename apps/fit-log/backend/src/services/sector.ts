@@ -1,6 +1,6 @@
+import ResourceNotFound from '@jrposada/api/errors/not-found-error';
+import type { EntityAttributes } from '@jrposada/database/entity-attributes';
 import type { CollaboratorPermission } from '@jrposada/fit-log-shared/models/auth/with-ownership';
-import ResourceNotFound from '@jrposada/http-server/errors/not-found-error';
-import type { EntityAttributes } from '@jrposada/mongo/entity-attributes';
 import type { ClientSession, MergeType } from 'mongoose';
 import mongoose from 'mongoose';
 

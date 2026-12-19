@@ -1,9 +1,9 @@
+import { toRequestHandler } from '@jrposada/api/to-request-handler';
 import type {
   WorkoutsGetByIdParams,
   WorkoutsGetByIdResponse,
 } from '@jrposada/fit-log-shared/models/workout/workout-get-by-id';
 import { assert } from '@jrposada/fit-log-shared/utils/assert';
-import { toRequestHandler } from '@jrposada/http-server/to-request-handler';
 
 import { getWorkoutById } from '../../../services/workout.ts';
 import { toApiWorkout } from '../../mappers/workouts.ts';
