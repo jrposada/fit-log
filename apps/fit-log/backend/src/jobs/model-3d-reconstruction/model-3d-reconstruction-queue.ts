@@ -1,4 +1,4 @@
-import { createBullMqRedisConnection } from '@jrposada/jobs/redis';
+import { createBullMqRedisConnection } from '@jrposada/server-jobs/redis';
 import { Queue } from 'bullmq';
 
 import type { Lifecycle } from '../../infrastructure/lifecycle.ts';

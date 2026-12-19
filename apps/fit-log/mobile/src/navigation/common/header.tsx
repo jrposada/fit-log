@@ -1,4 +1,4 @@
-import { useAuth } from '@jrposada/auth/client/use-auth';
+import { useAuth } from '@jrposada/client-auth/use-auth';
 import { useNavigation } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { FunctionComponent } from 'react';

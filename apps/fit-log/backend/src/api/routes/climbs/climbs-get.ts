@@ -1,9 +1,9 @@
-import { toRequestHandler } from '@jrposada/api/to-request-handler';
 import type {
   ClimbsGetQuery,
   ClimbsGetResponse,
 } from '@jrposada/fit-log-shared/models/climbs/climbs-get';
 import { assert } from '@jrposada/fit-log-shared/utils/assert';
+import { toRequestHandler } from '@jrposada/server-api/to-request-handler';
 import { Types } from 'mongoose';
 
 import type { ClimbsCursor } from '../../../services/climb.ts';

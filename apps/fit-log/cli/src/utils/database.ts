@@ -1,4 +1,4 @@
-import { createDatabase } from '@jrposada/database/database';
+import { createDatabase } from '@jrposada/server-database/database';
 
 const database = createDatabase();
 

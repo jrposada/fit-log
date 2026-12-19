@@ -1,4 +1,4 @@
-import { useAuth } from '@jrposada/auth/client/use-auth';
+import { useAuth } from '@jrposada/client-auth/use-auth';
 import { useMe } from '@jrposada/fit-log-shared-react/api/me/use-me';
 import { useVersion } from '@jrposada/fit-log-shared-react/api/version/use-version';
 import { FunctionComponent } from 'react';

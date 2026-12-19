@@ -1,5 +1,5 @@
-import { logRequest } from '@jrposada/api/middlewares/log-request';
-import { logResponse } from '@jrposada/api/middlewares/log-response';
+import { logRequest } from '@jrposada/server-api/middlewares/log-request';
+import { logResponse } from '@jrposada/server-api/middlewares/log-response';
 import type { Router } from 'express';
 
 import { authenticate } from '../../middlewares/authenticate.ts';

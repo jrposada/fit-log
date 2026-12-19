@@ -6,11 +6,14 @@
     "module": "ESNext",
     "moduleResolution": "bundler",
     "paths": {
-      "@jrposada/api/*": ["../../../packages/api/src/*"],
-      "@jrposada/jobs/*": ["../../../packages/jobs/src/*"],
-      "@jrposada/auth/*": ["../../../packages/auth/src/*"],
-      "@jrposada/logger/*": ["../../../packages/logger/src/*"],
-      "@jrposada/database/*": ["../../../packages/database/src/*"],
+      "@jrposada/server-api/*": ["../../../packages/server/api/src/*"],
+      "@jrposada/server-jobs/*": ["../../../packages/server/jobs/src/*"],
+      "@jrposada/contract/*": ["../../../packages/contract/src/*"],
+      "@jrposada/server-auth/*": ["../../../packages/server/auth/src/*"],
+      "@jrposada/server-logger/*": ["../../../packages/server/logger/src/*"],
+      "@jrposada/server-database/*": [
+        "../../../packages/server/database/src/*"
+      ],
       "@jrposada/fit-log-shared/*": ["../shared/src/*"]
     }
   }

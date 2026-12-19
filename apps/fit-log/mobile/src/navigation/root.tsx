@@ -1,4 +1,4 @@
-import { useAuth } from '@jrposada/auth/client/use-auth';
+import { useAuth } from '@jrposada/client-auth/use-auth';
 import {
   DarkTheme,
   NavigationContainer,

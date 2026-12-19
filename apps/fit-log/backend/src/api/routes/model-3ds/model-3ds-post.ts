@@ -1,9 +1,9 @@
-import { toRequestHandler } from '@jrposada/api/to-request-handler';
 import type {
   Model3dsPostRequest,
   Model3dsPostResponse,
 } from '@jrposada/fit-log-shared/models/model-3d/model-3ds-post';
 import { assert } from '@jrposada/fit-log-shared/utils/assert';
+import { toRequestHandler } from '@jrposada/server-api/to-request-handler';
 
 import { createModel3d } from '../../../services/model-3d.ts';
 import { toApiModel3d } from '../../mappers/model-3ds.ts';

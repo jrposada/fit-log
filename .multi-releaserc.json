@@ -10,11 +10,8 @@
     "files": [
       "apps/fit-log/shared",
       "infra",
-      "packages/api",
-      "packages/auth",
-      "packages/database",
-      "packages/jobs",
-      "packages/logger",
+      "packages/contract",
+      "packages/server",
       ".github/scripts/deploy-backend.sh",
       "pnpm-lock.yaml",
       "pnpm-workspace.yaml"

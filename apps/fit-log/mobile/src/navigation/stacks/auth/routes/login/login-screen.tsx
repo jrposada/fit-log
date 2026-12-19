@@ -1,4 +1,4 @@
-import { useAuth } from '@jrposada/auth/client/use-auth';
+import { useAuth } from '@jrposada/client-auth/use-auth';
 import { FunctionComponent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Platform } from 'react-native';

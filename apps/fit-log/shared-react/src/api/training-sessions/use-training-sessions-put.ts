@@ -1,6 +1,6 @@
-import { ApiResponse } from '@jrposada/api/api-response';
-import { mutation } from '@jrposada/api/client/mutation';
-import { useAuth } from '@jrposada/auth/client/use-auth';
+import { mutation } from '@jrposada/client-api/mutation';
+import { useAuth } from '@jrposada/client-auth/use-auth';
+import { ApiResponse } from '@jrposada/contract/api-response';
 import { toTrainingSessionsPutRequest } from '@jrposada/fit-log-shared/common/training-sessions/to-training-sessions-put-request';
 import { TrainingSession } from '@jrposada/fit-log-shared/models/training-sessions/training-session';
 import {

@@ -1,5 +1,5 @@
-import { ApiResponse } from '@jrposada/api/api-response';
-import { query } from '@jrposada/api/client/query';
+import { query } from '@jrposada/client-api/query';
+import { ApiResponse } from '@jrposada/contract/api-response';
 import { useQuery } from '@tanstack/react-query';
 import axios from 'axios';
 

@@ -1,12 +1,12 @@
-import { logRequest } from '@jrposada/api/middlewares/log-request';
-import { logResponse } from '@jrposada/api/middlewares/log-response';
-import { validateBody } from '@jrposada/api/middlewares/validate-body';
-import { validateParams } from '@jrposada/api/middlewares/validate-params';
-import { validateQuery } from '@jrposada/api/middlewares/validate-query';
 import { trainingSessionsDeleteParamsSchema } from '@jrposada/fit-log-shared/models/training-sessions/training-sessions-delete';
 import { trainingSessionsGetQuerySchema } from '@jrposada/fit-log-shared/models/training-sessions/training-sessions-get';
 import { trainingSessionsGetByIdParamsSchema } from '@jrposada/fit-log-shared/models/training-sessions/training-sessions-get-by-id';
 import { trainingSessionsPutRequestSchema } from '@jrposada/fit-log-shared/models/training-sessions/training-sessions-put';
+import { logRequest } from '@jrposada/server-api/middlewares/log-request';
+import { logResponse } from '@jrposada/server-api/middlewares/log-response';
+import { validateBody } from '@jrposada/server-api/middlewares/validate-body';
+import { validateParams } from '@jrposada/server-api/middlewares/validate-params';
+import { validateQuery } from '@jrposada/server-api/middlewares/validate-query';
 import type { Router } from 'express';
 
 import { authenticate } from '../../middlewares/authenticate.ts';

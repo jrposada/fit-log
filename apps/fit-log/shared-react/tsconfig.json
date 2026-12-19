@@ -27,7 +27,8 @@
   "include": ["src/**/*.ts", "src/**/*.tsx"],
   "references": [
     { "path": "../shared" },
-    { "path": "../../../packages/api" },
-    { "path": "../../../packages/auth" }
+    { "path": "../../../packages/client/api" },
+    { "path": "../../../packages/contract" },
+    { "path": "../../../packages/client/auth" }
   ]
 }

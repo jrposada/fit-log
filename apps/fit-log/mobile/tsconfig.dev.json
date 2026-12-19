@@ -3,8 +3,9 @@
   "compilerOptions": {
     "allowImportingTsExtensions": true,
     "paths": {
-      "@jrposada/api/*": ["../../../packages/api/src/*"],
-      "@jrposada/auth/*": ["../../../packages/auth/src/*"],
+      "@jrposada/client-api/*": ["../../../packages/client/api/src/*"],
+      "@jrposada/contract/*": ["../../../packages/contract/src/*"],
+      "@jrposada/client-auth/*": ["../../../packages/client/auth/src/*"],
       "@jrposada/fit-log-shared/*": ["../shared/src/*"],
       "@jrposada/fit-log-shared-react/*": ["../shared-react/src/*"]
     }

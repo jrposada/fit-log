@@ -1,5 +1,5 @@
-import { createBullMqRedisConnection } from '@jrposada/jobs/redis';
-import Logger from '@jrposada/logger/logger';
+import { createBullMqRedisConnection } from '@jrposada/server-jobs/redis';
+import Logger from '@jrposada/server-logger/logger';
 import type { Job } from 'bullmq';
 import { Worker } from 'bullmq';
 import fs from 'fs/promises';

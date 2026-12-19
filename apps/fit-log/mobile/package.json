@@ -30,7 +30,7 @@
     "@expo-google-fonts/jetbrains-mono": "^0.4.1",
     "@expo/vector-icons": "^15.1.1",
     "@hookform/resolvers": "catalog:",
-    "@jrposada/auth": "workspace:*",
+    "@jrposada/client-auth": "workspace:*",
     "@jrposada/fit-log-shared": "workspace:*",
     "@jrposada/fit-log-shared-react": "workspace:*",
     "@react-native-async-storage/async-storage": "2.2.0",

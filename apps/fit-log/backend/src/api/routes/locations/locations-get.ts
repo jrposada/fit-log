@@ -1,9 +1,9 @@
-import { toRequestHandler } from '@jrposada/api/to-request-handler';
 import type {
   LocationsGetQuery,
   LocationsGetResponse,
 } from '@jrposada/fit-log-shared/models/locations/locations-get';
 import { assert } from '@jrposada/fit-log-shared/utils/assert';
+import { toRequestHandler } from '@jrposada/server-api/to-request-handler';
 import { Types } from 'mongoose';
 
 import type { LocationsCursor } from '../../../services/location.ts';

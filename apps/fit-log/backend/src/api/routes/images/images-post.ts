@@ -1,9 +1,9 @@
-import { toRequestHandler } from '@jrposada/api/to-request-handler';
 import type {
   ImagesPostRequest,
   ImagesPostResponse,
 } from '@jrposada/fit-log-shared/models/images/images-post';
 import { assert } from '@jrposada/fit-log-shared/utils/assert';
+import { toRequestHandler } from '@jrposada/server-api/to-request-handler';
 
 import { createImage } from '../../../services/image.ts';
 import { toApiImage } from '../../mappers/images.ts';
