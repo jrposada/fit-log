@@ -1,11 +1,11 @@
-import { ApiResponse } from '@jrposada/fit-log-shared/models/api-response';
+import { ApiResponse } from '@jrposada/api/api-response';
+import { query } from '@jrposada/api/client/query';
+import { useAuth } from '@jrposada/auth/client/use-auth';
 import { BenchmarkResultsGetResponse } from '@jrposada/fit-log-shared/models/benchmark-results/benchmark-results-get';
 import { useQuery } from '@tanstack/react-query';
 import axios from 'axios';
 
-import { useAuth } from '../../contexts/auth/use-auth';
 import { getEnvVariable } from '../../infrastructure/get-env-variable';
-import { query } from '../query';
 
 type UseBenchmarkResultsParams = {
   enrollment: string | undefined;

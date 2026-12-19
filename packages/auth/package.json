@@ -29,6 +29,9 @@
     "lint:types": "tsc --noEmit",
     "lint": "run-p lint:*"
   },
+  "peerDependencies": {
+    "react": "catalog:"
+  },
   "dependencies": {
     "jsonwebtoken": "9.0.3",
     "jwks-rsa": "3.2.2"
@@ -37,11 +40,13 @@
     "@eslint/js": "catalog:",
     "@types/jsonwebtoken": "9.0.10",
     "@types/node": "catalog:",
+    "@types/react": "catalog:",
     "eslint": "catalog:",
     "eslint-plugin-simple-import-sort": "catalog:",
     "globals": "catalog:",
     "npm-run-all": "catalog:",
     "prettier": "catalog:",
+    "react": "catalog:",
     "typescript": "catalog:",
     "typescript-eslint": "catalog:"
   }

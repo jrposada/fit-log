@@ -1,11 +1,11 @@
-import { ApiResponse } from '@jrposada/fit-log-shared/models/api-response';
+import { ApiResponse } from '@jrposada/api/api-response';
+import { query } from '@jrposada/api/client/query';
+import { useAuth } from '@jrposada/auth/client/use-auth';
 import { MeResponse } from '@jrposada/fit-log-shared/models/auth/me';
 import { useQuery } from '@tanstack/react-query';
 import axios from 'axios';
 
-import { useAuth } from '../../contexts/auth/use-auth';
 import { getEnvVariable } from '../../infrastructure/get-env-variable';
-import { query } from '../query';
 
 function useMe() {
   const apiBaseUrl = getEnvVariable('PUBLIC_API_BASE_URL');

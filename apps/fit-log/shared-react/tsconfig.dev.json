@@ -2,9 +2,11 @@
   "extends": "./tsconfig.json",
   "compilerOptions": {
     "composite": false,
-    "rootDir": "..",
+    "rootDir": "../../..",
     "allowImportingTsExtensions": true,
     "paths": {
+      "@jrposada/api/*": ["../../../packages/api/src/*"],
+      "@jrposada/auth/*": ["../../../packages/auth/src/*"],
       "@jrposada/fit-log-shared/*": ["../shared/src/*"]
     }
   }

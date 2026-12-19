@@ -1,6 +1,6 @@
+import { useAuth } from '@jrposada/auth/client/use-auth';
 import { useMe } from '@jrposada/fit-log-shared-react/api/me/use-me';
 import { useVersion } from '@jrposada/fit-log-shared-react/api/version/use-version';
-import { useAuth } from '@jrposada/fit-log-shared-react/contexts/auth/use-auth';
 import { FunctionComponent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';

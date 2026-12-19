@@ -25,5 +25,9 @@
     "noUncheckedSideEffectImports": true
   },
   "include": ["src/**/*.ts", "src/**/*.tsx"],
-  "references": [{ "path": "../shared" }]
+  "references": [
+    { "path": "../shared" },
+    { "path": "../../../packages/api" },
+    { "path": "../../../packages/auth" }
+  ]
 }

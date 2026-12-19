@@ -34,20 +34,21 @@ packages/
 - `infra/` holds the platform's production stack, shared by every product (see [Infrastructure](docs/infrastructure.md)).
 - `packages/<name>` holds code shared across products, one job per package:
 
-  | Package         | What it does                                                                        |
-  | --------------- | ----------------------------------------------------------------------------------- |
-  | `api`           | Express server, `/health`, response type, `HttpError`, handler wrapper, middlewares |
-  | `auth`          | Verifies Keycloak access tokens                                                     |
-  | `database`      | Database connection and document helpers (upsert, refs)                             |
-  | `jobs`          | Redis connection and the background jobs manager                                    |
-  | `logger`        | Logger and request context (trace ids)                                              |
-  | `moonboard-sdk` | Moonboard API client                                                                |
+  | Package         | What it does                                                                                                                                       |
+  | --------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+  | `api`           | Server: Express server, `/health`, `HttpError`, handler wrapper, middlewares. Client (`client/`): query and mutation wrappers. Both: `ApiResponse` |
+  | `auth`          | Server: verifies Keycloak access tokens. Client (`client/`): React auth context and `useAuth`                                                      |
+  | `database`      | Database connection and document helpers (upsert, refs)                                                                                            |
+  | `jobs`          | Redis connection and the background jobs manager                                                                                                   |
+  | `logger`        | Logger and request context (trace ids)                                                                                                             |
+  | `moonboard-sdk` | Moonboard API client                                                                                                                               |
 
 ### Rules for `packages/`
 
 1. A package is named for the job it does, not the library behind it (`database`, not `mongo`), so the library can change without renaming its users. If the only honest name is core, common, utils, shared or misc, it doesn't become a package.
 2. Only product-agnostic code moves here. Packages never import from `apps/`.
 3. Small helpers stay with the code that uses them instead of getting a package of their own.
+4. A package that has both sides keeps its client code (browser and React Native) under `src/client/`, which never imports server code, so apps bundle only what they use.
 
 ## Adding a product
 

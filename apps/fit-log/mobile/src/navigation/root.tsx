@@ -1,4 +1,4 @@
-import { useAuth } from '@jrposada/fit-log-shared-react/contexts/auth/use-auth';
+import { useAuth } from '@jrposada/auth/client/use-auth';
 import {
   DarkTheme,
   NavigationContainer,
